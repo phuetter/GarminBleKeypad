@@ -1,0 +1,2722 @@
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Application,1,13,24]; @symbol_usingAlias = [App,1,28,31]; ]
+using Toybox.Application as :App;
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Graphics,2,13,21]; @symbol_usingAlias = [Gfx,2,25,28]; ]
+using Toybox.Graphics as :Gfx;
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [System,3,13,19]; @symbol_usingAlias = [Sys,3,23,26]; ]
+using Toybox.System as :Sys;
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 4; @symbol_usingdef<0> = [Toybox,4,6,12]; @symbol_usingdef<1> = [WatchUi,4,13,20]; @symbol_usingAlias = [Ui,4,24,26]; ]
+using Toybox.WatchUi as :Ui;
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 6; @symbol_moduledef = [LabelEditorLayout,6,7,24]; ]
+module LabelEditorLayout {
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 6; ]
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 7; @position = 10; @symbol_constdef = [KEY_LEFT,7,10,18]; ]
+    const KEY_LEFT = 10;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 8; @position = 10; @symbol_constdef = [KEY_GAP,8,10,17]; ]
+    const KEY_GAP = 2;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 9; @position = 10; @symbol_constdef = [KEY_HEIGHT,9,10,20]; ]
+    const KEY_HEIGHT = 34;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 10; @position = 10; @symbol_constdef = [ROW_1_Y,10,10,17]; ]
+    const ROW_1_Y = 82;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 11; @position = 10; @symbol_constdef = [ROW_2_Y,11,10,17]; ]
+    const ROW_2_Y = 119;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 12; @position = 10; @symbol_constdef = [ROW_3_Y,12,10,17]; ]
+    const ROW_3_Y = 156;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 13; @position = 10; @symbol_constdef = [DIGITS_Y,13,10,18]; ]
+    const DIGITS_Y = 193;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 14; @position = 10; @symbol_constdef = [SPACE_Y,14,10,17]; ]
+    const SPACE_Y = 230;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 15; @position = 10; @symbol_constdef = [CONTROL_Y,15,10,19]; ]
+    const CONTROL_Y = 276;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 17; @symbol_functiondef = [keyMetrics,17,13,23]; @symbol_param<0> = [width,17,24,29]; @symbol_param<1> = [count,17,31,36]; ]
+    function keyMetrics(width, count) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_17_38_22_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 18 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_17_38_22_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_17_38_22_4_stop" ]
+        %keyWidth.1 = local;
+        symbol [ keyWidth %keyWidth.1 18 12 20 ];
+        %tmp.1 = lgetv %width;
+        symbol [ width %tmp.1 18 24 29 ];
+        %tmp.2 = 20;
+        %tmp.3 = sub %tmp.1 %tmp.2;
+        symbol [ KEY_GAP %tmp.5 18 37 44 ];
+        %tmp.5 = getv ? :KEY_GAP;
+        %tmp.6 = lgetv %count;
+        symbol [ count %tmp.6 18 48 53 ];
+        %tmp.7 = 1;
+        %tmp.8 = sub %tmp.6 %tmp.7;
+        %tmp.9 = mul %tmp.5 %tmp.8;
+        %tmp.10 = sub %tmp.3 %tmp.9;
+        %tmp.11 = lgetv %count;
+        symbol [ count %tmp.11 18 62 67 ];
+        %tmp.12 = div %tmp.10 %tmp.11;
+        lputv %keyWidth.1 %tmp.12;
+        symbol [ keyWidth %keyWidth.1 18 12 20 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 19 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_17_38_22_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_17_38_22_4_stop" ]
+        %rowWidth.2 = local;
+        symbol [ rowWidth %rowWidth.2 19 12 20 ];
+        %tmp.13 = lgetv %keyWidth.1;
+        symbol [ keyWidth %tmp.13 19 23 31 ];
+        %tmp.14 = lgetv %count;
+        symbol [ count %tmp.14 19 34 39 ];
+        %tmp.15 = mul %tmp.13 %tmp.14;
+        symbol [ KEY_GAP %tmp.17 19 42 49 ];
+        %tmp.17 = getv ? :KEY_GAP;
+        %tmp.18 = lgetv %count;
+        symbol [ count %tmp.18 19 53 58 ];
+        %tmp.19 = 1;
+        %tmp.20 = sub %tmp.18 %tmp.19;
+        %tmp.21 = mul %tmp.17 %tmp.20;
+        %tmp.22 = add %tmp.15 %tmp.21;
+        lputv %rowWidth.2 %tmp.22;
+        symbol [ rowWidth %rowWidth.2 19 12 20 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 20 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_17_38_22_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_17_38_22_4_stop" ]
+        %start.3 = local;
+        symbol [ start %start.3 20 12 17 ];
+        %tmp.23 = lgetv %width;
+        symbol [ width %tmp.23 20 21 26 ];
+        %tmp.24 = lgetv %rowWidth.2;
+        symbol [ rowWidth %tmp.24 20 29 37 ];
+        %tmp.25 = sub %tmp.23 %tmp.24;
+        %tmp.26 = 2;
+        %tmp.27 = div %tmp.25 %tmp.26;
+        lputv %start.3 %tmp.27;
+        symbol [ start %start.3 20 12 17 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 21 8 ]
+        %tmp.28 = newa 2;
+        %tmp.29 = lgetv %start.3;
+        symbol [ start %tmp.29 21 16 21 ];
+        %tmp.30 = dup %tmp.28;
+        %tmp.31 = aputv %tmp.30 0 %tmp.29;
+        %tmp.32 = lgetv %keyWidth.1;
+        symbol [ keyWidth %tmp.32 21 23 31 ];
+        %tmp.33 = dup %tmp.31;
+        %tmp.34 = aputv %tmp.33 1 %tmp.32;
+        ret %tmp.34;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_17_38_22_4_stop:
+    }
+}
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 26; @symbol_classdef = [KeypadSettingsView,26,6,24]; @symbol_extends<0> = [Ui,26,33,35]; @symbol_extends<1> = [View,26,36,40]; ]
+class KeypadSettingsView extends Ui.View {
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 26; ]
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 26; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 27; @symbol_functiondef = [initialize,27,13,23]; ]
+    function initialize() as Void {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_27_26_27_47_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 27 28 ]
+        symbol [ View %tmp.2 27 28 32 ];
+        %tmp.2 = getv ? :View;
+        symbol [ initialize %tmp.3 27 33 43 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_27_26_27_47_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 29; @symbol_functiondef = [onUpdate,29,13,21]; @symbol_param<0> = [dc,29,22,24]; ]
+    function onUpdate(dc) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_29_26_53_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 30 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_29_26_53_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_29_26_53_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 30 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 30 16 18 ];
+        symbol [ getWidth %tmp.2 30 19 27 ];
+        %tmp.2 = getv function %tmp.1 :getWidth;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %w.1 %tmp.3;
+        symbol [ w %w.1 30 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 31 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_29_26_53_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_29_26_53_4_stop" ]
+        %h.2 = local;
+        symbol [ h %h.2 31 12 13 ];
+        %tmp.4 = lgetv %dc;
+        symbol [ dc %tmp.4 31 16 18 ];
+        symbol [ getHeight %tmp.5 31 19 28 ];
+        %tmp.5 = getv function %tmp.4 :getHeight;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %h.2 %tmp.6;
+        symbol [ h %h.2 31 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 32 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_29_26_53_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_29_26_53_4_stop" ]
+        %app.3 = local;
+        symbol [ app %app.3 32 12 15 ];
+        symbol [ App %tmp.7 32 18 21 ];
+        %tmp.7 = getm $.Toybox.Application;
+        symbol [ getApp %tmp.8 32 22 28 ];
+        %tmp.8 = getv function %tmp.7 :getApp;
+        %tmp.9 = invoke %tmp.7 %tmp.8();
+        lputv %app.3 %tmp.9;
+        symbol [ app %app.3 32 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 33 8 ]
+        %tmp.10 = lgetv %dc;
+        symbol [ dc %tmp.10 33 8 10 ];
+        symbol [ setColor %tmp.11 33 11 19 ];
+        %tmp.11 = getv function %tmp.10 :setColor;
+        symbol [ Gfx %tmp.12 33 20 23 ];
+        %tmp.12 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.13 33 24 35 ];
+        %tmp.13 = getv %tmp.12 :COLOR_WHITE;
+        symbol [ Gfx %tmp.14 33 37 40 ];
+        %tmp.14 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.15 33 41 52 ];
+        %tmp.15 = getv %tmp.14 :COLOR_BLACK;
+        invoke %tmp.10 %tmp.11(%tmp.13, %tmp.15);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 34 8 ]
+        %tmp.16 = lgetv %dc;
+        symbol [ dc %tmp.16 34 8 10 ];
+        symbol [ clear %tmp.17 34 11 16 ];
+        %tmp.17 = getv function %tmp.16 :clear;
+        invoke %tmp.16 %tmp.17();
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 35 8 ]
+        %tmp.18 = lgetv %dc;
+        symbol [ dc %tmp.18 35 8 10 ];
+        symbol [ drawText %tmp.19 35 11 19 ];
+        %tmp.19 = getv function %tmp.18 :drawText;
+        %tmp.20 = lgetv %w.1;
+        symbol [ w %tmp.20 35 20 21 ];
+        %tmp.21 = 2;
+        %tmp.22 = div %tmp.20 %tmp.21;
+        %tmp.23 = 8;
+        symbol [ Gfx %tmp.24 35 30 33 ];
+        %tmp.24 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.25 35 34 44 ];
+        %tmp.25 = getv %tmp.24 :FONT_SMALL;
+        %tmp.26 = "TASTEN EINSTELLEN";
+        symbol [ Gfx %tmp.27 35 67 70 ];
+        %tmp.27 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.28 35 71 90 ];
+        %tmp.28 = getv %tmp.27 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.18 %tmp.19(%tmp.22, %tmp.23, %tmp.25, %tmp.26, %tmp.28);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 36 8 ]
+        %tmp.29 = lgetv %dc;
+        symbol [ dc %tmp.29 36 8 10 ];
+        symbol [ setColor %tmp.30 36 11 19 ];
+        %tmp.30 = getv function %tmp.29 :setColor;
+        symbol [ Gfx %tmp.31 36 20 23 ];
+        %tmp.31 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.32 36 24 37 ];
+        %tmp.32 = getv %tmp.31 :COLOR_LT_GRAY;
+        symbol [ Gfx %tmp.33 36 39 42 ];
+        %tmp.33 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.34 36 43 54 ];
+        %tmp.34 = getv %tmp.33 :COLOR_BLACK;
+        invoke %tmp.29 %tmp.30(%tmp.32, %tmp.34);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 37 8 ]
+        %tmp.35 = lgetv %dc;
+        symbol [ dc %tmp.35 37 8 10 ];
+        symbol [ drawText %tmp.36 37 11 19 ];
+        %tmp.36 = getv function %tmp.35 :drawText;
+        %tmp.37 = lgetv %w.1;
+        symbol [ w %tmp.37 37 20 21 ];
+        %tmp.38 = 2;
+        %tmp.39 = div %tmp.37 %tmp.38;
+        %tmp.40 = 30;
+        symbol [ Gfx %tmp.41 37 31 34 ];
+        %tmp.41 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.42 37 35 45 ];
+        %tmp.42 = getv %tmp.41 :FONT_XTINY;
+        %tmp.43 = "Taste antippen zum Bearbeiten";
+        symbol [ Gfx %tmp.44 37 80 83 ];
+        %tmp.44 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.45 37 84 103 ];
+        %tmp.45 = getv %tmp.44 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.35 %tmp.36(%tmp.39, %tmp.40, %tmp.42, %tmp.43, %tmp.45);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 39 8 ]
+        for @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_test @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_incr @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_init:
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_begin" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_end" ]
+        %i.4 = local;
+        symbol [ i %i.4 39 17 18 ];
+        %tmp.46 = 0;
+        lputv %i.4 %tmp.46;
+        symbol [ i %i.4 39 17 18 ];
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_test:
+        %tmp.47 = lgetv %i.4;
+        symbol [ i %tmp.47 39 24 25 ];
+        %tmp.48 = 6;
+        %tmp.49 = lt %tmp.47 %tmp.48;
+        bf %tmp.49 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_begin:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_39_47_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 40 12 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_39_47_8_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_39_47_8_stop" ]
+        %y.5 = local;
+        symbol [ y %y.5 40 16 17 ];
+        %tmp.50 = 56;
+        %tmp.51 = lgetv %i.4;
+        symbol [ i %tmp.51 40 25 26 ];
+        %tmp.52 = 54;
+        %tmp.53 = mul %tmp.51 %tmp.52;
+        %tmp.54 = add %tmp.50 %tmp.53;
+        lputv %y.5 %tmp.54;
+        symbol [ y %y.5 40 16 17 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 41 12 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_39_47_8_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_39_47_8_stop" ]
+        %color.6 = local;
+        symbol [ color %color.6 41 16 21 ];
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_24_41_95_begin:
+        %tmp.55 = lgetv %i.4;
+        symbol [ i %tmp.55 41 24 25 ];
+        %tmp.56 = 2;
+        %tmp.57 = lt %tmp.55 %tmp.56;
+        bf %tmp.57 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_24_41_95_else_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_24_41_95_true:
+        symbol [ Gfx %tmp.58 41 32 35 ];
+        %tmp.58 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_RED %tmp.59 41 36 48 ];
+        %tmp.59 = getv %tmp.58 :COLOR_DK_RED;
+        push %tmp.59;
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_24_41_95_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_24_41_95_else_false:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_52_41_81_begin:
+        %tmp.60 = lgetv %i.4;
+        symbol [ i %tmp.60 41 52 53 ];
+        %tmp.61 = 4;
+        %tmp.62 = lt %tmp.60 %tmp.61;
+        bf %tmp.62 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_52_41_81_else_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_52_41_81_true:
+        symbol [ Gfx %tmp.63 41 60 63 ];
+        %tmp.63 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLUE %tmp.64 41 64 74 ];
+        %tmp.64 = getv %tmp.63 :COLOR_BLUE;
+        push %tmp.64;
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_52_41_81_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_52_41_81_else_false:
+        symbol [ Gfx %tmp.65 41 77 80 ];
+        %tmp.65 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GREEN %tmp.66 41 81 95 ];
+        %tmp.66 = getv %tmp.65 :COLOR_DK_GREEN;
+        push %tmp.66;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_52_41_81_end:
+        %tmp.67 = phi [%tmp.62 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_52_41_81_begin] [%tmp.64 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_52_41_81_true] [%tmp.66 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_52_41_81_else_false] [%tmp.67 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_52_41_81_end];
+        push %tmp.67;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_24_41_95_end:
+        %tmp.68 = phi [%tmp.57 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_24_41_95_begin] [%tmp.59 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_24_41_95_true] [%tmp.67 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_24_41_95_else_false] [%tmp.68 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_41_24_41_95_end];
+        lputv %color.6 %tmp.68;
+        symbol [ color %color.6 41 16 21 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 42 12 ]
+        %tmp.69 = lgetv %dc;
+        symbol [ dc %tmp.69 42 12 14 ];
+        symbol [ setColor %tmp.70 42 15 23 ];
+        %tmp.70 = getv function %tmp.69 :setColor;
+        %tmp.71 = lgetv %color.6;
+        symbol [ color %tmp.71 42 24 29 ];
+        symbol [ Gfx %tmp.72 42 31 34 ];
+        %tmp.72 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.73 42 35 46 ];
+        %tmp.73 = getv %tmp.72 :COLOR_BLACK;
+        invoke %tmp.69 %tmp.70(%tmp.71, %tmp.73);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 43 12 ]
+        %tmp.74 = lgetv %dc;
+        symbol [ dc %tmp.74 43 12 14 ];
+        symbol [ fillRoundedRectangle %tmp.75 43 15 35 ];
+        %tmp.75 = getv function %tmp.74 :fillRoundedRectangle;
+        %tmp.76 = 10;
+        %tmp.77 = lgetv %y.5;
+        symbol [ y %tmp.77 43 40 41 ];
+        %tmp.78 = lgetv %w.1;
+        symbol [ w %tmp.78 43 43 44 ];
+        %tmp.79 = 20;
+        %tmp.80 = sub %tmp.78 %tmp.79;
+        %tmp.81 = 48;
+        %tmp.82 = 6;
+        invoke %tmp.74 %tmp.75(%tmp.76, %tmp.77, %tmp.80, %tmp.81, %tmp.82);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 44 12 ]
+        %tmp.83 = lgetv %dc;
+        symbol [ dc %tmp.83 44 12 14 ];
+        symbol [ setColor %tmp.84 44 15 23 ];
+        %tmp.84 = getv function %tmp.83 :setColor;
+        symbol [ Gfx %tmp.85 44 24 27 ];
+        %tmp.85 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.86 44 28 39 ];
+        %tmp.86 = getv %tmp.85 :COLOR_WHITE;
+        %tmp.87 = lgetv %color.6;
+        symbol [ color %tmp.87 44 41 46 ];
+        invoke %tmp.83 %tmp.84(%tmp.86, %tmp.87);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 45 12 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_39_47_8_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_39_47_8_stop" ]
+        %rowText.7 = local;
+        symbol [ rowText %rowText.7 45 16 23 ];
+        %tmp.88 = lgetv %i.4;
+        symbol [ i %tmp.88 45 27 28 ];
+        %tmp.89 = 1;
+        %tmp.90 = add %tmp.88 %tmp.89;
+        %tmp.91 = ".  ";
+        %tmp.92 = add %tmp.90 %tmp.91;
+        %tmp.93 = lgetv %app.3;
+        symbol [ app %tmp.93 45 44 47 ];
+        symbol [ getButtonLetter %tmp.94 45 48 63 ];
+        %tmp.94 = getv function %tmp.93 :getButtonLetter;
+        %tmp.95 = lgetv %i.4;
+        symbol [ i %tmp.95 45 64 65 ];
+        %tmp.96 = invoke %tmp.93 %tmp.94(%tmp.95);
+        %tmp.97 = add %tmp.92 %tmp.96;
+        %tmp.98 = "     ";
+        %tmp.99 = add %tmp.97 %tmp.98;
+        %tmp.100 = lgetv %app.3;
+        symbol [ app %tmp.100 45 79 82 ];
+        symbol [ getButtonLabel %tmp.101 45 83 97 ];
+        %tmp.101 = getv function %tmp.100 :getButtonLabel;
+        %tmp.102 = lgetv %i.4;
+        symbol [ i %tmp.102 45 98 99 ];
+        %tmp.103 = invoke %tmp.100 %tmp.101(%tmp.102);
+        %tmp.104 = add %tmp.99 %tmp.103;
+        lputv %rowText.7 %tmp.104;
+        symbol [ rowText %rowText.7 45 16 23 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 46 12 ]
+        %tmp.105 = lgetv %dc;
+        symbol [ dc %tmp.105 46 12 14 ];
+        symbol [ drawText %tmp.106 46 15 23 ];
+        %tmp.106 = getv function %tmp.105 :drawText;
+        %tmp.107 = lgetv %w.1;
+        symbol [ w %tmp.107 46 24 25 ];
+        %tmp.108 = 2;
+        %tmp.109 = div %tmp.107 %tmp.108;
+        %tmp.110 = lgetv %y.5;
+        symbol [ y %tmp.110 46 31 32 ];
+        %tmp.111 = 13;
+        %tmp.112 = add %tmp.110 %tmp.111;
+        symbol [ Gfx %tmp.113 46 39 42 ];
+        %tmp.113 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.114 46 43 53 ];
+        %tmp.114 = getv %tmp.113 :FONT_SMALL;
+        %tmp.115 = lgetv %rowText.7;
+        symbol [ rowText %tmp.115 46 55 62 ];
+        symbol [ Gfx %tmp.116 46 64 67 ];
+        %tmp.116 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.117 46 68 87 ];
+        %tmp.117 = getv %tmp.116 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.105 %tmp.106(%tmp.109, %tmp.112, %tmp.114, %tmp.115, %tmp.117);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_39_47_8_stop:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_incr:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 39 ]
+        %tmp.118 = lgetv %i.4;
+        symbol [ i %tmp.118 39 31 32 ];
+        %tmp.119 = 1;
+        %tmp.120 = add %tmp.118 %tmp.119;
+        lputv %i.4 %tmp.120;
+        symbol [ i %i.4 39 31 32 ];
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_test;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_39_8_47_8_for_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 49 8 ]
+        %tmp.121 = lgetv %dc;
+        symbol [ dc %tmp.121 49 8 10 ];
+        symbol [ setColor %tmp.122 49 11 19 ];
+        %tmp.122 = getv function %tmp.121 :setColor;
+        symbol [ Gfx %tmp.123 49 20 23 ];
+        %tmp.123 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GRAY %tmp.124 49 24 37 ];
+        %tmp.124 = getv %tmp.123 :COLOR_DK_GRAY;
+        symbol [ Gfx %tmp.125 49 39 42 ];
+        %tmp.125 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.126 49 43 54 ];
+        %tmp.126 = getv %tmp.125 :COLOR_BLACK;
+        invoke %tmp.121 %tmp.122(%tmp.124, %tmp.126);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 50 8 ]
+        %tmp.127 = lgetv %dc;
+        symbol [ dc %tmp.127 50 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.128 50 11 31 ];
+        %tmp.128 = getv function %tmp.127 :fillRoundedRectangle;
+        %tmp.129 = 10;
+        %tmp.130 = lgetv %h.2;
+        symbol [ h %tmp.130 50 36 37 ];
+        %tmp.131 = 55;
+        %tmp.132 = sub %tmp.130 %tmp.131;
+        %tmp.133 = lgetv %w.1;
+        symbol [ w %tmp.133 50 44 45 ];
+        %tmp.134 = 20;
+        %tmp.135 = sub %tmp.133 %tmp.134;
+        %tmp.136 = 44;
+        %tmp.137 = 6;
+        invoke %tmp.127 %tmp.128(%tmp.129, %tmp.132, %tmp.135, %tmp.136, %tmp.137);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 51 8 ]
+        %tmp.138 = lgetv %dc;
+        symbol [ dc %tmp.138 51 8 10 ];
+        symbol [ setColor %tmp.139 51 11 19 ];
+        %tmp.139 = getv function %tmp.138 :setColor;
+        symbol [ Gfx %tmp.140 51 20 23 ];
+        %tmp.140 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.141 51 24 35 ];
+        %tmp.141 = getv %tmp.140 :COLOR_WHITE;
+        symbol [ Gfx %tmp.142 51 37 40 ];
+        %tmp.142 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GRAY %tmp.143 51 41 54 ];
+        %tmp.143 = getv %tmp.142 :COLOR_DK_GRAY;
+        invoke %tmp.138 %tmp.139(%tmp.141, %tmp.143);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 52 8 ]
+        %tmp.144 = lgetv %dc;
+        symbol [ dc %tmp.144 52 8 10 ];
+        symbol [ drawText %tmp.145 52 11 19 ];
+        %tmp.145 = getv function %tmp.144 :drawText;
+        %tmp.146 = lgetv %w.1;
+        symbol [ w %tmp.146 52 20 21 ];
+        %tmp.147 = 2;
+        %tmp.148 = div %tmp.146 %tmp.147;
+        %tmp.149 = lgetv %h.2;
+        symbol [ h %tmp.149 52 27 28 ];
+        %tmp.150 = 44;
+        %tmp.151 = sub %tmp.149 %tmp.150;
+        symbol [ Gfx %tmp.152 52 35 38 ];
+        %tmp.152 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.153 52 39 49 ];
+        %tmp.153 = getv %tmp.152 :FONT_SMALL;
+        %tmp.154 = "ZURÜCK";
+        symbol [ Gfx %tmp.155 52 61 64 ];
+        %tmp.155 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.156 52 65 84 ];
+        %tmp.156 = getv %tmp.155 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.144 %tmp.145(%tmp.148, %tmp.151, %tmp.153, %tmp.154, %tmp.156);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_29_26_53_4_stop:
+    }
+}
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 56; @symbol_classdef = [KeypadSettingsDelegate,56,6,28]; @symbol_extends<0> = [Ui,56,37,39]; @symbol_extends<1> = [InputDelegate,56,40,53]; ]
+class KeypadSettingsDelegate extends Ui.InputDelegate {
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 56; ]
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 56; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 57; @symbol_functiondef = [initialize,57,13,23]; ]
+    function initialize() as Void {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_57_26_57_56_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 57 28 ]
+        symbol [ InputDelegate %tmp.2 57 28 41 ];
+        %tmp.2 = getv ? :InputDelegate;
+        symbol [ initialize %tmp.3 57 42 52 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_57_26_57_56_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 59; @symbol_functiondef = [onTap,59,13,18]; @symbol_param<0> = [event,59,19,24]; ]
+    function onTap(event) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_59_26_72_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 60 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_59_26_72_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_59_26_72_4_stop" ]
+        %xy.1 = local;
+        symbol [ xy %xy.1 60 12 14 ];
+        %tmp.1 = lgetv %event;
+        symbol [ event %tmp.1 60 17 22 ];
+        symbol [ getCoordinates %tmp.2 60 23 37 ];
+        %tmp.2 = getv function %tmp.1 :getCoordinates;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %xy.1 %tmp.3;
+        symbol [ xy %xy.1 60 12 14 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 61 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_59_26_72_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_59_26_72_4_stop" ]
+        %y.2 = local;
+        symbol [ y %y.2 61 12 13 ];
+        %tmp.4 = lgetv %xy.1;
+        symbol [ xy %tmp.4 61 16 18 ];
+        %tmp.5 = 1;
+        %tmp.6 = agetv %tmp.4 %tmp.5;
+        lputv %y.2 %tmp.6;
+        symbol [ y %y.2 61 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 62 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_59_26_72_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_59_26_72_4_stop" ]
+        %h.3 = local;
+        symbol [ h %h.3 62 12 13 ];
+        symbol [ Sys %tmp.7 62 16 19 ];
+        %tmp.7 = getm $.Toybox.System;
+        symbol [ getDeviceSettings %tmp.8 62 20 37 ];
+        %tmp.8 = getv function %tmp.7 :getDeviceSettings;
+        %tmp.9 = invoke %tmp.7 %tmp.8();
+        symbol [ screenHeight %tmp.10 62 40 52 ];
+        %tmp.10 = getv %tmp.9 :screenHeight;
+        lputv %h.3 %tmp.10;
+        symbol [ h %h.3 62 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 63 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_8_66_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_12_63_31_begin:
+        %tmp.11 = lgetv %y.2;
+        symbol [ y %tmp.11 63 12 13 ];
+        %tmp.12 = lgetv %h.3;
+        symbol [ h %tmp.12 63 17 18 ];
+        %tmp.13 = 60;
+        %tmp.14 = sub %tmp.12 %tmp.13;
+        %tmp.15 = gte %tmp.11 %tmp.14;
+        bt %tmp.15 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_8_66_8_if_true;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_27_63_31_false:
+        %tmp.16 = lgetv %y.2;
+        symbol [ y %tmp.16 63 27 28 ];
+        %tmp.17 = 48;
+        %tmp.18 = lt %tmp.16 %tmp.17;
+        push %tmp.18;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_27_63_31_end:
+        %tmp.19 = phi [%tmp.15 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_12_63_31_begin] [%tmp.18 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_27_63_31_false] [%tmp.19 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_27_63_31_end];
+        bf %tmp.19 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_8_66_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_8_66_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_35_66_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 64 12 ]
+        symbol [ Ui %tmp.20 64 12 14 ];
+        %tmp.20 = getm $.Toybox.WatchUi;
+        symbol [ popView %tmp.21 64 15 22 ];
+        %tmp.21 = getv function %tmp.20 :popView;
+        symbol [ Ui %tmp.22 64 23 25 ];
+        %tmp.22 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_DOWN %tmp.23 64 26 36 ];
+        %tmp.23 = getv %tmp.22 :SLIDE_DOWN;
+        invoke %tmp.20 %tmp.21(%tmp.23);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 65 12 ]
+        %tmp.24 = true;
+        ret %tmp.24;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_35_66_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_8_66_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_63_8_66_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 67 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_59_26_72_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_59_26_72_4_stop" ]
+        %index.4 = local;
+        symbol [ index %index.4 67 12 17 ];
+        %tmp.25 = lgetv %y.2;
+        symbol [ y %tmp.25 67 21 22 ];
+        %tmp.26 = 56;
+        %tmp.27 = sub %tmp.25 %tmp.26;
+        %tmp.28 = 54;
+        %tmp.29 = div %tmp.27 %tmp.28;
+        lputv %index.4 %tmp.29;
+        symbol [ index %index.4 67 12 17 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 68 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_8_70_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_12_68_34_begin:
+        %tmp.30 = lgetv %index.4;
+        symbol [ index %tmp.30 68 12 17 ];
+        %tmp.31 = 0;
+        %tmp.32 = gte %tmp.30 %tmp.31;
+        bf %tmp.32 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_8_70_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_26_68_34_true:
+        %tmp.33 = lgetv %index.4;
+        symbol [ index %tmp.33 68 26 31 ];
+        %tmp.34 = 6;
+        %tmp.35 = lt %tmp.33 %tmp.34;
+        push %tmp.35;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_26_68_34_end:
+        %tmp.36 = phi [%tmp.32 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_12_68_34_begin] [%tmp.35 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_26_68_34_true] [%tmp.36 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_26_68_34_end];
+        bf %tmp.36 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_8_70_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_8_70_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_37_70_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 69 12 ]
+        symbol [ Ui %tmp.37 69 12 14 ];
+        %tmp.37 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.38 69 15 23 ];
+        %tmp.38 = getv function %tmp.37 :pushView;
+        symbol [ ButtonEditView %tmp.42 69 28 42 ];
+        %tmp.42 = getv ? :ButtonEditView;
+        %tmp.43 = lgetv %index.4;
+        symbol [ index %tmp.43 69 43 48 ];
+        %tmp.39 = newc %tmp.42 (%tmp.43);
+        symbol [ ButtonEditDelegate %tmp.47 69 55 73 ];
+        %tmp.47 = getv ? :ButtonEditDelegate;
+        %tmp.48 = lgetv %index.4;
+        symbol [ index %tmp.48 69 74 79 ];
+        %tmp.44 = newc %tmp.47 (%tmp.48);
+        symbol [ Ui %tmp.49 69 82 84 ];
+        %tmp.49 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_UP %tmp.50 69 85 93 ];
+        %tmp.50 = getv %tmp.49 :SLIDE_UP;
+        invoke %tmp.37 %tmp.38(%tmp.39, %tmp.44, %tmp.50);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_37_70_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_8_70_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_68_8_70_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 71 8 ]
+        %tmp.51 = true;
+        ret %tmp.51;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_59_26_72_4_stop:
+    }
+}
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 75; @symbol_classdef = [ButtonEditView,75,6,20]; @symbol_extends<0> = [Ui,75,29,31]; @symbol_extends<1> = [View,75,32,36]; ]
+class ButtonEditView extends Ui.View {
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 75; ]
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 75; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 76; @position = 8; @symbol_vardef = [_index,76,8,14]; ]
+    var _index;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 77; @symbol_functiondef = [initialize,77,13,23]; @symbol_param<0> = [index,77,24,29]; ]
+    function initialize(index) as Void {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_77_31_80_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 78 8 ]
+        symbol [ View %tmp.2 78 8 12 ];
+        %tmp.2 = getv ? :View;
+        symbol [ initialize %tmp.3 78 13 23 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 79 8 ]
+        %tmp.4 = lgetv %index;
+        symbol [ index %tmp.4 79 17 22 ];
+        symbol [ _index ? 79 8 14 ];
+        putv self :_index %tmp.4;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_77_31_80_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 82; @symbol_functiondef = [onUpdate,82,13,21]; @symbol_param<0> = [dc,82,22,24]; ]
+    function onUpdate(dc) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_82_26_108_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 83 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_82_26_108_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_82_26_108_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 83 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 83 16 18 ];
+        symbol [ getWidth %tmp.2 83 19 27 ];
+        %tmp.2 = getv function %tmp.1 :getWidth;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %w.1 %tmp.3;
+        symbol [ w %w.1 83 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 84 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_82_26_108_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_82_26_108_4_stop" ]
+        %h.2 = local;
+        symbol [ h %h.2 84 12 13 ];
+        %tmp.4 = lgetv %dc;
+        symbol [ dc %tmp.4 84 16 18 ];
+        symbol [ getHeight %tmp.5 84 19 28 ];
+        %tmp.5 = getv function %tmp.4 :getHeight;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %h.2 %tmp.6;
+        symbol [ h %h.2 84 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 85 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_82_26_108_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_82_26_108_4_stop" ]
+        %app.3 = local;
+        symbol [ app %app.3 85 12 15 ];
+        symbol [ App %tmp.7 85 18 21 ];
+        %tmp.7 = getm $.Toybox.Application;
+        symbol [ getApp %tmp.8 85 22 28 ];
+        %tmp.8 = getv function %tmp.7 :getApp;
+        %tmp.9 = invoke %tmp.7 %tmp.8();
+        lputv %app.3 %tmp.9;
+        symbol [ app %app.3 85 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 86 8 ]
+        %tmp.10 = lgetv %dc;
+        symbol [ dc %tmp.10 86 8 10 ];
+        symbol [ setColor %tmp.11 86 11 19 ];
+        %tmp.11 = getv function %tmp.10 :setColor;
+        symbol [ Gfx %tmp.12 86 20 23 ];
+        %tmp.12 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.13 86 24 35 ];
+        %tmp.13 = getv %tmp.12 :COLOR_WHITE;
+        symbol [ Gfx %tmp.14 86 37 40 ];
+        %tmp.14 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.15 86 41 52 ];
+        %tmp.15 = getv %tmp.14 :COLOR_BLACK;
+        invoke %tmp.10 %tmp.11(%tmp.13, %tmp.15);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 87 8 ]
+        %tmp.16 = lgetv %dc;
+        symbol [ dc %tmp.16 87 8 10 ];
+        symbol [ clear %tmp.17 87 11 16 ];
+        %tmp.17 = getv function %tmp.16 :clear;
+        invoke %tmp.16 %tmp.17();
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 88 8 ]
+        %tmp.18 = lgetv %dc;
+        symbol [ dc %tmp.18 88 8 10 ];
+        symbol [ drawText %tmp.19 88 11 19 ];
+        %tmp.19 = getv function %tmp.18 :drawText;
+        %tmp.20 = lgetv %w.1;
+        symbol [ w %tmp.20 88 20 21 ];
+        %tmp.21 = 2;
+        %tmp.22 = div %tmp.20 %tmp.21;
+        %tmp.23 = 10;
+        symbol [ Gfx %tmp.24 88 31 34 ];
+        %tmp.24 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.25 88 35 45 ];
+        %tmp.25 = getv %tmp.24 :FONT_SMALL;
+        %tmp.26 = "TASTE ";
+        symbol [ _index %tmp.28 88 59 65 ];
+        %tmp.28 = getv ? :_index;
+        %tmp.29 = 1;
+        %tmp.30 = add %tmp.28 %tmp.29;
+        %tmp.31 = add %tmp.26 %tmp.30;
+        symbol [ Gfx %tmp.32 88 72 75 ];
+        %tmp.32 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.33 88 76 95 ];
+        %tmp.33 = getv %tmp.32 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.18 %tmp.19(%tmp.22, %tmp.23, %tmp.25, %tmp.31, %tmp.33);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 90 8 ]
+        %tmp.34 = lgetv %dc;
+        symbol [ dc %tmp.34 90 8 10 ];
+        symbol [ setColor %tmp.35 90 11 19 ];
+        %tmp.35 = getv function %tmp.34 :setColor;
+        symbol [ Gfx %tmp.36 90 20 23 ];
+        %tmp.36 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_BLUE %tmp.37 90 24 37 ];
+        %tmp.37 = getv %tmp.36 :COLOR_DK_BLUE;
+        symbol [ Gfx %tmp.38 90 39 42 ];
+        %tmp.38 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.39 90 43 54 ];
+        %tmp.39 = getv %tmp.38 :COLOR_BLACK;
+        invoke %tmp.34 %tmp.35(%tmp.37, %tmp.39);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 91 8 ]
+        %tmp.40 = lgetv %dc;
+        symbol [ dc %tmp.40 91 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.41 91 11 31 ];
+        %tmp.41 = getv function %tmp.40 :fillRoundedRectangle;
+        %tmp.42 = 10;
+        %tmp.43 = 55;
+        %tmp.44 = lgetv %w.1;
+        symbol [ w %tmp.44 91 40 41 ];
+        %tmp.45 = 20;
+        %tmp.46 = sub %tmp.44 %tmp.45;
+        %tmp.47 = 116;
+        %tmp.48 = 8;
+        invoke %tmp.40 %tmp.41(%tmp.42, %tmp.43, %tmp.46, %tmp.47, %tmp.48);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 92 8 ]
+        %tmp.49 = lgetv %dc;
+        symbol [ dc %tmp.49 92 8 10 ];
+        symbol [ setColor %tmp.50 92 11 19 ];
+        %tmp.50 = getv function %tmp.49 :setColor;
+        symbol [ Gfx %tmp.51 92 20 23 ];
+        %tmp.51 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.52 92 24 35 ];
+        %tmp.52 = getv %tmp.51 :COLOR_WHITE;
+        symbol [ Gfx %tmp.53 92 37 40 ];
+        %tmp.53 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_BLUE %tmp.54 92 41 54 ];
+        %tmp.54 = getv %tmp.53 :COLOR_DK_BLUE;
+        invoke %tmp.49 %tmp.50(%tmp.52, %tmp.54);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 93 8 ]
+        %tmp.55 = lgetv %dc;
+        symbol [ dc %tmp.55 93 8 10 ];
+        symbol [ drawText %tmp.56 93 11 19 ];
+        %tmp.56 = getv function %tmp.55 :drawText;
+        %tmp.57 = lgetv %w.1;
+        symbol [ w %tmp.57 93 20 21 ];
+        %tmp.58 = 2;
+        %tmp.59 = div %tmp.57 %tmp.58;
+        %tmp.60 = 67;
+        symbol [ Gfx %tmp.61 93 31 34 ];
+        %tmp.61 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.62 93 35 45 ];
+        %tmp.62 = getv %tmp.61 :FONT_XTINY;
+        %tmp.63 = "SENDESZEICHEN (ANTIPPEN)";
+        symbol [ Gfx %tmp.64 93 75 78 ];
+        %tmp.64 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.65 93 79 98 ];
+        %tmp.65 = getv %tmp.64 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.55 %tmp.56(%tmp.59, %tmp.60, %tmp.62, %tmp.63, %tmp.65);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 94 8 ]
+        %tmp.66 = lgetv %dc;
+        symbol [ dc %tmp.66 94 8 10 ];
+        symbol [ drawText %tmp.67 94 11 19 ];
+        %tmp.67 = getv function %tmp.66 :drawText;
+        %tmp.68 = lgetv %w.1;
+        symbol [ w %tmp.68 94 20 21 ];
+        %tmp.69 = 2;
+        %tmp.70 = div %tmp.68 %tmp.69;
+        %tmp.71 = 88;
+        symbol [ Gfx %tmp.72 94 31 34 ];
+        %tmp.72 = getm $.Toybox.Graphics;
+        symbol [ FONT_NUMBER_HOT %tmp.73 94 35 50 ];
+        %tmp.73 = getv %tmp.72 :FONT_NUMBER_HOT;
+        %tmp.74 = lgetv %app.3;
+        symbol [ app %tmp.74 94 52 55 ];
+        symbol [ getButtonLetter %tmp.75 94 56 71 ];
+        %tmp.75 = getv function %tmp.74 :getButtonLetter;
+        symbol [ _index %tmp.77 94 72 78 ];
+        %tmp.77 = getv ? :_index;
+        %tmp.78 = invoke %tmp.74 %tmp.75(%tmp.77);
+        symbol [ Gfx %tmp.79 94 81 84 ];
+        %tmp.79 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.80 94 85 104 ];
+        %tmp.80 = getv %tmp.79 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.66 %tmp.67(%tmp.70, %tmp.71, %tmp.73, %tmp.78, %tmp.80);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 95 8 ]
+        %tmp.81 = lgetv %dc;
+        symbol [ dc %tmp.81 95 8 10 ];
+        symbol [ drawText %tmp.82 95 11 19 ];
+        %tmp.82 = getv function %tmp.81 :drawText;
+        %tmp.83 = lgetv %w.1;
+        symbol [ w %tmp.83 95 20 21 ];
+        %tmp.84 = 2;
+        %tmp.85 = div %tmp.83 %tmp.84;
+        %tmp.86 = 142;
+        symbol [ Gfx %tmp.87 95 32 35 ];
+        %tmp.87 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.88 95 36 46 ];
+        %tmp.88 = getv %tmp.87 :FONT_XTINY;
+        %tmp.89 = "A-Z oder 0-9";
+        symbol [ Gfx %tmp.90 95 64 67 ];
+        %tmp.90 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.91 95 68 87 ];
+        %tmp.91 = getv %tmp.90 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.81 %tmp.82(%tmp.85, %tmp.86, %tmp.88, %tmp.89, %tmp.91);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 97 8 ]
+        %tmp.92 = lgetv %dc;
+        symbol [ dc %tmp.92 97 8 10 ];
+        symbol [ setColor %tmp.93 97 11 19 ];
+        %tmp.93 = getv function %tmp.92 :setColor;
+        symbol [ Gfx %tmp.94 97 20 23 ];
+        %tmp.94 = getm $.Toybox.Graphics;
+        symbol [ COLOR_ORANGE %tmp.95 97 24 36 ];
+        %tmp.95 = getv %tmp.94 :COLOR_ORANGE;
+        symbol [ Gfx %tmp.96 97 38 41 ];
+        %tmp.96 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.97 97 42 53 ];
+        %tmp.97 = getv %tmp.96 :COLOR_BLACK;
+        invoke %tmp.92 %tmp.93(%tmp.95, %tmp.97);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 98 8 ]
+        %tmp.98 = lgetv %dc;
+        symbol [ dc %tmp.98 98 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.99 98 11 31 ];
+        %tmp.99 = getv function %tmp.98 :fillRoundedRectangle;
+        %tmp.100 = 10;
+        %tmp.101 = 195;
+        %tmp.102 = lgetv %w.1;
+        symbol [ w %tmp.102 98 41 42 ];
+        %tmp.103 = 20;
+        %tmp.104 = sub %tmp.102 %tmp.103;
+        %tmp.105 = 105;
+        %tmp.106 = 8;
+        invoke %tmp.98 %tmp.99(%tmp.100, %tmp.101, %tmp.104, %tmp.105, %tmp.106);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 99 8 ]
+        %tmp.107 = lgetv %dc;
+        symbol [ dc %tmp.107 99 8 10 ];
+        symbol [ setColor %tmp.108 99 11 19 ];
+        %tmp.108 = getv function %tmp.107 :setColor;
+        symbol [ Gfx %tmp.109 99 20 23 ];
+        %tmp.109 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.110 99 24 35 ];
+        %tmp.110 = getv %tmp.109 :COLOR_WHITE;
+        symbol [ Gfx %tmp.111 99 37 40 ];
+        %tmp.111 = getm $.Toybox.Graphics;
+        symbol [ COLOR_ORANGE %tmp.112 99 41 53 ];
+        %tmp.112 = getv %tmp.111 :COLOR_ORANGE;
+        invoke %tmp.107 %tmp.108(%tmp.110, %tmp.112);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 100 8 ]
+        %tmp.113 = lgetv %dc;
+        symbol [ dc %tmp.113 100 8 10 ];
+        symbol [ drawText %tmp.114 100 11 19 ];
+        %tmp.114 = getv function %tmp.113 :drawText;
+        %tmp.115 = lgetv %w.1;
+        symbol [ w %tmp.115 100 20 21 ];
+        %tmp.116 = 2;
+        %tmp.117 = div %tmp.115 %tmp.116;
+        %tmp.118 = 207;
+        symbol [ Gfx %tmp.119 100 32 35 ];
+        %tmp.119 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.120 100 36 46 ];
+        %tmp.120 = getv %tmp.119 :FONT_XTINY;
+        %tmp.121 = "BESCHRIFTUNG (ANTIPPEN)";
+        symbol [ Gfx %tmp.122 100 75 78 ];
+        %tmp.122 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.123 100 79 98 ];
+        %tmp.123 = getv %tmp.122 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.113 %tmp.114(%tmp.117, %tmp.118, %tmp.120, %tmp.121, %tmp.123);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 101 8 ]
+        %tmp.124 = lgetv %dc;
+        symbol [ dc %tmp.124 101 8 10 ];
+        symbol [ drawText %tmp.125 101 11 19 ];
+        %tmp.125 = getv function %tmp.124 :drawText;
+        %tmp.126 = lgetv %w.1;
+        symbol [ w %tmp.126 101 20 21 ];
+        %tmp.127 = 2;
+        %tmp.128 = div %tmp.126 %tmp.127;
+        %tmp.129 = 240;
+        symbol [ Gfx %tmp.130 101 32 35 ];
+        %tmp.130 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.131 101 36 47 ];
+        %tmp.131 = getv %tmp.130 :FONT_MEDIUM;
+        %tmp.132 = lgetv %app.3;
+        symbol [ app %tmp.132 101 49 52 ];
+        symbol [ getButtonLabel %tmp.133 101 53 67 ];
+        %tmp.133 = getv function %tmp.132 :getButtonLabel;
+        symbol [ _index %tmp.135 101 68 74 ];
+        %tmp.135 = getv ? :_index;
+        %tmp.136 = invoke %tmp.132 %tmp.133(%tmp.135);
+        symbol [ Gfx %tmp.137 101 77 80 ];
+        %tmp.137 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.138 101 81 100 ];
+        %tmp.138 = getv %tmp.137 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.124 %tmp.125(%tmp.128, %tmp.129, %tmp.131, %tmp.136, %tmp.138);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 102 8 ]
+        %tmp.139 = lgetv %dc;
+        symbol [ dc %tmp.139 102 8 10 ];
+        symbol [ drawText %tmp.140 102 11 19 ];
+        %tmp.140 = getv function %tmp.139 :drawText;
+        %tmp.141 = lgetv %w.1;
+        symbol [ w %tmp.141 102 20 21 ];
+        %tmp.142 = 2;
+        %tmp.143 = div %tmp.141 %tmp.142;
+        %tmp.144 = 276;
+        symbol [ Gfx %tmp.145 102 32 35 ];
+        %tmp.145 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.146 102 36 46 ];
+        %tmp.146 = getv %tmp.145 :FONT_XTINY;
+        %tmp.147 = "bis 10 Zeichen";
+        symbol [ Gfx %tmp.148 102 66 69 ];
+        %tmp.148 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.149 102 70 89 ];
+        %tmp.149 = getv %tmp.148 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.139 %tmp.140(%tmp.143, %tmp.144, %tmp.146, %tmp.147, %tmp.149);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 104 8 ]
+        %tmp.150 = lgetv %dc;
+        symbol [ dc %tmp.150 104 8 10 ];
+        symbol [ setColor %tmp.151 104 11 19 ];
+        %tmp.151 = getv function %tmp.150 :setColor;
+        symbol [ Gfx %tmp.152 104 20 23 ];
+        %tmp.152 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GRAY %tmp.153 104 24 37 ];
+        %tmp.153 = getv %tmp.152 :COLOR_DK_GRAY;
+        symbol [ Gfx %tmp.154 104 39 42 ];
+        %tmp.154 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.155 104 43 54 ];
+        %tmp.155 = getv %tmp.154 :COLOR_BLACK;
+        invoke %tmp.150 %tmp.151(%tmp.153, %tmp.155);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 105 8 ]
+        %tmp.156 = lgetv %dc;
+        symbol [ dc %tmp.156 105 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.157 105 11 31 ];
+        %tmp.157 = getv function %tmp.156 :fillRoundedRectangle;
+        %tmp.158 = 10;
+        %tmp.159 = lgetv %h.2;
+        symbol [ h %tmp.159 105 36 37 ];
+        %tmp.160 = 55;
+        %tmp.161 = sub %tmp.159 %tmp.160;
+        %tmp.162 = lgetv %w.1;
+        symbol [ w %tmp.162 105 44 45 ];
+        %tmp.163 = 20;
+        %tmp.164 = sub %tmp.162 %tmp.163;
+        %tmp.165 = 44;
+        %tmp.166 = 6;
+        invoke %tmp.156 %tmp.157(%tmp.158, %tmp.161, %tmp.164, %tmp.165, %tmp.166);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 106 8 ]
+        %tmp.167 = lgetv %dc;
+        symbol [ dc %tmp.167 106 8 10 ];
+        symbol [ setColor %tmp.168 106 11 19 ];
+        %tmp.168 = getv function %tmp.167 :setColor;
+        symbol [ Gfx %tmp.169 106 20 23 ];
+        %tmp.169 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.170 106 24 35 ];
+        %tmp.170 = getv %tmp.169 :COLOR_WHITE;
+        symbol [ Gfx %tmp.171 106 37 40 ];
+        %tmp.171 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GRAY %tmp.172 106 41 54 ];
+        %tmp.172 = getv %tmp.171 :COLOR_DK_GRAY;
+        invoke %tmp.167 %tmp.168(%tmp.170, %tmp.172);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 107 8 ]
+        %tmp.173 = lgetv %dc;
+        symbol [ dc %tmp.173 107 8 10 ];
+        symbol [ drawText %tmp.174 107 11 19 ];
+        %tmp.174 = getv function %tmp.173 :drawText;
+        %tmp.175 = lgetv %w.1;
+        symbol [ w %tmp.175 107 20 21 ];
+        %tmp.176 = 2;
+        %tmp.177 = div %tmp.175 %tmp.176;
+        %tmp.178 = lgetv %h.2;
+        symbol [ h %tmp.178 107 27 28 ];
+        %tmp.179 = 44;
+        %tmp.180 = sub %tmp.178 %tmp.179;
+        symbol [ Gfx %tmp.181 107 35 38 ];
+        %tmp.181 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.182 107 39 49 ];
+        %tmp.182 = getv %tmp.181 :FONT_SMALL;
+        %tmp.183 = "ZURÜCK";
+        symbol [ Gfx %tmp.184 107 61 64 ];
+        %tmp.184 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.185 107 65 84 ];
+        %tmp.185 = getv %tmp.184 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.173 %tmp.174(%tmp.177, %tmp.180, %tmp.182, %tmp.183, %tmp.185);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_82_26_108_4_stop:
+    }
+}
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 111; @symbol_classdef = [ButtonEditDelegate,111,6,24]; @symbol_extends<0> = [Ui,111,33,35]; @symbol_extends<1> = [InputDelegate,111,36,49]; ]
+class ButtonEditDelegate extends Ui.InputDelegate {
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 111; ]
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 111; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 112; @position = 8; @symbol_vardef = [_index,112,8,14]; ]
+    var _index;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 113; @symbol_functiondef = [initialize,113,13,23]; @symbol_param<0> = [index,113,24,29]; ]
+    function initialize(index) as Void {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_113_31_116_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 114 8 ]
+        symbol [ InputDelegate %tmp.2 114 8 21 ];
+        %tmp.2 = getv ? :InputDelegate;
+        symbol [ initialize %tmp.3 114 22 32 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 115 8 ]
+        %tmp.4 = lgetv %index;
+        symbol [ index %tmp.4 115 17 22 ];
+        symbol [ _index ? 115 8 14 ];
+        putv self :_index %tmp.4;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_113_31_116_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 118; @symbol_functiondef = [onTap,118,13,18]; @symbol_param<0> = [event,118,19,24]; ]
+    function onTap(event) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 119 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_stop" ]
+        %xy.1 = local;
+        symbol [ xy %xy.1 119 12 14 ];
+        %tmp.1 = lgetv %event;
+        symbol [ event %tmp.1 119 17 22 ];
+        symbol [ getCoordinates %tmp.2 119 23 37 ];
+        %tmp.2 = getv function %tmp.1 :getCoordinates;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %xy.1 %tmp.3;
+        symbol [ xy %xy.1 119 12 14 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 120 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_stop" ]
+        %x.2 = local;
+        symbol [ x %x.2 120 12 13 ];
+        %tmp.4 = lgetv %xy.1;
+        symbol [ xy %tmp.4 120 16 18 ];
+        %tmp.5 = 0;
+        %tmp.6 = agetv %tmp.4 %tmp.5;
+        lputv %x.2 %tmp.6;
+        symbol [ x %x.2 120 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 121 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_stop" ]
+        %y.3 = local;
+        symbol [ y %y.3 121 12 13 ];
+        %tmp.7 = lgetv %xy.1;
+        symbol [ xy %tmp.7 121 16 18 ];
+        %tmp.8 = 1;
+        %tmp.9 = agetv %tmp.7 %tmp.8;
+        lputv %y.3 %tmp.9;
+        symbol [ y %y.3 121 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 122 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_stop" ]
+        %settings.4 = local;
+        symbol [ settings %settings.4 122 12 20 ];
+        symbol [ Sys %tmp.10 122 23 26 ];
+        %tmp.10 = getm $.Toybox.System;
+        symbol [ getDeviceSettings %tmp.11 122 27 44 ];
+        %tmp.11 = getv function %tmp.10 :getDeviceSettings;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        lputv %settings.4 %tmp.12;
+        symbol [ settings %settings.4 122 12 20 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 123 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_stop" ]
+        %w.5 = local;
+        symbol [ w %w.5 123 12 13 ];
+        %tmp.13 = lgetv %settings.4;
+        symbol [ settings %tmp.13 123 16 24 ];
+        symbol [ screenWidth %tmp.14 123 25 36 ];
+        %tmp.14 = getv %tmp.13 :screenWidth;
+        lputv %w.5 %tmp.14;
+        symbol [ w %w.5 123 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 124 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_stop" ]
+        %h.6 = local;
+        symbol [ h %h.6 124 12 13 ];
+        %tmp.15 = lgetv %settings.4;
+        symbol [ settings %tmp.15 124 16 24 ];
+        symbol [ screenHeight %tmp.16 124 25 37 ];
+        %tmp.16 = getv %tmp.15 :screenHeight;
+        lputv %h.6 %tmp.16;
+        symbol [ h %h.6 124 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 125 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_stop" ]
+        %app.7 = local;
+        symbol [ app %app.7 125 12 15 ];
+        symbol [ App %tmp.17 125 18 21 ];
+        %tmp.17 = getm $.Toybox.Application;
+        symbol [ getApp %tmp.18 125 22 28 ];
+        %tmp.18 = getv function %tmp.17 :getApp;
+        %tmp.19 = invoke %tmp.17 %tmp.18();
+        lputv %app.7 %tmp.19;
+        symbol [ app %app.7 125 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 127 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_127_8_130_8_if_stmt:
+        %tmp.20 = lgetv %y.3;
+        symbol [ y %tmp.20 127 12 13 ];
+        %tmp.21 = lgetv %h.6;
+        symbol [ h %tmp.21 127 17 18 ];
+        %tmp.22 = 60;
+        %tmp.23 = sub %tmp.21 %tmp.22;
+        %tmp.24 = gte %tmp.20 %tmp.23;
+        bf %tmp.24 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_127_8_130_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_127_8_130_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_127_25_130_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 128 12 ]
+        symbol [ Ui %tmp.25 128 12 14 ];
+        %tmp.25 = getm $.Toybox.WatchUi;
+        symbol [ popView %tmp.26 128 15 22 ];
+        %tmp.26 = getv function %tmp.25 :popView;
+        symbol [ Ui %tmp.27 128 23 25 ];
+        %tmp.27 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_DOWN %tmp.28 128 26 36 ];
+        %tmp.28 = getv %tmp.27 :SLIDE_DOWN;
+        invoke %tmp.25 %tmp.26(%tmp.28);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 129 12 ]
+        %tmp.29 = true;
+        ret %tmp.29;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_127_25_130_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_127_8_130_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_127_8_130_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 131 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_8_135_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_12_131_28_begin:
+        %tmp.30 = lgetv %y.3;
+        symbol [ y %tmp.30 131 12 13 ];
+        %tmp.31 = 55;
+        %tmp.32 = gte %tmp.30 %tmp.31;
+        bf %tmp.32 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_8_135_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_23_131_28_true:
+        %tmp.33 = lgetv %y.3;
+        symbol [ y %tmp.33 131 23 24 ];
+        %tmp.34 = 171;
+        %tmp.35 = lte %tmp.33 %tmp.34;
+        push %tmp.35;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_23_131_28_end:
+        %tmp.36 = phi [%tmp.32 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_12_131_28_begin] [%tmp.35 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_23_131_28_true] [%tmp.36 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_23_131_28_end];
+        bf %tmp.36 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_8_135_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_8_135_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_33_135_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 132 12 ]
+        symbol [ Ui %tmp.37 132 12 14 ];
+        %tmp.37 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.38 132 15 23 ];
+        %tmp.38 = getv function %tmp.37 :pushView;
+        symbol [ Ui %tmp.41 132 28 30 ];
+        %tmp.41 = getm $.Toybox.WatchUi;
+        symbol [ TextPicker %tmp.42 132 31 41 ];
+        %tmp.42 = getv function ? %tmp.41 :TextPicker;
+        %tmp.43 = lgetv %app.7;
+        symbol [ app %tmp.43 132 42 45 ];
+        symbol [ getButtonLetter %tmp.44 132 46 61 ];
+        %tmp.44 = getv function %tmp.43 :getButtonLetter;
+        symbol [ _index %tmp.46 132 62 68 ];
+        %tmp.46 = getv ? :_index;
+        %tmp.47 = invoke %tmp.43 %tmp.44(%tmp.46);
+        %tmp.39 = newc %tmp.42 (%tmp.47);
+        symbol [ KeyOutputTextPickerDelegate %tmp.51 133 20 47 ];
+        %tmp.51 = getv ? :KeyOutputTextPickerDelegate;
+        symbol [ _index %tmp.53 133 48 54 ];
+        %tmp.53 = getv ? :_index;
+        %tmp.48 = newc %tmp.51 (%tmp.53);
+        symbol [ Ui %tmp.54 133 57 59 ];
+        %tmp.54 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_UP %tmp.55 133 60 68 ];
+        %tmp.55 = getv %tmp.54 :SLIDE_UP;
+        invoke %tmp.37 %tmp.38(%tmp.39, %tmp.48, %tmp.55);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 134 12 ]
+        %tmp.56 = true;
+        ret %tmp.56;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_33_135_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_8_135_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_131_8_135_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 136 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_8_140_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_12_136_29_begin:
+        %tmp.57 = lgetv %y.3;
+        symbol [ y %tmp.57 136 12 13 ];
+        %tmp.58 = 195;
+        %tmp.59 = gte %tmp.57 %tmp.58;
+        bf %tmp.59 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_8_140_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_24_136_29_true:
+        %tmp.60 = lgetv %y.3;
+        symbol [ y %tmp.60 136 24 25 ];
+        %tmp.61 = 300;
+        %tmp.62 = lte %tmp.60 %tmp.61;
+        push %tmp.62;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_24_136_29_end:
+        %tmp.63 = phi [%tmp.59 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_12_136_29_begin] [%tmp.62 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_24_136_29_true] [%tmp.63 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_24_136_29_end];
+        bf %tmp.63 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_8_140_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_8_140_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_34_140_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 137 12 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_34_140_8_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_34_140_8_stop" ]
+        %editor.8 = local;
+        symbol [ editor %editor.8 137 16 22 ];
+        symbol [ LabelEditorView %tmp.67 137 29 44 ];
+        %tmp.67 = getv ? :LabelEditorView;
+        symbol [ _index %tmp.69 137 45 51 ];
+        %tmp.69 = getv ? :_index;
+        %tmp.64 = newc %tmp.67 (%tmp.69);
+        lputv %editor.8 %tmp.64;
+        symbol [ editor %editor.8 137 16 22 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 138 12 ]
+        symbol [ Ui %tmp.70 138 12 14 ];
+        %tmp.70 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.71 138 15 23 ];
+        %tmp.71 = getv function %tmp.70 :pushView;
+        %tmp.72 = lgetv %editor.8;
+        symbol [ editor %tmp.72 138 24 30 ];
+        symbol [ LabelEditorDelegate %tmp.76 138 36 55 ];
+        %tmp.76 = getv ? :LabelEditorDelegate;
+        symbol [ _index %tmp.78 138 56 62 ];
+        %tmp.78 = getv ? :_index;
+        %tmp.79 = lgetv %editor.8;
+        symbol [ editor %tmp.79 138 64 70 ];
+        %tmp.73 = newc %tmp.76 (%tmp.78, %tmp.79);
+        symbol [ Ui %tmp.80 138 73 75 ];
+        %tmp.80 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_UP %tmp.81 138 76 84 ];
+        %tmp.81 = getv %tmp.80 :SLIDE_UP;
+        invoke %tmp.70 %tmp.71(%tmp.72, %tmp.73, %tmp.81);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 139 12 ]
+        %tmp.82 = true;
+        ret %tmp.82;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_34_140_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_8_140_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_136_8_140_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 141 8 ]
+        %tmp.83 = true;
+        ret %tmp.83;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_118_26_142_4_stop:
+    }
+}
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 145; @symbol_classdef = [KeyOutputTextPickerDelegate,145,6,33]; @symbol_extends<0> = [Ui,145,42,44]; @symbol_extends<1> = [TextPickerDelegate,145,45,63]; ]
+class KeyOutputTextPickerDelegate extends Ui.TextPickerDelegate {
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 145; ]
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 145; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 146; @position = 8; @symbol_vardef = [_index,146,8,14]; ]
+    var _index;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 148; @symbol_functiondef = [initialize,148,13,23]; @symbol_param<0> = [index,148,24,29]; ]
+    function initialize(index) as Void {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_148_31_151_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 149 8 ]
+        symbol [ TextPickerDelegate %tmp.2 149 8 26 ];
+        %tmp.2 = getv ? :TextPickerDelegate;
+        symbol [ initialize %tmp.3 149 27 37 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 150 8 ]
+        %tmp.4 = lgetv %index;
+        symbol [ index %tmp.4 150 17 22 ];
+        symbol [ _index ? 150 8 14 ];
+        putv self :_index %tmp.4;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_148_31_151_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 153; @symbol_functiondef = [onTextEntered,153,13,26]; @symbol_param<0> = [text,153,27,31]; @symbol_param<1> = [changed,153,33,40]; ]
+    function onTextEntered(text, changed) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_153_42_161_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 154 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_153_42_161_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_153_42_161_4_stop" ]
+        %app.1 = local;
+        symbol [ app %app.1 154 12 15 ];
+        symbol [ App %tmp.1 154 18 21 ];
+        %tmp.1 = getm $.Toybox.Application;
+        symbol [ getApp %tmp.2 154 22 28 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %app.1 %tmp.3;
+        symbol [ app %app.1 154 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 155 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_155_8_159_8_if_stmt:
+        %tmp.4 = lgetv %app.1;
+        symbol [ app %tmp.4 155 12 15 ];
+        symbol [ setButtonCharacter %tmp.5 155 16 34 ];
+        %tmp.5 = getv function %tmp.4 :setButtonCharacter;
+        symbol [ _index %tmp.7 155 35 41 ];
+        %tmp.7 = getv ? :_index;
+        %tmp.8 = lgetv %text;
+        symbol [ text %tmp.8 155 43 47 ];
+        %tmp.9 = invoke %tmp.4 %tmp.5(%tmp.7, %tmp.8);
+        bf %tmp.9 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_155_8_159_8_if_else_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_155_8_159_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_155_50_157_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 156 12 ]
+        symbol [ Ui %tmp.10 156 12 14 ];
+        %tmp.10 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.11 156 15 28 ];
+        %tmp.11 = getv function %tmp.10 :requestUpdate;
+        invoke %tmp.10 %tmp.11();
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_155_50_157_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_155_8_159_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_155_8_159_8_if_else_false:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_157_15_159_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 158 12 ]
+        %tmp.12 = lgetv %app.1;
+        symbol [ app %tmp.12 158 12 15 ];
+        symbol [ setStatus %tmp.13 158 16 25 ];
+        %tmp.13 = getv function %tmp.12 :setStatus;
+        %tmp.14 = "BITTE A-Z ODER 0-9";
+        invoke %tmp.12 %tmp.13(%tmp.14);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_157_15_159_8_stop:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_155_8_159_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 160 8 ]
+        %tmp.15 = true;
+        ret %tmp.15;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_153_42_161_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 163; @symbol_functiondef = [onCancel,163,13,21]; ]
+    function onCancel() {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_163_24_163_39_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 163 26 ]
+        %tmp.1 = true;
+        ret %tmp.1;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_163_24_163_39_stop:
+    }
+}
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 166; @symbol_classdef = [LabelEditorView,166,6,21]; @symbol_extends<0> = [Ui,166,30,32]; @symbol_extends<1> = [View,166,33,37]; ]
+class LabelEditorView extends Ui.View {
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 166; ]
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 166; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 167; @position = 8; @symbol_vardef = [_index,167,8,14]; ]
+    var _index;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 168; @position = 8; @symbol_vardef = [_value,168,8,14]; ]
+    var _value;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 170; @symbol_functiondef = [initialize,170,13,23]; @symbol_param<0> = [index,170,24,29]; ]
+    function initialize(index) as Void {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_170_31_175_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 171 8 ]
+        symbol [ View %tmp.2 171 8 12 ];
+        %tmp.2 = getv ? :View;
+        symbol [ initialize %tmp.3 171 13 23 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 172 8 ]
+        %tmp.4 = lgetv %index;
+        symbol [ index %tmp.4 172 17 22 ];
+        symbol [ _index ? 172 8 14 ];
+        putv self :_index %tmp.4;
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 173 8 ]
+        symbol [ App %tmp.5 173 17 20 ];
+        %tmp.5 = getm $.Toybox.Application;
+        symbol [ getApp %tmp.6 173 21 27 ];
+        %tmp.6 = getv function %tmp.5 :getApp;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        symbol [ getButtonLabel %tmp.8 173 30 44 ];
+        %tmp.8 = getv function %tmp.7 :getButtonLabel;
+        %tmp.9 = lgetv %index;
+        symbol [ index %tmp.9 173 45 50 ];
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        symbol [ _value ? 173 8 14 ];
+        putv self :_value %tmp.10;
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 174 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_174_8_174_70_if_stmt:
+        symbol [ _value %tmp.12 174 12 18 ];
+        %tmp.12 = getv ? :_value;
+        symbol [ length %tmp.13 174 19 25 ];
+        %tmp.13 = getv function %tmp.12 :length;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        %tmp.15 = 10;
+        %tmp.16 = gt %tmp.14 %tmp.15;
+        bf %tmp.16 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_174_8_174_70_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_174_8_174_70_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_174_34_174_70_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 174 36 ]
+        symbol [ _value %tmp.18 174 45 51 ];
+        %tmp.18 = getv ? :_value;
+        symbol [ substring %tmp.19 174 52 61 ];
+        %tmp.19 = getv function %tmp.18 :substring;
+        %tmp.20 = 0;
+        %tmp.21 = 10;
+        %tmp.22 = invoke %tmp.18 %tmp.19(%tmp.20, %tmp.21);
+        symbol [ _value ? 174 36 42 ];
+        putv self :_value %tmp.22;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_174_34_174_70_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_174_8_174_70_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_174_8_174_70_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_170_31_175_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 177; @symbol_functiondef = [append,177,13,19]; @symbol_param<0> = [text,177,20,24]; ]
+    function append(text) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_177_26_180_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 178 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_178_8_178_52_if_stmt:
+        symbol [ _value %tmp.2 178 12 18 ];
+        %tmp.2 = getv ? :_value;
+        symbol [ length %tmp.3 178 19 25 ];
+        %tmp.3 = getv function %tmp.2 :length;
+        %tmp.4 = invoke %tmp.2 %tmp.3();
+        %tmp.5 = 10;
+        %tmp.6 = lt %tmp.4 %tmp.5;
+        bf %tmp.6 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_178_8_178_52_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_178_8_178_52_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_178_34_178_52_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 178 36 ]
+        symbol [ _value %tmp.7 178 36 42 ];
+        %tmp.7 = getv self :_value;
+        %tmp.8 = lgetv %text;
+        symbol [ text %tmp.8 178 46 50 ];
+        %tmp.9 = add %tmp.7 %tmp.8;
+        symbol [ _value ? 178 36 42 ];
+        putv self :_value dup %tmp.9;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_178_34_178_52_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_178_8_178_52_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_178_8_178_52_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 179 8 ]
+        symbol [ Ui %tmp.10 179 8 10 ];
+        %tmp.10 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.11 179 11 24 ];
+        %tmp.11 = getv function %tmp.10 :requestUpdate;
+        invoke %tmp.10 %tmp.11();
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_177_26_180_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 182; @symbol_functiondef = [deleteLast,182,13,23]; ]
+    function deleteLast() {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_182_26_185_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 183 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_183_8_183_86_if_stmt:
+        symbol [ _value %tmp.2 183 12 18 ];
+        %tmp.2 = getv ? :_value;
+        symbol [ length %tmp.3 183 19 25 ];
+        %tmp.3 = getv function %tmp.2 :length;
+        %tmp.4 = invoke %tmp.2 %tmp.3();
+        %tmp.5 = 0;
+        %tmp.6 = gt %tmp.4 %tmp.5;
+        bf %tmp.6 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_183_8_183_86_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_183_8_183_86_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_183_33_183_86_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 183 35 ]
+        symbol [ _value %tmp.8 183 44 50 ];
+        %tmp.8 = getv ? :_value;
+        symbol [ substring %tmp.9 183 51 60 ];
+        %tmp.9 = getv function %tmp.8 :substring;
+        %tmp.10 = 0;
+        symbol [ _value %tmp.12 183 64 70 ];
+        %tmp.12 = getv ? :_value;
+        symbol [ length %tmp.13 183 71 77 ];
+        %tmp.13 = getv function %tmp.12 :length;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        %tmp.15 = 1;
+        %tmp.16 = sub %tmp.14 %tmp.15;
+        %tmp.17 = invoke %tmp.8 %tmp.9(%tmp.10, %tmp.16);
+        symbol [ _value ? 183 35 41 ];
+        putv self :_value %tmp.17;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_183_33_183_86_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_183_8_183_86_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_183_8_183_86_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 184 8 ]
+        symbol [ Ui %tmp.18 184 8 10 ];
+        %tmp.18 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.19 184 11 24 ];
+        %tmp.19 = getv function %tmp.18 :requestUpdate;
+        invoke %tmp.18 %tmp.19();
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_182_26_185_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 187; @symbol_functiondef = [clearText,187,13,22]; ]
+    function clearText() {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_187_25_190_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 188 8 ]
+        %tmp.1 = "";
+        symbol [ _value ? 188 8 14 ];
+        putv self :_value %tmp.1;
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 189 8 ]
+        symbol [ Ui %tmp.2 189 8 10 ];
+        %tmp.2 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.3 189 11 24 ];
+        %tmp.3 = getv function %tmp.2 :requestUpdate;
+        invoke %tmp.2 %tmp.3();
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_187_25_190_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 192; @symbol_functiondef = [save,192,13,17]; ]
+    function save() {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_192_20_195_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 193 8 ]
+        symbol [ App %tmp.1 193 8 11 ];
+        %tmp.1 = getm $.Toybox.Application;
+        symbol [ getApp %tmp.2 193 12 18 ];
+        %tmp.2 = getv function %tmp.1 :getApp;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ setProperty %tmp.4 193 21 32 ];
+        %tmp.4 = getv function %tmp.3 :setProperty;
+        %tmp.5 = "label";
+        symbol [ _index %tmp.7 193 44 50 ];
+        %tmp.7 = getv ? :_index;
+        %tmp.8 = 1;
+        %tmp.9 = add %tmp.7 %tmp.8;
+        %tmp.10 = add %tmp.5 %tmp.9;
+        symbol [ _value %tmp.12 193 57 63 ];
+        %tmp.12 = getv ? :_value;
+        invoke %tmp.3 %tmp.4(%tmp.10, %tmp.12);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 194 8 ]
+        symbol [ Ui %tmp.13 194 8 10 ];
+        %tmp.13 = getm $.Toybox.WatchUi;
+        symbol [ popView %tmp.14 194 11 18 ];
+        %tmp.14 = getv function %tmp.13 :popView;
+        symbol [ Ui %tmp.15 194 19 21 ];
+        %tmp.15 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_DOWN %tmp.16 194 22 32 ];
+        %tmp.16 = getv %tmp.15 :SLIDE_DOWN;
+        invoke %tmp.13 %tmp.14(%tmp.16);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_192_20_195_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 197; @symbol_functiondef = [cancel,197,13,19]; ]
+    function cancel() {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_197_22_199_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 198 8 ]
+        symbol [ Ui %tmp.1 198 8 10 ];
+        %tmp.1 = getm $.Toybox.WatchUi;
+        symbol [ popView %tmp.2 198 11 18 ];
+        %tmp.2 = getv function %tmp.1 :popView;
+        symbol [ Ui %tmp.3 198 19 21 ];
+        %tmp.3 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_DOWN %tmp.4 198 22 32 ];
+        %tmp.4 = getv %tmp.3 :SLIDE_DOWN;
+        invoke %tmp.1 %tmp.2(%tmp.4);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_197_22_199_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 201; @symbol_functiondef = [onUpdate,201,13,21]; @symbol_param<0> = [dc,201,22,24]; ]
+    function onUpdate(dc) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_201_26_227_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 202 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_201_26_227_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_201_26_227_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 202 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 202 16 18 ];
+        symbol [ getWidth %tmp.2 202 19 27 ];
+        %tmp.2 = getv function %tmp.1 :getWidth;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %w.1 %tmp.3;
+        symbol [ w %w.1 202 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 203 8 ]
+        %tmp.4 = lgetv %dc;
+        symbol [ dc %tmp.4 203 8 10 ];
+        symbol [ setColor %tmp.5 203 11 19 ];
+        %tmp.5 = getv function %tmp.4 :setColor;
+        symbol [ Gfx %tmp.6 203 20 23 ];
+        %tmp.6 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.7 203 24 35 ];
+        %tmp.7 = getv %tmp.6 :COLOR_WHITE;
+        symbol [ Gfx %tmp.8 203 37 40 ];
+        %tmp.8 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.9 203 41 52 ];
+        %tmp.9 = getv %tmp.8 :COLOR_BLACK;
+        invoke %tmp.4 %tmp.5(%tmp.7, %tmp.9);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 204 8 ]
+        %tmp.10 = lgetv %dc;
+        symbol [ dc %tmp.10 204 8 10 ];
+        symbol [ clear %tmp.11 204 11 16 ];
+        %tmp.11 = getv function %tmp.10 :clear;
+        invoke %tmp.10 %tmp.11();
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 205 8 ]
+        %tmp.12 = lgetv %dc;
+        symbol [ dc %tmp.12 205 8 10 ];
+        symbol [ drawText %tmp.13 205 11 19 ];
+        %tmp.13 = getv function %tmp.12 :drawText;
+        %tmp.14 = lgetv %w.1;
+        symbol [ w %tmp.14 205 20 21 ];
+        %tmp.15 = 2;
+        %tmp.16 = div %tmp.14 %tmp.15;
+        %tmp.17 = 4;
+        symbol [ Gfx %tmp.18 205 30 33 ];
+        %tmp.18 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.19 205 34 44 ];
+        %tmp.19 = getv %tmp.18 :FONT_SMALL;
+        %tmp.20 = "NAME TASTE ";
+        symbol [ _index %tmp.22 205 63 69 ];
+        %tmp.22 = getv ? :_index;
+        %tmp.23 = 1;
+        %tmp.24 = add %tmp.22 %tmp.23;
+        %tmp.25 = add %tmp.20 %tmp.24;
+        symbol [ Gfx %tmp.26 205 76 79 ];
+        %tmp.26 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.27 205 80 99 ];
+        %tmp.27 = getv %tmp.26 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.12 %tmp.13(%tmp.16, %tmp.17, %tmp.19, %tmp.25, %tmp.27);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 207 8 ]
+        %tmp.28 = lgetv %dc;
+        symbol [ dc %tmp.28 207 8 10 ];
+        symbol [ setColor %tmp.29 207 11 19 ];
+        %tmp.29 = getv function %tmp.28 :setColor;
+        symbol [ Gfx %tmp.30 207 20 23 ];
+        %tmp.30 = getm $.Toybox.Graphics;
+        symbol [ COLOR_YELLOW %tmp.31 207 24 36 ];
+        %tmp.31 = getv %tmp.30 :COLOR_YELLOW;
+        symbol [ Gfx %tmp.32 207 38 41 ];
+        %tmp.32 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.33 207 42 53 ];
+        %tmp.33 = getv %tmp.32 :COLOR_BLACK;
+        invoke %tmp.28 %tmp.29(%tmp.31, %tmp.33);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 208 8 ]
+        %tmp.34 = lgetv %dc;
+        symbol [ dc %tmp.34 208 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.35 208 11 31 ];
+        %tmp.35 = getv function %tmp.34 :fillRoundedRectangle;
+        %tmp.36 = 10;
+        %tmp.37 = 25;
+        %tmp.38 = lgetv %w.1;
+        symbol [ w %tmp.38 208 40 41 ];
+        %tmp.39 = 20;
+        %tmp.40 = sub %tmp.38 %tmp.39;
+        %tmp.41 = 42;
+        %tmp.42 = 6;
+        invoke %tmp.34 %tmp.35(%tmp.36, %tmp.37, %tmp.40, %tmp.41, %tmp.42);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 209 8 ]
+        %tmp.43 = lgetv %dc;
+        symbol [ dc %tmp.43 209 8 10 ];
+        symbol [ setColor %tmp.44 209 11 19 ];
+        %tmp.44 = getv function %tmp.43 :setColor;
+        symbol [ Gfx %tmp.45 209 20 23 ];
+        %tmp.45 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.46 209 24 35 ];
+        %tmp.46 = getv %tmp.45 :COLOR_BLACK;
+        symbol [ Gfx %tmp.47 209 37 40 ];
+        %tmp.47 = getm $.Toybox.Graphics;
+        symbol [ COLOR_YELLOW %tmp.48 209 41 53 ];
+        %tmp.48 = getv %tmp.47 :COLOR_YELLOW;
+        invoke %tmp.43 %tmp.44(%tmp.46, %tmp.48);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 210 8 ]
+        %tmp.49 = lgetv %dc;
+        symbol [ dc %tmp.49 210 8 10 ];
+        symbol [ drawText %tmp.50 210 11 19 ];
+        %tmp.50 = getv function %tmp.49 :drawText;
+        %tmp.51 = lgetv %w.1;
+        symbol [ w %tmp.51 210 20 21 ];
+        %tmp.52 = 2;
+        %tmp.53 = div %tmp.51 %tmp.52;
+        %tmp.54 = 36;
+        symbol [ Gfx %tmp.55 210 31 34 ];
+        %tmp.55 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.56 210 35 46 ];
+        %tmp.56 = getv %tmp.55 :FONT_MEDIUM;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_210_48_210_79_begin:
+        symbol [ _value %tmp.58 210 48 54 ];
+        %tmp.58 = getv ? :_value;
+        symbol [ equals %tmp.59 210 55 61 ];
+        %tmp.59 = getv function %tmp.58 :equals;
+        %tmp.60 = "";
+        %tmp.61 = invoke %tmp.58 %tmp.59(%tmp.60);
+        bf %tmp.61 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_210_48_210_79_else_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_210_48_210_79_true:
+        %tmp.62 = "(leer)";
+        push %tmp.62;
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_210_48_210_79_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_210_48_210_79_else_false:
+        symbol [ _value %tmp.64 210 79 85 ];
+        %tmp.64 = getv ? :_value;
+        push %tmp.64;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_210_48_210_79_end:
+        %tmp.65 = phi [%tmp.61 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_210_48_210_79_begin] [%tmp.62 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_210_48_210_79_true] [%tmp.64 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_210_48_210_79_else_false] [%tmp.65 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_210_48_210_79_end];
+        symbol [ Gfx %tmp.66 210 87 90 ];
+        %tmp.66 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.67 210 91 110 ];
+        %tmp.67 = getv %tmp.66 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.49 %tmp.50(%tmp.53, %tmp.54, %tmp.56, %tmp.65, %tmp.67);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 211 8 ]
+        %tmp.68 = lgetv %dc;
+        symbol [ dc %tmp.68 211 8 10 ];
+        symbol [ setColor %tmp.69 211 11 19 ];
+        %tmp.69 = getv function %tmp.68 :setColor;
+        symbol [ Gfx %tmp.70 211 20 23 ];
+        %tmp.70 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.71 211 24 37 ];
+        %tmp.71 = getv %tmp.70 :COLOR_LT_GRAY;
+        symbol [ Gfx %tmp.72 211 39 42 ];
+        %tmp.72 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.73 211 43 54 ];
+        %tmp.73 = getv %tmp.72 :COLOR_BLACK;
+        invoke %tmp.68 %tmp.69(%tmp.71, %tmp.73);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 212 8 ]
+        %tmp.74 = lgetv %dc;
+        symbol [ dc %tmp.74 212 8 10 ];
+        symbol [ drawText %tmp.75 212 11 19 ];
+        %tmp.75 = getv function %tmp.74 :drawText;
+        %tmp.76 = lgetv %w.1;
+        symbol [ w %tmp.76 212 20 21 ];
+        %tmp.77 = 18;
+        %tmp.78 = sub %tmp.76 %tmp.77;
+        %tmp.79 = 68;
+        symbol [ Gfx %tmp.80 212 32 35 ];
+        %tmp.80 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.81 212 36 46 ];
+        %tmp.81 = getv %tmp.80 :FONT_XTINY;
+        symbol [ _value %tmp.83 212 48 54 ];
+        %tmp.83 = getv ? :_value;
+        symbol [ length %tmp.84 212 55 61 ];
+        %tmp.84 = getv function %tmp.83 :length;
+        %tmp.85 = invoke %tmp.83 %tmp.84();
+        %tmp.86 = "/10";
+        %tmp.87 = add %tmp.85 %tmp.86;
+        symbol [ Gfx %tmp.88 212 73 76 ];
+        %tmp.88 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_RIGHT %tmp.89 212 77 95 ];
+        %tmp.89 = getv %tmp.88 :TEXT_JUSTIFY_RIGHT;
+        invoke %tmp.74 %tmp.75(%tmp.78, %tmp.79, %tmp.81, %tmp.87, %tmp.89);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 214 8 ]
+        %tmp.90 = self;
+        symbol [ drawLetters %tmp.91 214 8 19 ];
+        %tmp.91 = getv function %tmp.90 :drawLetters;
+        %tmp.92 = lgetv %dc;
+        symbol [ dc %tmp.92 214 20 22 ];
+        %tmp.93 = lgetv %w.1;
+        symbol [ w %tmp.93 214 24 25 ];
+        %tmp.94 = "QWERTYUIOP";
+        symbol [ LabelEditorLayout %tmp.96 214 41 58 ];
+        %tmp.96 = getv ? :LabelEditorLayout;
+        symbol [ ROW_1_Y %tmp.97 214 59 66 ];
+        %tmp.97 = getv %tmp.96 :ROW_1_Y;
+        invoke %tmp.90 %tmp.91(%tmp.92, %tmp.93, %tmp.94, %tmp.97);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 215 8 ]
+        %tmp.98 = self;
+        symbol [ drawLetters %tmp.99 215 8 19 ];
+        %tmp.99 = getv function %tmp.98 :drawLetters;
+        %tmp.100 = lgetv %dc;
+        symbol [ dc %tmp.100 215 20 22 ];
+        %tmp.101 = lgetv %w.1;
+        symbol [ w %tmp.101 215 24 25 ];
+        %tmp.102 = "ASDFGHJKL";
+        symbol [ LabelEditorLayout %tmp.104 215 40 57 ];
+        %tmp.104 = getv ? :LabelEditorLayout;
+        symbol [ ROW_2_Y %tmp.105 215 58 65 ];
+        %tmp.105 = getv %tmp.104 :ROW_2_Y;
+        invoke %tmp.98 %tmp.99(%tmp.100, %tmp.101, %tmp.102, %tmp.105);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 216 8 ]
+        %tmp.106 = self;
+        symbol [ drawLetters %tmp.107 216 8 19 ];
+        %tmp.107 = getv function %tmp.106 :drawLetters;
+        %tmp.108 = lgetv %dc;
+        symbol [ dc %tmp.108 216 20 22 ];
+        %tmp.109 = lgetv %w.1;
+        symbol [ w %tmp.109 216 24 25 ];
+        %tmp.110 = "ZXCVBNM";
+        symbol [ LabelEditorLayout %tmp.112 216 38 55 ];
+        %tmp.112 = getv ? :LabelEditorLayout;
+        symbol [ ROW_3_Y %tmp.113 216 56 63 ];
+        %tmp.113 = getv %tmp.112 :ROW_3_Y;
+        invoke %tmp.106 %tmp.107(%tmp.108, %tmp.109, %tmp.110, %tmp.113);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 217 8 ]
+        %tmp.114 = self;
+        symbol [ drawLetters %tmp.115 217 8 19 ];
+        %tmp.115 = getv function %tmp.114 :drawLetters;
+        %tmp.116 = lgetv %dc;
+        symbol [ dc %tmp.116 217 20 22 ];
+        %tmp.117 = lgetv %w.1;
+        symbol [ w %tmp.117 217 24 25 ];
+        %tmp.118 = "1234567890";
+        symbol [ LabelEditorLayout %tmp.120 217 41 58 ];
+        %tmp.120 = getv ? :LabelEditorLayout;
+        symbol [ DIGITS_Y %tmp.121 217 59 67 ];
+        %tmp.121 = getv %tmp.120 :DIGITS_Y;
+        invoke %tmp.114 %tmp.115(%tmp.116, %tmp.117, %tmp.118, %tmp.121);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 218 8 ]
+        %tmp.122 = self;
+        symbol [ drawButton %tmp.123 218 8 18 ];
+        %tmp.123 = getv function %tmp.122 :drawButton;
+        %tmp.124 = lgetv %dc;
+        symbol [ dc %tmp.124 218 19 21 ];
+        %tmp.125 = 10;
+        symbol [ LabelEditorLayout %tmp.127 218 27 44 ];
+        %tmp.127 = getv ? :LabelEditorLayout;
+        symbol [ SPACE_Y %tmp.128 218 45 52 ];
+        %tmp.128 = getv %tmp.127 :SPACE_Y;
+        %tmp.129 = lgetv %w.1;
+        symbol [ w %tmp.129 218 54 55 ];
+        %tmp.130 = 20;
+        %tmp.131 = sub %tmp.129 %tmp.130;
+        %tmp.132 = 34;
+        %tmp.133 = "LEERZEICHEN";
+        invoke %tmp.122 %tmp.123(%tmp.124, %tmp.125, %tmp.128, %tmp.131, %tmp.132, %tmp.133);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 220 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_201_26_227_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_201_26_227_4_stop" ]
+        %gap.2 = local;
+        symbol [ gap %gap.2 220 12 15 ];
+        %tmp.134 = 4;
+        lputv %gap.2 %tmp.134;
+        symbol [ gap %gap.2 220 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 221 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_201_26_227_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_201_26_227_4_stop" ]
+        %x.3 = local;
+        symbol [ x %x.3 221 12 13 ];
+        %tmp.135 = 10;
+        lputv %x.3 %tmp.135;
+        symbol [ x %x.3 221 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 222 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_201_26_227_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_201_26_227_4_stop" ]
+        %buttonW.4 = local;
+        symbol [ buttonW %buttonW.4 222 12 19 ];
+        %tmp.136 = lgetv %w.1;
+        symbol [ w %tmp.136 222 23 24 ];
+        %tmp.137 = 20;
+        %tmp.138 = sub %tmp.136 %tmp.137;
+        %tmp.139 = 3;
+        %tmp.140 = lgetv %gap.2;
+        symbol [ gap %tmp.140 222 36 39 ];
+        %tmp.141 = mul %tmp.139 %tmp.140;
+        %tmp.142 = sub %tmp.138 %tmp.141;
+        %tmp.143 = 4;
+        %tmp.144 = div %tmp.142 %tmp.143;
+        lputv %buttonW.4 %tmp.144;
+        symbol [ buttonW %buttonW.4 222 12 19 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 223 8 ]
+        %tmp.145 = self;
+        symbol [ drawButton %tmp.146 223 8 18 ];
+        %tmp.146 = getv function %tmp.145 :drawButton;
+        %tmp.147 = lgetv %dc;
+        symbol [ dc %tmp.147 223 19 21 ];
+        %tmp.148 = lgetv %x.3;
+        symbol [ x %tmp.148 223 23 24 ];
+        symbol [ LabelEditorLayout %tmp.150 223 26 43 ];
+        %tmp.150 = getv ? :LabelEditorLayout;
+        symbol [ CONTROL_Y %tmp.151 223 44 53 ];
+        %tmp.151 = getv %tmp.150 :CONTROL_Y;
+        %tmp.152 = lgetv %buttonW.4;
+        symbol [ buttonW %tmp.152 223 55 62 ];
+        %tmp.153 = 44;
+        %tmp.154 = "ABBR.";
+        invoke %tmp.145 %tmp.146(%tmp.147, %tmp.148, %tmp.151, %tmp.152, %tmp.153, %tmp.154);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 223 78 ]
+        %tmp.155 = lgetv %x.3;
+        symbol [ x %tmp.155 223 78 79 ];
+        %tmp.156 = lgetv %buttonW.4;
+        symbol [ buttonW %tmp.156 223 83 90 ];
+        %tmp.157 = lgetv %gap.2;
+        symbol [ gap %tmp.157 223 93 96 ];
+        %tmp.158 = add %tmp.156 %tmp.157;
+        %tmp.159 = add %tmp.155 %tmp.158;
+        lputv %x.3 %tmp.159;
+        symbol [ x %x.3 223 78 79 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 224 8 ]
+        %tmp.160 = self;
+        symbol [ drawButton %tmp.161 224 8 18 ];
+        %tmp.161 = getv function %tmp.160 :drawButton;
+        %tmp.162 = lgetv %dc;
+        symbol [ dc %tmp.162 224 19 21 ];
+        %tmp.163 = lgetv %x.3;
+        symbol [ x %tmp.163 224 23 24 ];
+        symbol [ LabelEditorLayout %tmp.165 224 26 43 ];
+        %tmp.165 = getv ? :LabelEditorLayout;
+        symbol [ CONTROL_Y %tmp.166 224 44 53 ];
+        %tmp.166 = getv %tmp.165 :CONTROL_Y;
+        %tmp.167 = lgetv %buttonW.4;
+        symbol [ buttonW %tmp.167 224 55 62 ];
+        %tmp.168 = 44;
+        %tmp.169 = "DEL";
+        invoke %tmp.160 %tmp.161(%tmp.162, %tmp.163, %tmp.166, %tmp.167, %tmp.168, %tmp.169);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 224 76 ]
+        %tmp.170 = lgetv %x.3;
+        symbol [ x %tmp.170 224 76 77 ];
+        %tmp.171 = lgetv %buttonW.4;
+        symbol [ buttonW %tmp.171 224 81 88 ];
+        %tmp.172 = lgetv %gap.2;
+        symbol [ gap %tmp.172 224 91 94 ];
+        %tmp.173 = add %tmp.171 %tmp.172;
+        %tmp.174 = add %tmp.170 %tmp.173;
+        lputv %x.3 %tmp.174;
+        symbol [ x %x.3 224 76 77 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 225 8 ]
+        %tmp.175 = self;
+        symbol [ drawButton %tmp.176 225 8 18 ];
+        %tmp.176 = getv function %tmp.175 :drawButton;
+        %tmp.177 = lgetv %dc;
+        symbol [ dc %tmp.177 225 19 21 ];
+        %tmp.178 = lgetv %x.3;
+        symbol [ x %tmp.178 225 23 24 ];
+        symbol [ LabelEditorLayout %tmp.180 225 26 43 ];
+        %tmp.180 = getv ? :LabelEditorLayout;
+        symbol [ CONTROL_Y %tmp.181 225 44 53 ];
+        %tmp.181 = getv %tmp.180 :CONTROL_Y;
+        %tmp.182 = lgetv %buttonW.4;
+        symbol [ buttonW %tmp.182 225 55 62 ];
+        %tmp.183 = 44;
+        %tmp.184 = "LEER";
+        invoke %tmp.175 %tmp.176(%tmp.177, %tmp.178, %tmp.181, %tmp.182, %tmp.183, %tmp.184);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 225 77 ]
+        %tmp.185 = lgetv %x.3;
+        symbol [ x %tmp.185 225 77 78 ];
+        %tmp.186 = lgetv %buttonW.4;
+        symbol [ buttonW %tmp.186 225 82 89 ];
+        %tmp.187 = lgetv %gap.2;
+        symbol [ gap %tmp.187 225 92 95 ];
+        %tmp.188 = add %tmp.186 %tmp.187;
+        %tmp.189 = add %tmp.185 %tmp.188;
+        lputv %x.3 %tmp.189;
+        symbol [ x %x.3 225 77 78 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 226 8 ]
+        %tmp.190 = self;
+        symbol [ drawButton %tmp.191 226 8 18 ];
+        %tmp.191 = getv function %tmp.190 :drawButton;
+        %tmp.192 = lgetv %dc;
+        symbol [ dc %tmp.192 226 19 21 ];
+        %tmp.193 = lgetv %x.3;
+        symbol [ x %tmp.193 226 23 24 ];
+        symbol [ LabelEditorLayout %tmp.195 226 26 43 ];
+        %tmp.195 = getv ? :LabelEditorLayout;
+        symbol [ CONTROL_Y %tmp.196 226 44 53 ];
+        %tmp.196 = getv %tmp.195 :CONTROL_Y;
+        %tmp.197 = lgetv %buttonW.4;
+        symbol [ buttonW %tmp.197 226 55 62 ];
+        %tmp.198 = 44;
+        %tmp.199 = "OK";
+        invoke %tmp.190 %tmp.191(%tmp.192, %tmp.193, %tmp.196, %tmp.197, %tmp.198, %tmp.199);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_201_26_227_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 229; @symbol_functiondef = [drawLetters,229,13,24]; @symbol_param<0> = [dc,229,25,27]; @symbol_param<1> = [width,229,29,34]; @symbol_param<2> = [letters,229,36,43]; @symbol_param<3> = [y,229,45,46]; ]
+    function drawLetters(dc, width, letters, y) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_229_48_238_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 230 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_229_48_238_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_229_48_238_4_stop" ]
+        %count.1 = local;
+        symbol [ count %count.1 230 12 17 ];
+        %tmp.1 = lgetv %letters;
+        symbol [ letters %tmp.1 230 20 27 ];
+        symbol [ length %tmp.2 230 28 34 ];
+        %tmp.2 = getv function %tmp.1 :length;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %count.1 %tmp.3;
+        symbol [ count %count.1 230 12 17 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 231 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_229_48_238_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_229_48_238_4_stop" ]
+        %metrics.2 = local;
+        symbol [ metrics %metrics.2 231 12 19 ];
+        symbol [ LabelEditorLayout %tmp.5 231 22 39 ];
+        %tmp.5 = getv ? :LabelEditorLayout;
+        symbol [ keyMetrics %tmp.6 231 40 50 ];
+        %tmp.6 = getv function %tmp.5 :keyMetrics;
+        %tmp.7 = lgetv %width;
+        symbol [ width %tmp.7 231 51 56 ];
+        %tmp.8 = lgetv %count.1;
+        symbol [ count %tmp.8 231 58 63 ];
+        %tmp.9 = invoke %tmp.5 %tmp.6(%tmp.7, %tmp.8);
+        lputv %metrics.2 %tmp.9;
+        symbol [ metrics %metrics.2 231 12 19 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 232 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_229_48_238_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_229_48_238_4_stop" ]
+        %start.3 = local;
+        symbol [ start %start.3 232 12 17 ];
+        %tmp.10 = lgetv %metrics.2;
+        symbol [ metrics %tmp.10 232 20 27 ];
+        %tmp.11 = 0;
+        %tmp.12 = agetv %tmp.10 %tmp.11;
+        lputv %start.3 %tmp.12;
+        symbol [ start %start.3 232 12 17 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 233 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_229_48_238_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_229_48_238_4_stop" ]
+        %keyWidth.4 = local;
+        symbol [ keyWidth %keyWidth.4 233 12 20 ];
+        %tmp.13 = lgetv %metrics.2;
+        symbol [ metrics %tmp.13 233 23 30 ];
+        %tmp.14 = 1;
+        %tmp.15 = agetv %tmp.13 %tmp.14;
+        lputv %keyWidth.4 %tmp.15;
+        symbol [ keyWidth %keyWidth.4 233 12 20 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 234 8 ]
+        for @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_test @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_incr @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_init:
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_begin" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_end" ]
+        %i.5 = local;
+        symbol [ i %i.5 234 17 18 ];
+        %tmp.16 = 0;
+        lputv %i.5 %tmp.16;
+        symbol [ i %i.5 234 17 18 ];
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_test:
+        %tmp.17 = lgetv %i.5;
+        symbol [ i %tmp.17 234 24 25 ];
+        %tmp.18 = lgetv %count.1;
+        symbol [ count %tmp.18 234 28 33 ];
+        %tmp.19 = lt %tmp.17 %tmp.18;
+        bf %tmp.19 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_begin:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_43_237_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 235 12 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_43_237_8_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_43_237_8_stop" ]
+        %x.6 = local;
+        symbol [ x %x.6 235 16 17 ];
+        %tmp.20 = lgetv %start.3;
+        symbol [ start %tmp.20 235 20 25 ];
+        %tmp.21 = lgetv %i.5;
+        symbol [ i %tmp.21 235 28 29 ];
+        %tmp.22 = lgetv %keyWidth.4;
+        symbol [ keyWidth %tmp.22 235 33 41 ];
+        symbol [ LabelEditorLayout %tmp.24 235 44 61 ];
+        %tmp.24 = getv ? :LabelEditorLayout;
+        symbol [ KEY_GAP %tmp.25 235 62 69 ];
+        %tmp.25 = getv %tmp.24 :KEY_GAP;
+        %tmp.26 = add %tmp.22 %tmp.25;
+        %tmp.27 = mul %tmp.21 %tmp.26;
+        %tmp.28 = add %tmp.20 %tmp.27;
+        lputv %x.6 %tmp.28;
+        symbol [ x %x.6 235 16 17 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 236 12 ]
+        %tmp.29 = self;
+        symbol [ drawButton %tmp.30 236 12 22 ];
+        %tmp.30 = getv function %tmp.29 :drawButton;
+        %tmp.31 = lgetv %dc;
+        symbol [ dc %tmp.31 236 23 25 ];
+        %tmp.32 = lgetv %x.6;
+        symbol [ x %tmp.32 236 27 28 ];
+        %tmp.33 = lgetv %y;
+        symbol [ y %tmp.33 236 30 31 ];
+        %tmp.34 = lgetv %keyWidth.4;
+        symbol [ keyWidth %tmp.34 236 33 41 ];
+        symbol [ LabelEditorLayout %tmp.36 236 43 60 ];
+        %tmp.36 = getv ? :LabelEditorLayout;
+        symbol [ KEY_HEIGHT %tmp.37 236 61 71 ];
+        %tmp.37 = getv %tmp.36 :KEY_HEIGHT;
+        %tmp.38 = lgetv %letters;
+        symbol [ letters %tmp.38 236 73 80 ];
+        symbol [ substring %tmp.39 236 81 90 ];
+        %tmp.39 = getv function %tmp.38 :substring;
+        %tmp.40 = lgetv %i.5;
+        symbol [ i %tmp.40 236 91 92 ];
+        %tmp.41 = lgetv %i.5;
+        symbol [ i %tmp.41 236 94 95 ];
+        %tmp.42 = 1;
+        %tmp.43 = add %tmp.41 %tmp.42;
+        %tmp.44 = invoke %tmp.38 %tmp.39(%tmp.40, %tmp.43);
+        invoke %tmp.29 %tmp.30(%tmp.31, %tmp.32, %tmp.33, %tmp.34, %tmp.37, %tmp.44);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_43_237_8_stop:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_incr:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 234 ]
+        %tmp.45 = lgetv %i.5;
+        symbol [ i %tmp.45 234 35 36 ];
+        %tmp.46 = 1;
+        %tmp.47 = add %tmp.45 %tmp.46;
+        lputv %i.5 %tmp.47;
+        symbol [ i %i.5 234 35 36 ];
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_test;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_234_8_237_8_for_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_229_48_238_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 240; @symbol_functiondef = [drawButton,240,13,23]; @symbol_param<0> = [dc,240,24,26]; @symbol_param<1> = [x,240,28,29]; @symbol_param<2> = [y,240,31,32]; @symbol_param<3> = [width,240,34,39]; @symbol_param<4> = [height,240,41,47]; @symbol_param<5> = [text,240,49,53]; ]
+    function drawButton(dc, x, y, width, height, text) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_240_55_245_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 241 8 ]
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 241 8 10 ];
+        symbol [ setColor %tmp.2 241 11 19 ];
+        %tmp.2 = getv function %tmp.1 :setColor;
+        symbol [ Gfx %tmp.3 241 20 23 ];
+        %tmp.3 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_BLUE %tmp.4 241 24 37 ];
+        %tmp.4 = getv %tmp.3 :COLOR_DK_BLUE;
+        symbol [ Gfx %tmp.5 241 39 42 ];
+        %tmp.5 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.6 241 43 54 ];
+        %tmp.6 = getv %tmp.5 :COLOR_BLACK;
+        invoke %tmp.1 %tmp.2(%tmp.4, %tmp.6);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 242 8 ]
+        %tmp.7 = lgetv %dc;
+        symbol [ dc %tmp.7 242 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.8 242 11 31 ];
+        %tmp.8 = getv function %tmp.7 :fillRoundedRectangle;
+        %tmp.9 = lgetv %x;
+        symbol [ x %tmp.9 242 32 33 ];
+        %tmp.10 = lgetv %y;
+        symbol [ y %tmp.10 242 35 36 ];
+        %tmp.11 = lgetv %width;
+        symbol [ width %tmp.11 242 38 43 ];
+        %tmp.12 = lgetv %height;
+        symbol [ height %tmp.12 242 45 51 ];
+        %tmp.13 = 4;
+        invoke %tmp.7 %tmp.8(%tmp.9, %tmp.10, %tmp.11, %tmp.12, %tmp.13);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 243 8 ]
+        %tmp.14 = lgetv %dc;
+        symbol [ dc %tmp.14 243 8 10 ];
+        symbol [ setColor %tmp.15 243 11 19 ];
+        %tmp.15 = getv function %tmp.14 :setColor;
+        symbol [ Gfx %tmp.16 243 20 23 ];
+        %tmp.16 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.17 243 24 35 ];
+        %tmp.17 = getv %tmp.16 :COLOR_WHITE;
+        symbol [ Gfx %tmp.18 243 37 40 ];
+        %tmp.18 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_BLUE %tmp.19 243 41 54 ];
+        %tmp.19 = getv %tmp.18 :COLOR_DK_BLUE;
+        invoke %tmp.14 %tmp.15(%tmp.17, %tmp.19);
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 244 8 ]
+        %tmp.20 = lgetv %dc;
+        symbol [ dc %tmp.20 244 8 10 ];
+        symbol [ drawText %tmp.21 244 11 19 ];
+        %tmp.21 = getv function %tmp.20 :drawText;
+        %tmp.22 = lgetv %x;
+        symbol [ x %tmp.22 244 20 21 ];
+        %tmp.23 = lgetv %width;
+        symbol [ width %tmp.23 244 24 29 ];
+        %tmp.24 = 2;
+        %tmp.25 = div %tmp.23 %tmp.24;
+        %tmp.26 = add %tmp.22 %tmp.25;
+        %tmp.27 = lgetv %y;
+        symbol [ y %tmp.27 244 35 36 ];
+        %tmp.28 = lgetv %height;
+        symbol [ height %tmp.28 244 39 45 ];
+        %tmp.29 = 2;
+        %tmp.30 = div %tmp.28 %tmp.29;
+        %tmp.31 = add %tmp.27 %tmp.30;
+        %tmp.32 = 7;
+        %tmp.33 = sub %tmp.31 %tmp.32;
+        symbol [ Gfx %tmp.34 244 55 58 ];
+        %tmp.34 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.35 244 59 69 ];
+        %tmp.35 = getv %tmp.34 :FONT_XTINY;
+        %tmp.36 = lgetv %text;
+        symbol [ text %tmp.36 244 71 75 ];
+        symbol [ Gfx %tmp.37 244 77 80 ];
+        %tmp.37 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.38 244 81 100 ];
+        %tmp.38 = getv %tmp.37 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.20 %tmp.21(%tmp.26, %tmp.33, %tmp.35, %tmp.36, %tmp.38);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_240_55_245_4_stop:
+    }
+}
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 248; @symbol_classdef = [LabelEditorDelegate,248,6,25]; @symbol_extends<0> = [Ui,248,34,36]; @symbol_extends<1> = [InputDelegate,248,37,50]; ]
+class LabelEditorDelegate extends Ui.InputDelegate {
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 248; ]
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 248; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 249; @position = 8; @symbol_vardef = [_index,249,8,14]; ]
+    var _index;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 250; @position = 8; @symbol_vardef = [_view,250,8,13]; ]
+    var _view;
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 252; @symbol_functiondef = [initialize,252,13,23]; @symbol_param<0> = [index,252,24,29]; @symbol_param<1> = [view,252,31,35]; ]
+    function initialize(index, view) as Void {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_252_37_256_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 253 8 ]
+        symbol [ InputDelegate %tmp.2 253 8 21 ];
+        %tmp.2 = getv ? :InputDelegate;
+        symbol [ initialize %tmp.3 253 22 32 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 254 8 ]
+        %tmp.4 = lgetv %index;
+        symbol [ index %tmp.4 254 17 22 ];
+        symbol [ _index ? 254 8 14 ];
+        putv self :_index %tmp.4;
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 255 8 ]
+        %tmp.5 = lgetv %view;
+        symbol [ view %tmp.5 255 16 20 ];
+        symbol [ _view ? 255 8 13 ];
+        putv self :_view %tmp.5;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_252_37_256_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 258; @symbol_functiondef = [onTap,258,13,18]; @symbol_param<0> = [event,258,19,24]; ]
+    function onTap(event) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_258_26_284_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 259 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_258_26_284_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_258_26_284_4_stop" ]
+        %xy.1 = local;
+        symbol [ xy %xy.1 259 12 14 ];
+        %tmp.1 = lgetv %event;
+        symbol [ event %tmp.1 259 17 22 ];
+        symbol [ getCoordinates %tmp.2 259 23 37 ];
+        %tmp.2 = getv function %tmp.1 :getCoordinates;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %xy.1 %tmp.3;
+        symbol [ xy %xy.1 259 12 14 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 260 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_258_26_284_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_258_26_284_4_stop" ]
+        %x.2 = local;
+        symbol [ x %x.2 260 12 13 ];
+        %tmp.4 = lgetv %xy.1;
+        symbol [ xy %tmp.4 260 16 18 ];
+        %tmp.5 = 0;
+        %tmp.6 = agetv %tmp.4 %tmp.5;
+        lputv %x.2 %tmp.6;
+        symbol [ x %x.2 260 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 261 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_258_26_284_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_258_26_284_4_stop" ]
+        %y.3 = local;
+        symbol [ y %y.3 261 12 13 ];
+        %tmp.7 = lgetv %xy.1;
+        symbol [ xy %tmp.7 261 16 18 ];
+        %tmp.8 = 1;
+        %tmp.9 = agetv %tmp.7 %tmp.8;
+        lputv %y.3 %tmp.9;
+        symbol [ y %y.3 261 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 262 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_258_26_284_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_258_26_284_4_stop" ]
+        %w.4 = local;
+        symbol [ w %w.4 262 12 13 ];
+        symbol [ Sys %tmp.10 262 16 19 ];
+        %tmp.10 = getm $.Toybox.System;
+        symbol [ getDeviceSettings %tmp.11 262 20 37 ];
+        %tmp.11 = getv function %tmp.10 :getDeviceSettings;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        symbol [ screenWidth %tmp.13 262 40 51 ];
+        %tmp.13 = getv %tmp.12 :screenWidth;
+        lputv %w.4 %tmp.13;
+        symbol [ w %w.4 262 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 264 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_8_282_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_12_264_96_begin:
+        %tmp.14 = lgetv %y.3;
+        symbol [ y %tmp.14 264 12 13 ];
+        symbol [ LabelEditorLayout %tmp.16 264 17 34 ];
+        %tmp.16 = getv ? :LabelEditorLayout;
+        symbol [ ROW_1_Y %tmp.17 264 35 42 ];
+        %tmp.17 = getv %tmp.16 :ROW_1_Y;
+        %tmp.18 = gte %tmp.14 %tmp.17;
+        bf %tmp.18 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_8_282_8_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_46_264_96_true:
+        %tmp.19 = lgetv %y.3;
+        symbol [ y %tmp.19 264 46 47 ];
+        symbol [ LabelEditorLayout %tmp.21 264 50 67 ];
+        %tmp.21 = getv ? :LabelEditorLayout;
+        symbol [ ROW_1_Y %tmp.22 264 68 75 ];
+        %tmp.22 = getv %tmp.21 :ROW_1_Y;
+        symbol [ LabelEditorLayout %tmp.24 264 78 95 ];
+        %tmp.24 = getv ? :LabelEditorLayout;
+        symbol [ KEY_HEIGHT %tmp.25 264 96 106 ];
+        %tmp.25 = getv %tmp.24 :KEY_HEIGHT;
+        %tmp.26 = add %tmp.22 %tmp.25;
+        %tmp.27 = lt %tmp.19 %tmp.26;
+        push %tmp.27;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_46_264_96_end:
+        %tmp.28 = phi [%tmp.18 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_12_264_96_begin] [%tmp.27 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_46_264_96_true] [%tmp.28 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_46_264_96_end];
+        bf %tmp.28 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_8_282_8_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_8_282_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_108_266_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 265 12 ]
+        %tmp.29 = self;
+        symbol [ addFromRow %tmp.30 265 12 22 ];
+        %tmp.30 = getv function %tmp.29 :addFromRow;
+        %tmp.31 = lgetv %x.2;
+        symbol [ x %tmp.31 265 23 24 ];
+        %tmp.32 = lgetv %w.4;
+        symbol [ w %tmp.32 265 26 27 ];
+        %tmp.33 = "QWERTYUIOP";
+        invoke %tmp.29 %tmp.30(%tmp.31, %tmp.32, %tmp.33);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_108_266_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_8_282_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_8_282_8_if_false:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 266 15 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_15_282_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_19_266_103_begin:
+        %tmp.34 = lgetv %y.3;
+        symbol [ y %tmp.34 266 19 20 ];
+        symbol [ LabelEditorLayout %tmp.36 266 24 41 ];
+        %tmp.36 = getv ? :LabelEditorLayout;
+        symbol [ ROW_2_Y %tmp.37 266 42 49 ];
+        %tmp.37 = getv %tmp.36 :ROW_2_Y;
+        %tmp.38 = gte %tmp.34 %tmp.37;
+        bf %tmp.38 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_15_282_8_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_53_266_103_true:
+        %tmp.39 = lgetv %y.3;
+        symbol [ y %tmp.39 266 53 54 ];
+        symbol [ LabelEditorLayout %tmp.41 266 57 74 ];
+        %tmp.41 = getv ? :LabelEditorLayout;
+        symbol [ ROW_2_Y %tmp.42 266 75 82 ];
+        %tmp.42 = getv %tmp.41 :ROW_2_Y;
+        symbol [ LabelEditorLayout %tmp.44 266 85 102 ];
+        %tmp.44 = getv ? :LabelEditorLayout;
+        symbol [ KEY_HEIGHT %tmp.45 266 103 113 ];
+        %tmp.45 = getv %tmp.44 :KEY_HEIGHT;
+        %tmp.46 = add %tmp.42 %tmp.45;
+        %tmp.47 = lt %tmp.39 %tmp.46;
+        push %tmp.47;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_53_266_103_end:
+        %tmp.48 = phi [%tmp.38 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_19_266_103_begin] [%tmp.47 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_53_266_103_true] [%tmp.48 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_53_266_103_end];
+        bf %tmp.48 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_15_282_8_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_15_282_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_115_268_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 267 12 ]
+        %tmp.49 = self;
+        symbol [ addFromRow %tmp.50 267 12 22 ];
+        %tmp.50 = getv function %tmp.49 :addFromRow;
+        %tmp.51 = lgetv %x.2;
+        symbol [ x %tmp.51 267 23 24 ];
+        %tmp.52 = lgetv %w.4;
+        symbol [ w %tmp.52 267 26 27 ];
+        %tmp.53 = "ASDFGHJKL";
+        invoke %tmp.49 %tmp.50(%tmp.51, %tmp.52, %tmp.53);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_115_268_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_15_282_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_15_282_8_if_false:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 268 15 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_15_282_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_19_268_103_begin:
+        %tmp.54 = lgetv %y.3;
+        symbol [ y %tmp.54 268 19 20 ];
+        symbol [ LabelEditorLayout %tmp.56 268 24 41 ];
+        %tmp.56 = getv ? :LabelEditorLayout;
+        symbol [ ROW_3_Y %tmp.57 268 42 49 ];
+        %tmp.57 = getv %tmp.56 :ROW_3_Y;
+        %tmp.58 = gte %tmp.54 %tmp.57;
+        bf %tmp.58 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_15_282_8_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_53_268_103_true:
+        %tmp.59 = lgetv %y.3;
+        symbol [ y %tmp.59 268 53 54 ];
+        symbol [ LabelEditorLayout %tmp.61 268 57 74 ];
+        %tmp.61 = getv ? :LabelEditorLayout;
+        symbol [ ROW_3_Y %tmp.62 268 75 82 ];
+        %tmp.62 = getv %tmp.61 :ROW_3_Y;
+        symbol [ LabelEditorLayout %tmp.64 268 85 102 ];
+        %tmp.64 = getv ? :LabelEditorLayout;
+        symbol [ KEY_HEIGHT %tmp.65 268 103 113 ];
+        %tmp.65 = getv %tmp.64 :KEY_HEIGHT;
+        %tmp.66 = add %tmp.62 %tmp.65;
+        %tmp.67 = lt %tmp.59 %tmp.66;
+        push %tmp.67;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_53_268_103_end:
+        %tmp.68 = phi [%tmp.58 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_19_268_103_begin] [%tmp.67 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_53_268_103_true] [%tmp.68 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_53_268_103_end];
+        bf %tmp.68 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_15_282_8_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_15_282_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_115_270_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 269 12 ]
+        %tmp.69 = self;
+        symbol [ addFromRow %tmp.70 269 12 22 ];
+        %tmp.70 = getv function %tmp.69 :addFromRow;
+        %tmp.71 = lgetv %x.2;
+        symbol [ x %tmp.71 269 23 24 ];
+        %tmp.72 = lgetv %w.4;
+        symbol [ w %tmp.72 269 26 27 ];
+        %tmp.73 = "ZXCVBNM";
+        invoke %tmp.69 %tmp.70(%tmp.71, %tmp.72, %tmp.73);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_115_270_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_15_282_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_15_282_8_if_false:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 270 15 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_15_282_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_19_270_105_begin:
+        %tmp.74 = lgetv %y.3;
+        symbol [ y %tmp.74 270 19 20 ];
+        symbol [ LabelEditorLayout %tmp.76 270 24 41 ];
+        %tmp.76 = getv ? :LabelEditorLayout;
+        symbol [ DIGITS_Y %tmp.77 270 42 50 ];
+        %tmp.77 = getv %tmp.76 :DIGITS_Y;
+        %tmp.78 = gte %tmp.74 %tmp.77;
+        bf %tmp.78 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_15_282_8_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_54_270_105_true:
+        %tmp.79 = lgetv %y.3;
+        symbol [ y %tmp.79 270 54 55 ];
+        symbol [ LabelEditorLayout %tmp.81 270 58 75 ];
+        %tmp.81 = getv ? :LabelEditorLayout;
+        symbol [ DIGITS_Y %tmp.82 270 76 84 ];
+        %tmp.82 = getv %tmp.81 :DIGITS_Y;
+        symbol [ LabelEditorLayout %tmp.84 270 87 104 ];
+        %tmp.84 = getv ? :LabelEditorLayout;
+        symbol [ KEY_HEIGHT %tmp.85 270 105 115 ];
+        %tmp.85 = getv %tmp.84 :KEY_HEIGHT;
+        %tmp.86 = add %tmp.82 %tmp.85;
+        %tmp.87 = lt %tmp.79 %tmp.86;
+        push %tmp.87;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_54_270_105_end:
+        %tmp.88 = phi [%tmp.78 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_19_270_105_begin] [%tmp.87 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_54_270_105_true] [%tmp.88 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_54_270_105_end];
+        bf %tmp.88 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_15_282_8_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_15_282_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_117_272_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 271 12 ]
+        %tmp.89 = self;
+        symbol [ addFromRow %tmp.90 271 12 22 ];
+        %tmp.90 = getv function %tmp.89 :addFromRow;
+        %tmp.91 = lgetv %x.2;
+        symbol [ x %tmp.91 271 23 24 ];
+        %tmp.92 = lgetv %w.4;
+        symbol [ w %tmp.92 271 26 27 ];
+        %tmp.93 = "1234567890";
+        invoke %tmp.89 %tmp.90(%tmp.91, %tmp.92, %tmp.93);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_117_272_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_15_282_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_15_282_8_if_false:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 272 15 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_15_282_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_19_272_103_begin:
+        %tmp.94 = lgetv %y.3;
+        symbol [ y %tmp.94 272 19 20 ];
+        symbol [ LabelEditorLayout %tmp.96 272 24 41 ];
+        %tmp.96 = getv ? :LabelEditorLayout;
+        symbol [ SPACE_Y %tmp.97 272 42 49 ];
+        %tmp.97 = getv %tmp.96 :SPACE_Y;
+        %tmp.98 = gte %tmp.94 %tmp.97;
+        bf %tmp.98 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_15_282_8_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_53_272_103_true:
+        %tmp.99 = lgetv %y.3;
+        symbol [ y %tmp.99 272 53 54 ];
+        symbol [ LabelEditorLayout %tmp.101 272 57 74 ];
+        %tmp.101 = getv ? :LabelEditorLayout;
+        symbol [ SPACE_Y %tmp.102 272 75 82 ];
+        %tmp.102 = getv %tmp.101 :SPACE_Y;
+        symbol [ LabelEditorLayout %tmp.104 272 85 102 ];
+        %tmp.104 = getv ? :LabelEditorLayout;
+        symbol [ KEY_HEIGHT %tmp.105 272 103 113 ];
+        %tmp.105 = getv %tmp.104 :KEY_HEIGHT;
+        %tmp.106 = add %tmp.102 %tmp.105;
+        %tmp.107 = lt %tmp.99 %tmp.106;
+        push %tmp.107;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_53_272_103_end:
+        %tmp.108 = phi [%tmp.98 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_19_272_103_begin] [%tmp.107 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_53_272_103_true] [%tmp.108 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_53_272_103_end];
+        bf %tmp.108 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_15_282_8_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_15_282_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_115_274_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 273 12 ]
+        symbol [ _view %tmp.110 273 12 17 ];
+        %tmp.110 = getv ? :_view;
+        symbol [ append %tmp.111 273 18 24 ];
+        %tmp.111 = getv function %tmp.110 :append;
+        %tmp.112 = " ";
+        invoke %tmp.110 %tmp.111(%tmp.112);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_115_274_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_15_282_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_15_282_8_if_false:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 274 15 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_15_282_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_19_274_89_begin:
+        %tmp.113 = lgetv %y.3;
+        symbol [ y %tmp.113 274 19 20 ];
+        symbol [ LabelEditorLayout %tmp.115 274 24 41 ];
+        %tmp.115 = getv ? :LabelEditorLayout;
+        symbol [ CONTROL_Y %tmp.116 274 42 51 ];
+        %tmp.116 = getv %tmp.115 :CONTROL_Y;
+        %tmp.117 = gte %tmp.113 %tmp.116;
+        bf %tmp.117 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_15_282_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_55_274_89_true:
+        %tmp.118 = lgetv %y.3;
+        symbol [ y %tmp.118 274 55 56 ];
+        symbol [ LabelEditorLayout %tmp.120 274 59 76 ];
+        %tmp.120 = getv ? :LabelEditorLayout;
+        symbol [ CONTROL_Y %tmp.121 274 77 86 ];
+        %tmp.121 = getv %tmp.120 :CONTROL_Y;
+        %tmp.122 = 44;
+        %tmp.123 = add %tmp.121 %tmp.122;
+        %tmp.124 = lt %tmp.118 %tmp.123;
+        push %tmp.124;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_55_274_89_end:
+        %tmp.125 = phi [%tmp.117 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_19_274_89_begin] [%tmp.124 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_55_274_89_true] [%tmp.125 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_55_274_89_end];
+        bf %tmp.125 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_15_282_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_15_282_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_93_282_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 275 12 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_93_282_8_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_93_282_8_stop" ]
+        %gap.5 = local;
+        symbol [ gap %gap.5 275 16 19 ];
+        %tmp.126 = 4;
+        lputv %gap.5 %tmp.126;
+        symbol [ gap %gap.5 275 16 19 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 276 12 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_93_282_8_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_93_282_8_stop" ]
+        %buttonW.6 = local;
+        symbol [ buttonW %buttonW.6 276 16 23 ];
+        %tmp.127 = lgetv %w.4;
+        symbol [ w %tmp.127 276 27 28 ];
+        %tmp.128 = 20;
+        %tmp.129 = sub %tmp.127 %tmp.128;
+        %tmp.130 = 3;
+        %tmp.131 = lgetv %gap.5;
+        symbol [ gap %tmp.131 276 40 43 ];
+        %tmp.132 = mul %tmp.130 %tmp.131;
+        %tmp.133 = sub %tmp.129 %tmp.132;
+        %tmp.134 = 4;
+        %tmp.135 = div %tmp.133 %tmp.134;
+        lputv %buttonW.6 %tmp.135;
+        symbol [ buttonW %buttonW.6 276 16 23 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 277 12 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_93_282_8_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_93_282_8_stop" ]
+        %column.7 = local;
+        symbol [ column %column.7 277 16 22 ];
+        %tmp.136 = lgetv %x.2;
+        symbol [ x %tmp.136 277 26 27 ];
+        %tmp.137 = 10;
+        %tmp.138 = sub %tmp.136 %tmp.137;
+        %tmp.139 = lgetv %buttonW.6;
+        symbol [ buttonW %tmp.139 277 37 44 ];
+        %tmp.140 = lgetv %gap.5;
+        symbol [ gap %tmp.140 277 47 50 ];
+        %tmp.141 = add %tmp.139 %tmp.140;
+        %tmp.142 = div %tmp.138 %tmp.141;
+        lputv %column.7 %tmp.142;
+        symbol [ column %column.7 277 16 22 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 278 12 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_278_12_281_50_if_stmt:
+        %tmp.143 = lgetv %column.7;
+        symbol [ column %tmp.143 278 16 22 ];
+        %tmp.144 = 0;
+        %tmp.145 = eq %tmp.143 %tmp.144;
+        bf %tmp.145 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_278_12_281_50_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_278_12_281_50_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_278_29_278_47_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 278 31 ]
+        symbol [ _view %tmp.147 278 31 36 ];
+        %tmp.147 = getv ? :_view;
+        symbol [ cancel %tmp.148 278 37 43 ];
+        %tmp.148 = getv function %tmp.147 :cancel;
+        invoke %tmp.147 %tmp.148();
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_278_29_278_47_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_278_12_281_50_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_278_12_281_50_if_false:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 279 17 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_279_17_281_50_if_stmt:
+        %tmp.149 = lgetv %column.7;
+        symbol [ column %tmp.149 279 21 27 ];
+        %tmp.150 = 1;
+        %tmp.151 = eq %tmp.149 %tmp.150;
+        bf %tmp.151 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_279_17_281_50_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_279_17_281_50_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_279_34_279_56_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 279 36 ]
+        symbol [ _view %tmp.153 279 36 41 ];
+        %tmp.153 = getv ? :_view;
+        symbol [ deleteLast %tmp.154 279 42 52 ];
+        %tmp.154 = getv function %tmp.153 :deleteLast;
+        invoke %tmp.153 %tmp.154();
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_279_34_279_56_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_279_17_281_50_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_279_17_281_50_if_false:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 280 17 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_280_17_281_50_if_stmt:
+        %tmp.155 = lgetv %column.7;
+        symbol [ column %tmp.155 280 21 27 ];
+        %tmp.156 = 2;
+        %tmp.157 = eq %tmp.155 %tmp.156;
+        bf %tmp.157 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_280_17_281_50_if_false;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_280_17_281_50_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_280_34_280_55_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 280 36 ]
+        symbol [ _view %tmp.159 280 36 41 ];
+        %tmp.159 = getv ? :_view;
+        symbol [ clearText %tmp.160 280 42 51 ];
+        %tmp.160 = getv function %tmp.159 :clearText;
+        invoke %tmp.159 %tmp.160();
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_280_34_280_55_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_280_17_281_50_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_280_17_281_50_if_false:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 281 17 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_281_17_281_50_if_stmt:
+        %tmp.161 = lgetv %column.7;
+        symbol [ column %tmp.161 281 21 27 ];
+        %tmp.162 = 3;
+        %tmp.163 = eq %tmp.161 %tmp.162;
+        bf %tmp.163 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_281_17_281_50_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_281_17_281_50_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_281_34_281_50_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 281 36 ]
+        symbol [ _view %tmp.165 281 36 41 ];
+        %tmp.165 = getv ? :_view;
+        symbol [ save %tmp.166 281 42 46 ];
+        %tmp.166 = getv function %tmp.165 :save;
+        invoke %tmp.165 %tmp.166();
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_281_34_281_50_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_281_17_281_50_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_281_17_281_50_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_280_17_281_50_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_279_17_281_50_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_278_12_281_50_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_93_282_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_15_282_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_274_15_282_8_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_272_15_282_8_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_270_15_282_8_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_268_15_282_8_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_266_15_282_8_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_264_8_282_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 283 8 ]
+        %tmp.167 = true;
+        ret %tmp.167;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_258_26_284_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 286; @symbol_functiondef = [addFromRow,286,13,23]; @symbol_param<0> = [x,286,24,25]; @symbol_param<1> = [width,286,27,32]; @symbol_param<2> = [letters,286,34,41]; ]
+    function addFromRow(x, width, letters) {
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 287 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_stop" ]
+        %count.1 = local;
+        symbol [ count %count.1 287 12 17 ];
+        %tmp.1 = lgetv %letters;
+        symbol [ letters %tmp.1 287 20 27 ];
+        symbol [ length %tmp.2 287 28 34 ];
+        %tmp.2 = getv function %tmp.1 :length;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %count.1 %tmp.3;
+        symbol [ count %count.1 287 12 17 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 288 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_stop" ]
+        %metrics.2 = local;
+        symbol [ metrics %metrics.2 288 12 19 ];
+        symbol [ LabelEditorLayout %tmp.5 288 22 39 ];
+        %tmp.5 = getv ? :LabelEditorLayout;
+        symbol [ keyMetrics %tmp.6 288 40 50 ];
+        %tmp.6 = getv function %tmp.5 :keyMetrics;
+        %tmp.7 = lgetv %width;
+        symbol [ width %tmp.7 288 51 56 ];
+        %tmp.8 = lgetv %count.1;
+        symbol [ count %tmp.8 288 58 63 ];
+        %tmp.9 = invoke %tmp.5 %tmp.6(%tmp.7, %tmp.8);
+        lputv %metrics.2 %tmp.9;
+        symbol [ metrics %metrics.2 288 12 19 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 289 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_stop" ]
+        %start.3 = local;
+        symbol [ start %start.3 289 12 17 ];
+        %tmp.10 = lgetv %metrics.2;
+        symbol [ metrics %tmp.10 289 20 27 ];
+        %tmp.11 = 0;
+        %tmp.12 = agetv %tmp.10 %tmp.11;
+        lputv %start.3 %tmp.12;
+        symbol [ start %start.3 289 12 17 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 290 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_stop" ]
+        %keyWidth.4 = local;
+        symbol [ keyWidth %keyWidth.4 290 12 20 ];
+        %tmp.13 = lgetv %metrics.2;
+        symbol [ metrics %tmp.13 290 23 30 ];
+        %tmp.14 = 1;
+        %tmp.15 = agetv %tmp.13 %tmp.14;
+        lputv %keyWidth.4 %tmp.15;
+        symbol [ keyWidth %keyWidth.4 290 12 20 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 291 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_start" "C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_stop" ]
+        %index.5 = local;
+        symbol [ index %index.5 291 12 17 ];
+        %tmp.16 = lgetv %x;
+        symbol [ x %tmp.16 291 21 22 ];
+        %tmp.17 = lgetv %start.3;
+        symbol [ start %tmp.17 291 25 30 ];
+        %tmp.18 = sub %tmp.16 %tmp.17;
+        %tmp.19 = lgetv %keyWidth.4;
+        symbol [ keyWidth %tmp.19 291 35 43 ];
+        symbol [ LabelEditorLayout %tmp.21 291 46 63 ];
+        %tmp.21 = getv ? :LabelEditorLayout;
+        symbol [ KEY_GAP %tmp.22 291 64 71 ];
+        %tmp.22 = getv %tmp.21 :KEY_GAP;
+        %tmp.23 = add %tmp.19 %tmp.22;
+        %tmp.24 = div %tmp.18 %tmp.23;
+        lputv %index.5 %tmp.24;
+        symbol [ index %index.5 291 12 17 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 292 8 ]
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_8_294_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_12_292_34_begin:
+        %tmp.25 = lgetv %index.5;
+        symbol [ index %tmp.25 292 12 17 ];
+        %tmp.26 = 0;
+        %tmp.27 = gte %tmp.25 %tmp.26;
+        bf %tmp.27 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_8_294_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_26_292_34_true:
+        %tmp.28 = lgetv %index.5;
+        symbol [ index %tmp.28 292 26 31 ];
+        %tmp.29 = lgetv %count.1;
+        symbol [ count %tmp.29 292 34 39 ];
+        %tmp.30 = lt %tmp.28 %tmp.29;
+        push %tmp.30;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_26_292_34_end:
+        %tmp.31 = phi [%tmp.27 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_12_292_34_begin] [%tmp.30 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_26_292_34_true] [%tmp.31 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_26_292_34_end];
+        bf %tmp.31 @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_8_294_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_8_294_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_41_294_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc" 293 12 ]
+        symbol [ _view %tmp.33 293 12 17 ];
+        %tmp.33 = getv ? :_view;
+        symbol [ append %tmp.34 293 18 24 ];
+        %tmp.34 = getv function %tmp.33 :append;
+        %tmp.35 = lgetv %letters;
+        symbol [ letters %tmp.35 293 25 32 ];
+        symbol [ substring %tmp.36 293 33 42 ];
+        %tmp.36 = getv function %tmp.35 :substring;
+        %tmp.37 = lgetv %index.5;
+        symbol [ index %tmp.37 293 43 48 ];
+        %tmp.38 = lgetv %index.5;
+        symbol [ index %tmp.38 293 50 55 ];
+        %tmp.39 = 1;
+        %tmp.40 = add %tmp.38 %tmp.39;
+        %tmp.41 = invoke %tmp.35 %tmp.36(%tmp.37, %tmp.40);
+        invoke %tmp.33 %tmp.34(%tmp.41);
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_41_294_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_8_294_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_292_8_294_8_if_end:
+C__MyWoosh_GarminBleKeypad_source_KeypadSettingsView_mc_286_43_295_4_stop:
+    }
+}
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\KeypadSettingsView.mc"; @line = 1; ]
+<init> {
+}

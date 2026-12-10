@@ -1,0 +1,23 @@
+<strings>
+    <string id="AppName">BLE Keypad</string>
+    <string id="Key1Title">Taste 1</string>
+    <string id="Key2Title">Taste 2</string>
+    <string id="Key3Title">Taste 3</string>
+    <string id="Key4Title">Taste 4</string>
+    <string id="Key5Title">Taste 5</string>
+    <string id="Key6Title">Taste 6</string>
+    <string id="Key1Prompt">A-Z oder 0-9 senden</string>
+    <string id="Key2Prompt">A-Z oder 0-9 senden</string>
+    <string id="Key3Prompt">A-Z oder 0-9 senden</string>
+    <string id="Key4Prompt">A-Z oder 0-9 senden</string>
+    <string id="Key5Prompt">A-Z oder 0-9 senden</string>
+    <string id="Key6Prompt">A-Z oder 0-9 senden</string>
+    <string id="Label1Title">Text Taste 1</string>
+    <string id="Label2Title">Text Taste 2</string>
+    <string id="Label3Title">Text Taste 3</string>
+    <string id="Label4Title">Text Taste 4</string>
+    <string id="Label5Title">Text Taste 5</string>
+    <string id="Label6Title">Text Taste 6</string>
+    <string id="LabelPrompt">Kurze Beschriftung</string>
+</strings>
+

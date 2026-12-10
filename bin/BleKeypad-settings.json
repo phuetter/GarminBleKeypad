@@ -1,0 +1,702 @@
+{
+  "settings" : [ {
+    "key" : "key1",
+    "valueType" : "number",
+    "defaultValue" : 0,
+    "configTitle" : "Key1Title",
+    "configPrompt" : "Key1Prompt",
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    }, {
+      "display" : "$literal19$",
+      "value" : 19
+    }, {
+      "display" : "$literal20$",
+      "value" : 20
+    }, {
+      "display" : "$literal21$",
+      "value" : 21
+    }, {
+      "display" : "$literal22$",
+      "value" : 22
+    }, {
+      "display" : "$literal23$",
+      "value" : 23
+    }, {
+      "display" : "$literal24$",
+      "value" : 24
+    }, {
+      "display" : "$literal25$",
+      "value" : 25
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "label1",
+    "valueType" : "string",
+    "defaultValue" : "MW 1",
+    "configTitle" : "Label1Title",
+    "configPrompt" : "LabelPrompt",
+    "configType" : "alphaNumeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : 10
+  }, {
+    "key" : "key2",
+    "valueType" : "number",
+    "defaultValue" : 1,
+    "configTitle" : "Key2Title",
+    "configPrompt" : "Key2Prompt",
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    }, {
+      "display" : "$literal19$",
+      "value" : 19
+    }, {
+      "display" : "$literal20$",
+      "value" : 20
+    }, {
+      "display" : "$literal21$",
+      "value" : 21
+    }, {
+      "display" : "$literal22$",
+      "value" : 22
+    }, {
+      "display" : "$literal23$",
+      "value" : 23
+    }, {
+      "display" : "$literal24$",
+      "value" : 24
+    }, {
+      "display" : "$literal25$",
+      "value" : 25
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "label2",
+    "valueType" : "string",
+    "defaultValue" : "MW 2",
+    "configTitle" : "Label2Title",
+    "configPrompt" : "LabelPrompt",
+    "configType" : "alphaNumeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : 10
+  }, {
+    "key" : "key3",
+    "valueType" : "number",
+    "defaultValue" : 2,
+    "configTitle" : "Key3Title",
+    "configPrompt" : "Key3Prompt",
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    }, {
+      "display" : "$literal19$",
+      "value" : 19
+    }, {
+      "display" : "$literal20$",
+      "value" : 20
+    }, {
+      "display" : "$literal21$",
+      "value" : 21
+    }, {
+      "display" : "$literal22$",
+      "value" : 22
+    }, {
+      "display" : "$literal23$",
+      "value" : 23
+    }, {
+      "display" : "$literal24$",
+      "value" : 24
+    }, {
+      "display" : "$literal25$",
+      "value" : 25
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "label3",
+    "valueType" : "string",
+    "defaultValue" : "MW 3",
+    "configTitle" : "Label3Title",
+    "configPrompt" : "LabelPrompt",
+    "configType" : "alphaNumeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : 10
+  }, {
+    "key" : "key4",
+    "valueType" : "number",
+    "defaultValue" : 3,
+    "configTitle" : "Key4Title",
+    "configPrompt" : "Key4Prompt",
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    }, {
+      "display" : "$literal19$",
+      "value" : 19
+    }, {
+      "display" : "$literal20$",
+      "value" : 20
+    }, {
+      "display" : "$literal21$",
+      "value" : 21
+    }, {
+      "display" : "$literal22$",
+      "value" : 22
+    }, {
+      "display" : "$literal23$",
+      "value" : 23
+    }, {
+      "display" : "$literal24$",
+      "value" : 24
+    }, {
+      "display" : "$literal25$",
+      "value" : 25
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "label4",
+    "valueType" : "string",
+    "defaultValue" : "MW 4",
+    "configTitle" : "Label4Title",
+    "configPrompt" : "LabelPrompt",
+    "configType" : "alphaNumeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : 10
+  }, {
+    "key" : "key5",
+    "valueType" : "number",
+    "defaultValue" : 4,
+    "configTitle" : "Key5Title",
+    "configPrompt" : "Key5Prompt",
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    }, {
+      "display" : "$literal19$",
+      "value" : 19
+    }, {
+      "display" : "$literal20$",
+      "value" : 20
+    }, {
+      "display" : "$literal21$",
+      "value" : 21
+    }, {
+      "display" : "$literal22$",
+      "value" : 22
+    }, {
+      "display" : "$literal23$",
+      "value" : 23
+    }, {
+      "display" : "$literal24$",
+      "value" : 24
+    }, {
+      "display" : "$literal25$",
+      "value" : 25
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "label5",
+    "valueType" : "string",
+    "defaultValue" : "MW 5",
+    "configTitle" : "Label5Title",
+    "configPrompt" : "LabelPrompt",
+    "configType" : "alphaNumeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : 10
+  }, {
+    "key" : "key6",
+    "valueType" : "number",
+    "defaultValue" : 5,
+    "configTitle" : "Key6Title",
+    "configPrompt" : "Key6Prompt",
+    "configType" : "list",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : [ {
+      "display" : "$literal0$",
+      "value" : 0
+    }, {
+      "display" : "$literal1$",
+      "value" : 1
+    }, {
+      "display" : "$literal2$",
+      "value" : 2
+    }, {
+      "display" : "$literal3$",
+      "value" : 3
+    }, {
+      "display" : "$literal4$",
+      "value" : 4
+    }, {
+      "display" : "$literal5$",
+      "value" : 5
+    }, {
+      "display" : "$literal6$",
+      "value" : 6
+    }, {
+      "display" : "$literal7$",
+      "value" : 7
+    }, {
+      "display" : "$literal8$",
+      "value" : 8
+    }, {
+      "display" : "$literal9$",
+      "value" : 9
+    }, {
+      "display" : "$literal10$",
+      "value" : 10
+    }, {
+      "display" : "$literal11$",
+      "value" : 11
+    }, {
+      "display" : "$literal12$",
+      "value" : 12
+    }, {
+      "display" : "$literal13$",
+      "value" : 13
+    }, {
+      "display" : "$literal14$",
+      "value" : 14
+    }, {
+      "display" : "$literal15$",
+      "value" : 15
+    }, {
+      "display" : "$literal16$",
+      "value" : 16
+    }, {
+      "display" : "$literal17$",
+      "value" : 17
+    }, {
+      "display" : "$literal18$",
+      "value" : 18
+    }, {
+      "display" : "$literal19$",
+      "value" : 19
+    }, {
+      "display" : "$literal20$",
+      "value" : 20
+    }, {
+      "display" : "$literal21$",
+      "value" : 21
+    }, {
+      "display" : "$literal22$",
+      "value" : 22
+    }, {
+      "display" : "$literal23$",
+      "value" : 23
+    }, {
+      "display" : "$literal24$",
+      "value" : 24
+    }, {
+      "display" : "$literal25$",
+      "value" : 25
+    } ],
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : null
+  }, {
+    "key" : "label6",
+    "valueType" : "string",
+    "defaultValue" : "MW 6",
+    "configTitle" : "Label6Title",
+    "configPrompt" : "LabelPrompt",
+    "configType" : "alphaNumeric",
+    "configError" : null,
+    "configHelpUrl" : null,
+    "configReadonly" : false,
+    "configRequired" : false,
+    "configOptions" : null,
+    "configMin" : null,
+    "configMax" : null,
+    "configMaxLength" : 10
+  } ],
+  "supportsLiveValidation" : false,
+  "languages" : {
+    "valyrian" : {
+      "Key5Prompt" : "A-Z senden",
+      "Key4Title" : "Taste 4",
+      "Label3Title" : "Text Taste 3",
+      "Key1Title" : "Taste 1",
+      "Label6Title" : "Text Taste 6",
+      "AppName" : "BLE Keypad",
+      "$literal0$" : "A",
+      "$literal16$" : "Q",
+      "Label5Title" : "Text Taste 5",
+      "$literal24$" : "Y",
+      "$literal2$" : "C",
+      "$literal14$" : "O",
+      "Key5Title" : "Taste 5",
+      "$literal4$" : "E",
+      "Key3Prompt" : "A-Z senden",
+      "Key1Prompt" : "A-Z senden",
+      "$literal6$" : "G",
+      "$literal18$" : "S",
+      "$literal8$" : "I",
+      "Key6Prompt" : "A-Z senden",
+      "Label2Title" : "Text Taste 2",
+      "$literal22$" : "W",
+      "Key2Title" : "Taste 2",
+      "$literal12$" : "M",
+      "$literal20$" : "U",
+      "$literal10$" : "K",
+      "Label4Title" : "Text Taste 4",
+      "Key3Title" : "Taste 3",
+      "Label1Title" : "Text Taste 1",
+      "Key6Title" : "Taste 6",
+      "Key4Prompt" : "A-Z senden",
+      "Key2Prompt" : "A-Z senden",
+      "$literal1$" : "B",
+      "$literal15$" : "P",
+      "$literal3$" : "D",
+      "$literal13$" : "N",
+      "$literal25$" : "Z",
+      "$literal5$" : "F",
+      "$literal19$" : "T",
+      "$literal7$" : "H",
+      "$literal17$" : "R",
+      "$literal9$" : "J",
+      "LabelPrompt" : "Kurze Beschriftung",
+      "$literal11$" : "L",
+      "$literal23$" : "X",
+      "$literal21$" : "V"
+    }
+  }
+}

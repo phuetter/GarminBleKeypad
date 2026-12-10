@@ -1,0 +1,870 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="C:\Users\PH\Documents\Codex\2026-11-23\wi\outputs\GarminBleKeypad\manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="1" lineNum="92" parent="globals/ButtonEditDelegate" pc="268435460" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="2" lineNum="49" parent="globals/KeypadView" pc="268435472" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="3" lineNum="88" parent="globals/KeypadInputDelegate" pc="268435484" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\bin\\gen\\006-B3843-00\\source\\Rez.mcgen" id="4" lineNum="665" parent="globals/Rez" pc="268435496" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="5" lineNum="10" parent="globals/BleKeypadApp" pc="268435516" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="6" lineNum="55" parent="globals/ButtonEditView" pc="268435528" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="7" lineNum="6" parent="globals/KeypadSettingsView" pc="268435540" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="8" lineNum="133" parent="globals/LabelEditorView" pc="268435552" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="9" lineNum="210" parent="globals/LabelEditorDelegate" pc="268435564" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="10" lineNum="127" parent="globals/KeypadBleDelegate" pc="268435576" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="11" lineNum="36" parent="globals/KeypadSettingsDelegate" pc="268435588" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="12" lineNum="94" parent="globals/ButtonEditDelegate" pc="268435600" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="12" lineNum="95" parent="globals/ButtonEditDelegate" pc="268435602" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="12" lineNum="96" parent="globals/ButtonEditDelegate" pc="268435614" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="99" parent="globals/ButtonEditDelegate" pc="268435624" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="100" parent="globals/ButtonEditDelegate" pc="268435627" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="101" parent="globals/ButtonEditDelegate" pc="268435636" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="102" parent="globals/ButtonEditDelegate" pc="268435642" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="103" parent="globals/ButtonEditDelegate" pc="268435649" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="104" parent="globals/ButtonEditDelegate" pc="268435661" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="105" parent="globals/ButtonEditDelegate" pc="268435669" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="106" parent="globals/ButtonEditDelegate" pc="268435677" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="108" parent="globals/ButtonEditDelegate" pc="268435689" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="109" parent="globals/ButtonEditDelegate" pc="268435700" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="110" parent="globals/ButtonEditDelegate" pc="268435715" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="112" parent="globals/ButtonEditDelegate" pc="268435720" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="113" parent="globals/ButtonEditDelegate" pc="268435737" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="114" parent="globals/ButtonEditDelegate" pc="268435753" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="115" parent="globals/ButtonEditDelegate" pc="268435766" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="115" parent="globals/ButtonEditDelegate" pc="268435772" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="116" parent="globals/ButtonEditDelegate" pc="268435782" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="117" parent="globals/ButtonEditDelegate" pc="268435793" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="119" parent="globals/ButtonEditDelegate" pc="268435815" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="121" parent="globals/ButtonEditDelegate" pc="268435834" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="122" parent="globals/ButtonEditDelegate" pc="268435848" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="123" parent="globals/ButtonEditDelegate" pc="268435859" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="125" parent="globals/ButtonEditDelegate" pc="268435864" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="126" parent="globals/ButtonEditDelegate" pc="268435882" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="127" parent="globals/ButtonEditDelegate" pc="268435943" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="13" lineNum="129" parent="globals/ButtonEditDelegate" pc="268435948" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="14" lineNum="50" parent="globals/KeypadView" pc="268435950" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="14" lineNum="50" parent="globals/KeypadView" pc="268435952" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="52" parent="globals/KeypadView" pc="268435965" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="53" parent="globals/KeypadView" pc="268435968" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="54" parent="globals/KeypadView" pc="268435980" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="55" parent="globals/KeypadView" pc="268435989" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="56" parent="globals/KeypadView" pc="268435998" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="57" parent="globals/KeypadView" pc="268436014" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="59" parent="globals/KeypadView" pc="268436022" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="60" parent="globals/KeypadView" pc="268436046" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="61" parent="globals/KeypadView" pc="268436061" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="62" parent="globals/KeypadView" pc="268436074" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="63" parent="globals/KeypadView" pc="268436094" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="64" parent="globals/KeypadView" pc="268436126" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="66" parent="globals/KeypadView" pc="268436148" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="67" parent="globals/KeypadView" pc="268436164" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="69" parent="globals/KeypadView" pc="268436190" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="70" parent="globals/KeypadView" pc="268436206" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="72" parent="globals/KeypadView" pc="268436231" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="73" parent="globals/KeypadView" pc="268436238" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="74" parent="globals/KeypadView" pc="268436249" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="15" lineNum="75" parent="globals/KeypadView" pc="268436269" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="16" lineNum="79" parent="globals/KeypadView" pc="268436314" symbol="drawButton"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="16" lineNum="80" parent="globals/KeypadView" pc="268436316" symbol="drawButton"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="16" lineNum="81" parent="globals/KeypadView" pc="268436329" symbol="drawButton"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="16" lineNum="82" parent="globals/KeypadView" pc="268436360" symbol="drawButton"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="16" lineNum="83" parent="globals/KeypadView" pc="268436377" symbol="drawButton"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="17" lineNum="89" parent="globals/KeypadInputDelegate" pc="268436424" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="17" lineNum="89" parent="globals/KeypadInputDelegate" pc="268436426" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="91" parent="globals/KeypadInputDelegate" pc="268436439" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="92" parent="globals/KeypadInputDelegate" pc="268436442" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="93" parent="globals/KeypadInputDelegate" pc="268436451" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="94" parent="globals/KeypadInputDelegate" pc="268436457" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="95" parent="globals/KeypadInputDelegate" pc="268436464" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="96" parent="globals/KeypadInputDelegate" pc="268436476" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="97" parent="globals/KeypadInputDelegate" pc="268436488" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="98" parent="globals/KeypadInputDelegate" pc="268436496" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="101" parent="globals/KeypadInputDelegate" pc="268436504" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="102" parent="globals/KeypadInputDelegate" pc="268436512" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="103" parent="globals/KeypadInputDelegate" pc="268436563" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="106" parent="globals/KeypadInputDelegate" pc="268436568" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="107" parent="globals/KeypadInputDelegate" pc="268436601" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="108" parent="globals/KeypadInputDelegate" pc="268436609" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="110" parent="globals/KeypadInputDelegate" pc="268436614" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="111" parent="globals/KeypadInputDelegate" pc="268436625" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="112" parent="globals/KeypadInputDelegate" pc="268436662" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="113" parent="globals/KeypadInputDelegate" pc="268436683" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="18" lineNum="116" parent="globals/KeypadInputDelegate" pc="268436698" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="19" lineNum="42" parent="globals/BleKeypadApp" pc="268436700" symbol="getButtonLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="19" lineNum="43" parent="globals/BleKeypadApp" pc="268436703" symbol="getButtonLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="19" lineNum="44" parent="globals/BleKeypadApp" pc="268436716" symbol="getButtonLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="19" lineNum="45" parent="globals/BleKeypadApp" pc="268436728" symbol="getButtonLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="19" lineNum="46" parent="globals/BleKeypadApp" pc="268436749" symbol="getButtonLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="19" lineNum="48" parent="globals/BleKeypadApp" pc="268436756" symbol="getButtonLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="20" lineNum="30" parent="globals/BleKeypadApp" pc="268436777" symbol="getInitialView"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="20" lineNum="31" parent="globals/BleKeypadApp" pc="268436779" symbol="getInitialView"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="21" lineNum="105" parent="globals/BleKeypadApp" pc="268436826" symbol="sendLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="21" lineNum="106" parent="globals/BleKeypadApp" pc="268436829" symbol="sendLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="21" lineNum="107" parent="globals/BleKeypadApp" pc="268436838" symbol="sendLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="21" lineNum="108" parent="globals/BleKeypadApp" pc="268436852" symbol="sendLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="21" lineNum="109" parent="globals/BleKeypadApp" pc="268436867" symbol="sendLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="21" lineNum="111" parent="globals/BleKeypadApp" pc="268436871" symbol="sendLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="21" lineNum="112" parent="globals/BleKeypadApp" pc="268436892" symbol="sendLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="21" lineNum="113" parent="globals/BleKeypadApp" pc="268436920" symbol="sendLetter"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="22" lineNum="96" parent="globals/BleKeypadApp" pc="268436938" symbol="onProfileRegister"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="22" lineNum="97" parent="globals/BleKeypadApp" pc="268436940" symbol="onProfileRegister"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="22" lineNum="98" parent="globals/BleKeypadApp" pc="268436947" symbol="onProfileRegister"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="22" lineNum="99" parent="globals/BleKeypadApp" pc="268436955" symbol="onProfileRegister"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="22" lineNum="101" parent="globals/BleKeypadApp" pc="268436972" symbol="onProfileRegister"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="23" lineNum="60" parent="globals/BleKeypadApp" pc="268436988" symbol="setStatus"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="23" lineNum="61" parent="globals/BleKeypadApp" pc="268436990" symbol="setStatus"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="23" lineNum="62" parent="globals/BleKeypadApp" pc="268436999" symbol="setStatus"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="24" lineNum="81" parent="globals/BleKeypadApp" pc="268437011" symbol="onConnected"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="24" lineNum="82" parent="globals/BleKeypadApp" pc="268437014" symbol="onConnected"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="24" lineNum="83" parent="globals/BleKeypadApp" pc="268437022" symbol="onConnected"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="24" lineNum="84" parent="globals/BleKeypadApp" pc="268437050" symbol="onConnected"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="24" lineNum="85" parent="globals/BleKeypadApp" pc="268437056" symbol="onConnected"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="24" lineNum="87" parent="globals/BleKeypadApp" pc="268437093" symbol="onConnected"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="24" lineNum="88" parent="globals/BleKeypadApp" pc="268437106" symbol="onConnected"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="24" lineNum="90" parent="globals/BleKeypadApp" pc="268437139" symbol="onConnected"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="24" lineNum="91" parent="globals/BleKeypadApp" pc="268437147" symbol="onConnected"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="24" lineNum="92" parent="globals/BleKeypadApp" pc="268437155" symbol="onConnected"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="25" lineNum="116" parent="globals/BleKeypadApp" pc="268437170" symbol="sendPrintScreen"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="25" lineNum="117" parent="globals/BleKeypadApp" pc="268437172" symbol="sendPrintScreen"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="25" lineNum="118" parent="globals/BleKeypadApp" pc="268437181" symbol="sendPrintScreen"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="25" lineNum="119" parent="globals/BleKeypadApp" pc="268437195" symbol="sendPrintScreen"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="25" lineNum="120" parent="globals/BleKeypadApp" pc="268437210" symbol="sendPrintScreen"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="25" lineNum="122" parent="globals/BleKeypadApp" pc="268437214" symbol="sendPrintScreen"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="25" lineNum="123" parent="globals/BleKeypadApp" pc="268437245" symbol="sendPrintScreen"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="26" lineNum="51" parent="globals/BleKeypadApp" pc="268437260" symbol="getButtonLabel"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="26" lineNum="52" parent="globals/BleKeypadApp" pc="268437263" symbol="getButtonLabel"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="26" lineNum="53" parent="globals/BleKeypadApp" pc="268437276" symbol="getButtonLabel"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="26" lineNum="54" parent="globals/BleKeypadApp" pc="268437288" symbol="getButtonLabel"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="26" lineNum="55" parent="globals/BleKeypadApp" pc="268437312" symbol="getButtonLabel"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="26" lineNum="57" parent="globals/BleKeypadApp" pc="268437327" symbol="getButtonLabel"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="27" lineNum="34" parent="globals/BleKeypadApp" pc="268437330" symbol="getSettingsView"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="27" lineNum="35" parent="globals/BleKeypadApp" pc="268437332" symbol="getSettingsView"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="28" lineNum="38" parent="globals/BleKeypadApp" pc="268437379" symbol="onStart"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="29" lineNum="17" parent="globals/BleKeypadApp" pc="268437382" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="29" lineNum="18" parent="globals/BleKeypadApp" pc="268437384" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="29" lineNum="19" parent="globals/BleKeypadApp" pc="268437396" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="29" lineNum="20" parent="globals/BleKeypadApp" pc="268437422" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="29" lineNum="21" parent="globals/BleKeypadApp" pc="268437440" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="65" parent="globals/BleKeypadApp" pc="268437531" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="66" parent="globals/BleKeypadApp" pc="268437534" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="67" parent="globals/BleKeypadApp" pc="268437543" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="68" parent="globals/BleKeypadApp" pc="268437549" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="69" parent="globals/BleKeypadApp" pc="268437559" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="70" parent="globals/BleKeypadApp" pc="268437583" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="71" parent="globals/BleKeypadApp" pc="268437604" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="72" parent="globals/BleKeypadApp" pc="268437613" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="73" parent="globals/BleKeypadApp" pc="268437627" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="74" parent="globals/BleKeypadApp" pc="268437641" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="30" lineNum="77" parent="globals/BleKeypadApp" pc="268437648" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="31" lineNum="57" parent="globals/ButtonEditView" pc="268437661" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="31" lineNum="58" parent="globals/ButtonEditView" pc="268437663" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="31" lineNum="59" parent="globals/ButtonEditView" pc="268437675" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="62" parent="globals/ButtonEditView" pc="268437685" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="63" parent="globals/ButtonEditView" pc="268437688" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="64" parent="globals/ButtonEditView" pc="268437697" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="65" parent="globals/ButtonEditView" pc="268437706" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="66" parent="globals/ButtonEditView" pc="268437718" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="67" parent="globals/ButtonEditView" pc="268437734" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="68" parent="globals/ButtonEditView" pc="268437742" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="70" parent="globals/ButtonEditView" pc="268437777" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="71" parent="globals/ButtonEditView" pc="268437791" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="72" parent="globals/ButtonEditView" pc="268437814" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="73" parent="globals/ButtonEditView" pc="268437832" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="74" parent="globals/ButtonEditView" pc="268437855" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="75" parent="globals/ButtonEditView" pc="268437890" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="76" parent="globals/ButtonEditView" pc="268437916" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="78" parent="globals/ButtonEditView" pc="268437942" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="79" parent="globals/ButtonEditView" pc="268437958" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="80" parent="globals/ButtonEditView" pc="268437982" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="81" parent="globals/ButtonEditView" pc="268438002" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="82" parent="globals/ButtonEditView" pc="268438028" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="83" parent="globals/ButtonEditView" pc="268438064" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="85" parent="globals/ButtonEditView" pc="268438090" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="86" parent="globals/ButtonEditView" pc="268438105" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="87" parent="globals/ButtonEditView" pc="268438131" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="32" lineNum="88" parent="globals/ButtonEditView" pc="268438150" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="33" lineNum="7" parent="globals/KeypadSettingsView" pc="268438180" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="33" lineNum="7" parent="globals/KeypadSettingsView" pc="268438182" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="9" parent="globals/KeypadSettingsView" pc="268438195" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="10" parent="globals/KeypadSettingsView" pc="268438198" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="11" parent="globals/KeypadSettingsView" pc="268438207" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="12" parent="globals/KeypadSettingsView" pc="268438216" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="13" parent="globals/KeypadSettingsView" pc="268438228" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="14" parent="globals/KeypadSettingsView" pc="268438244" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="15" parent="globals/KeypadSettingsView" pc="268438252" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="16" parent="globals/KeypadSettingsView" pc="268438278" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="17" parent="globals/KeypadSettingsView" pc="268438294" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="19" parent="globals/KeypadSettingsView" pc="268438319" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="20" parent="globals/KeypadSettingsView" pc="268438330" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="21" parent="globals/KeypadSettingsView" pc="268438340" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="22" parent="globals/KeypadSettingsView" pc="268438377" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="23" parent="globals/KeypadSettingsView" pc="268438390" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="24" parent="globals/KeypadSettingsView" pc="268438413" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="25" parent="globals/KeypadSettingsView" pc="268438430" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="26" parent="globals/KeypadSettingsView" pc="268438473" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="29" parent="globals/KeypadSettingsView" pc="268438509" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="30" parent="globals/KeypadSettingsView" pc="268438524" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="31" parent="globals/KeypadSettingsView" pc="268438550" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="34" lineNum="32" parent="globals/KeypadSettingsView" pc="268438569" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="35" lineNum="28" parent="globals/KeypadLayout" pc="268438599" symbol="printRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="35" lineNum="29" parent="globals/KeypadLayout" pc="268438609" symbol="printRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="36" lineNum="43" parent="globals/KeypadLayout" pc="268438625" symbol="contains"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="36" lineNum="44" parent="globals/KeypadLayout" pc="268438635" symbol="contains"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="32" parent="globals/KeypadLayout" pc="268438696" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="33" parent="globals/KeypadLayout" pc="268438707" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="34" parent="globals/KeypadLayout" pc="268438721" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="35" parent="globals/KeypadLayout" pc="268438728" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="36" parent="globals/KeypadLayout" pc="268438735" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="37" parent="globals/KeypadLayout" pc="268438782" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="38" parent="globals/KeypadLayout" pc="268438786" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="38" parent="globals/KeypadLayout" pc="268438793" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="39" parent="globals/KeypadLayout" pc="268438812" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="39" parent="globals/KeypadLayout" pc="268438820" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="37" lineNum="40" parent="globals/KeypadLayout" pc="268438839" symbol="keyRect"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="38" lineNum="14" parent="globals/KeypadLayout" pc="268438885" symbol="metrics"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="38" lineNum="15" parent="globals/KeypadLayout" pc="268438896" symbol="metrics"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="38" lineNum="16" parent="globals/KeypadLayout" pc="268438909" symbol="metrics"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="38" lineNum="17" parent="globals/KeypadLayout" pc="268438922" symbol="metrics"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="38" lineNum="18" parent="globals/KeypadLayout" pc="268438932" symbol="metrics"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="38" lineNum="19" parent="globals/KeypadLayout" pc="268438942" symbol="metrics"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadView.mc" id="38" lineNum="20" parent="globals/KeypadLayout" pc="268438952" symbol="metrics"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="39" lineNum="163" parent="globals/LabelEditorView" pc="268438990" symbol="cancel"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="39" lineNum="164" parent="globals/LabelEditorView" pc="268438992" symbol="cancel"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="40" lineNum="153" parent="globals/LabelEditorView" pc="268439008" symbol="clearText"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="40" lineNum="154" parent="globals/LabelEditorView" pc="268439010" symbol="clearText"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="40" lineNum="155" parent="globals/LabelEditorView" pc="268439022" symbol="clearText"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="41" lineNum="148" parent="globals/LabelEditorView" pc="268439034" symbol="deleteLast"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="41" lineNum="149" parent="globals/LabelEditorView" pc="268439036" symbol="deleteLast"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="41" lineNum="149" parent="globals/LabelEditorView" pc="268439052" symbol="deleteLast"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="41" lineNum="150" parent="globals/LabelEditorView" pc="268439090" symbol="deleteLast"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="42" lineNum="158" parent="globals/LabelEditorView" pc="268439102" symbol="save"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="42" lineNum="159" parent="globals/LabelEditorView" pc="268439104" symbol="save"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="42" lineNum="160" parent="globals/LabelEditorView" pc="268439142" symbol="save"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="43" lineNum="192" parent="globals/LabelEditorView" pc="268439158" symbol="drawLetters"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="43" lineNum="193" parent="globals/LabelEditorView" pc="268439161" symbol="drawLetters"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="43" lineNum="194" parent="globals/LabelEditorView" pc="268439170" symbol="drawLetters"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="43" lineNum="195" parent="globals/LabelEditorView" pc="268439174" symbol="drawLetters"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="43" lineNum="196" parent="globals/LabelEditorView" pc="268439193" symbol="drawLetters"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="43" lineNum="197" parent="globals/LabelEditorView" pc="268439215" symbol="drawLetters"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="43" lineNum="198" parent="globals/LabelEditorView" pc="268439226" symbol="drawLetters"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="44" lineNum="137" parent="globals/LabelEditorView" pc="268439281" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="44" lineNum="138" parent="globals/LabelEditorView" pc="268439283" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="44" lineNum="139" parent="globals/LabelEditorView" pc="268439295" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="44" lineNum="140" parent="globals/LabelEditorView" pc="268439304" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="167" parent="globals/LabelEditorView" pc="268439332" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="168" parent="globals/LabelEditorView" pc="268439335" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="169" parent="globals/LabelEditorView" pc="268439344" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="170" parent="globals/LabelEditorView" pc="268439360" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="171" parent="globals/LabelEditorView" pc="268439368" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="172" parent="globals/LabelEditorView" pc="268439403" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="173" parent="globals/LabelEditorView" pc="268439419" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="174" parent="globals/LabelEditorView" pc="268439442" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="175" parent="globals/LabelEditorView" pc="268439458" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="177" parent="globals/LabelEditorView" pc="268439513" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="178" parent="globals/LabelEditorView" pc="268439533" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="179" parent="globals/LabelEditorView" pc="268439554" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="181" parent="globals/LabelEditorView" pc="268439575" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="183" parent="globals/LabelEditorView" pc="268439603" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="184" parent="globals/LabelEditorView" pc="268439607" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="185" parent="globals/LabelEditorView" pc="268439611" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="186" parent="globals/LabelEditorView" pc="268439627" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="186" parent="globals/LabelEditorView" pc="268439652" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="187" parent="globals/LabelEditorView" pc="268439662" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="187" parent="globals/LabelEditorView" pc="268439687" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="188" parent="globals/LabelEditorView" pc="268439697" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="188" parent="globals/LabelEditorView" pc="268439722" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="45" lineNum="189" parent="globals/LabelEditorView" pc="268439732" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="46" lineNum="143" parent="globals/LabelEditorView" pc="268439758" symbol="append"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="46" lineNum="144" parent="globals/LabelEditorView" pc="268439760" symbol="append"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="46" lineNum="144" parent="globals/LabelEditorView" pc="268439777" symbol="append"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="46" lineNum="145" parent="globals/LabelEditorView" pc="268439795" symbol="append"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="47" lineNum="202" parent="globals/LabelEditorView" pc="268439807" symbol="drawButton"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="47" lineNum="203" parent="globals/LabelEditorView" pc="268439809" symbol="drawButton"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="47" lineNum="204" parent="globals/LabelEditorView" pc="268439823" symbol="drawButton"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="47" lineNum="205" parent="globals/LabelEditorView" pc="268439843" symbol="drawButton"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="47" lineNum="206" parent="globals/LabelEditorView" pc="268439861" symbol="drawButton"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="48" lineNum="213" parent="globals/LabelEditorDelegate" pc="268439896" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="48" lineNum="214" parent="globals/LabelEditorDelegate" pc="268439898" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="48" lineNum="215" parent="globals/LabelEditorDelegate" pc="268439910" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="218" parent="globals/LabelEditorDelegate" pc="268439920" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="219" parent="globals/LabelEditorDelegate" pc="268439923" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="220" parent="globals/LabelEditorDelegate" pc="268439932" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="221" parent="globals/LabelEditorDelegate" pc="268439938" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="222" parent="globals/LabelEditorDelegate" pc="268439945" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="223" parent="globals/LabelEditorDelegate" pc="268439962" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="224" parent="globals/LabelEditorDelegate" pc="268439974" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="226" parent="globals/LabelEditorDelegate" pc="268439980" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="227" parent="globals/LabelEditorDelegate" pc="268439997" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="228" parent="globals/LabelEditorDelegate" pc="268440022" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="229" parent="globals/LabelEditorDelegate" pc="268440040" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="230" parent="globals/LabelEditorDelegate" pc="268440065" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="231" parent="globals/LabelEditorDelegate" pc="268440083" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="232" parent="globals/LabelEditorDelegate" pc="268440108" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="233" parent="globals/LabelEditorDelegate" pc="268440126" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="234" parent="globals/LabelEditorDelegate" pc="268440144" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="235" parent="globals/LabelEditorDelegate" pc="268440162" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="236" parent="globals/LabelEditorDelegate" pc="268440166" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="237" parent="globals/LabelEditorDelegate" pc="268440182" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="238" parent="globals/LabelEditorDelegate" pc="268440195" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="238" parent="globals/LabelEditorDelegate" pc="268440202" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="239" parent="globals/LabelEditorDelegate" pc="268440213" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="239" parent="globals/LabelEditorDelegate" pc="268440221" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="240" parent="globals/LabelEditorDelegate" pc="268440232" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="240" parent="globals/LabelEditorDelegate" pc="268440240" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="241" parent="globals/LabelEditorDelegate" pc="268440251" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="49" lineNum="243" parent="globals/LabelEditorDelegate" pc="268440262" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="50" lineNum="246" parent="globals/LabelEditorDelegate" pc="268440264" symbol="addFromRow"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="50" lineNum="247" parent="globals/LabelEditorDelegate" pc="268440267" symbol="addFromRow"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="50" lineNum="248" parent="globals/LabelEditorDelegate" pc="268440271" symbol="addFromRow"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="50" lineNum="249" parent="globals/LabelEditorDelegate" pc="268440290" symbol="addFromRow"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="50" lineNum="250" parent="globals/LabelEditorDelegate" pc="268440306" symbol="addFromRow"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="50" lineNum="251" parent="globals/LabelEditorDelegate" pc="268440316" symbol="addFromRow"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="50" lineNum="252" parent="globals/LabelEditorDelegate" pc="268440329" symbol="addFromRow"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="50" lineNum="253" parent="globals/LabelEditorDelegate" pc="268440344" symbol="addFromRow"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="50" lineNum="254" parent="globals/LabelEditorDelegate" pc="268440362" symbol="addFromRow"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="51" lineNum="136" parent="globals/KeypadBleDelegate" pc="268440378" symbol="onCharacteristicWrite"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="51" lineNum="137" parent="globals/KeypadBleDelegate" pc="268440380" symbol="onCharacteristicWrite"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="51" lineNum="137" parent="globals/KeypadBleDelegate" pc="268440387" symbol="onCharacteristicWrite"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="52" lineNum="135" parent="globals/KeypadBleDelegate" pc="268440410" symbol="onConnectedStateChanged"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="52" lineNum="135" parent="globals/KeypadBleDelegate" pc="268440412" symbol="onConnectedStateChanged"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="53" lineNum="129" parent="globals/KeypadBleDelegate" pc="268440431" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="53" lineNum="130" parent="globals/KeypadBleDelegate" pc="268440433" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="53" lineNum="131" parent="globals/KeypadBleDelegate" pc="268440445" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="54" lineNum="133" parent="globals/KeypadBleDelegate" pc="268440455" symbol="onProfileRegister"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="54" lineNum="133" parent="globals/KeypadBleDelegate" pc="268440457" symbol="onProfileRegister"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="55" lineNum="134" parent="globals/KeypadBleDelegate" pc="268440476" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\BleKeypadApp.mc" id="55" lineNum="134" parent="globals/KeypadBleDelegate" pc="268440478" symbol="onScanResults"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="56" lineNum="37" parent="globals/KeypadSettingsDelegate" pc="268440495" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="56" lineNum="37" parent="globals/KeypadSettingsDelegate" pc="268440497" symbol="initialize"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="39" parent="globals/KeypadSettingsDelegate" pc="268440510" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="40" parent="globals/KeypadSettingsDelegate" pc="268440513" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="41" parent="globals/KeypadSettingsDelegate" pc="268440522" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="42" parent="globals/KeypadSettingsDelegate" pc="268440529" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="43" parent="globals/KeypadSettingsDelegate" pc="268440546" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="44" parent="globals/KeypadSettingsDelegate" pc="268440565" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="45" parent="globals/KeypadSettingsDelegate" pc="268440580" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="47" parent="globals/KeypadSettingsDelegate" pc="268440585" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="48" parent="globals/KeypadSettingsDelegate" pc="268440595" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="49" parent="globals/KeypadSettingsDelegate" pc="268440610" symbol="onTap"/>
+        <entry filename="C:\\Users\\PH\\Documents\\Codex\\2026-11-23\\wi\\outputs\\GarminBleKeypad\\source\\KeypadSettingsView.mc" id="57" lineNum="51" parent="globals/KeypadSettingsDelegate" pc="268440668" symbol="onTap"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="65" symbol="buttonWidth"/>
+        <entry id="24" method="true" symbol="getButtonLabel"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry id="27" method="true" symbol="sendLetter"/>
+        <entry id="16" object="true" symbol="LabelEditorView"/>
+        <entry field="true" id="50" symbol="Key4Title"/>
+        <entry id="11" module="true" symbol="KeypadLayout"/>
+        <entry id="29" method="true" symbol="setStatus"/>
+        <entry id="25" method="true" symbol="getButtonLetter"/>
+        <entry id="10" object="true" symbol="KeypadInputDelegate"/>
+        <entry id="28" method="true" symbol="sendPrintScreen"/>
+        <entry field="true" id="54" symbol="Key6Title"/>
+        <entry id="8392675" method="true" symbol="append"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry id="8391256" method="true" symbol="onScanResults"/>
+        <entry field="true" id="42" symbol="AppName"/>
+        <entry id="26" method="true" symbol="onConnected"/>
+        <entry field="true" id="56" symbol="Label2Title"/>
+        <entry id="5" module="true" symbol="globals/Rez/Strings"/>
+        <entry field="true" id="20" symbol="_commandCharacteristic"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="3" module="true" symbol="globals/Rez"/>
+        <entry field="true" id="21" symbol="_connected"/>
+        <entry id="8391340" symbol="descriptors"/>
+        <entry field="true" id="17" symbol="_index"/>
+        <entry field="true" id="43" symbol="Key1Prompt"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry id="2" module="true" symbol="globals/KeypadLayout"/>
+        <entry field="true" id="58" symbol="Label4Title"/>
+        <entry id="14" object="true" symbol="KeypadView"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="35" method="true" symbol="cancel"/>
+        <entry id="8391258" method="true" symbol="onConnectedStateChanged"/>
+        <entry id="18" method="true" symbol="drawButton"/>
+        <entry id="6" object="true" symbol="BleKeypadApp"/>
+        <entry id="39" method="true" symbol="addFromRow"/>
+        <entry field="true" id="44" symbol="Key1Title"/>
+        <entry id="12" object="true" symbol="KeypadSettingsDelegate"/>
+        <entry id="7" object="true" symbol="ButtonEditDelegate"/>
+        <entry id="64" symbol="h3"/>
+        <entry id="63" symbol="h2"/>
+        <entry id="62" symbol="h1"/>
+        <entry field="true" id="60" symbol="Label6Title"/>
+        <entry field="true" id="22" symbol="_device"/>
+        <entry id="8389098" method="true" symbol="onTap"/>
+        <entry id="8388882" method="true" symbol="save"/>
+        <entry field="true" id="40" symbol="_app"/>
+        <entry id="8391335" symbol="writeType"/>
+        <entry id="15" object="true" symbol="LabelEditorDelegate"/>
+        <entry id="4" module="true" symbol="globals/Rez/Drawables"/>
+        <entry field="true" id="48" symbol="Key3Title"/>
+        <entry id="30" method="true" symbol="contains"/>
+        <entry field="true" id="61" symbol="LabelPrompt"/>
+        <entry field="true" id="45" symbol="Key2Prompt"/>
+        <entry field="true" id="19" symbol="_bleDelegate"/>
+        <entry field="true" id="47" symbol="Key3Prompt"/>
+        <entry id="13" object="true" symbol="KeypadSettingsView"/>
+        <entry id="8391257" method="true" symbol="onProfileRegister"/>
+        <entry field="true" id="49" symbol="Key4Prompt"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry field="true" id="52" symbol="Key5Title"/>
+        <entry field="true" id="23" symbol="_status"/>
+        <entry field="true" id="34" symbol="_value"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="41" symbol="LauncherIcon"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="38" method="true" symbol="drawLetters"/>
+        <entry field="true" id="55" symbol="Label1Title"/>
+        <entry id="36" method="true" symbol="clearText"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="8391334" symbol="uuid"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry id="8389279" method="true" symbol="onStart"/>
+        <entry id="8391703" method="true" symbol="getSettingsView"/>
+        <entry field="true" id="57" symbol="Label3Title"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry id="31" method="true" symbol="keyRect"/>
+        <entry id="8391341" symbol="characteristics"/>
+        <entry id="8" object="true" symbol="ButtonEditView"/>
+        <entry field="true" id="51" symbol="Key5Prompt"/>
+        <entry field="true" id="53" symbol="Key6Prompt"/>
+        <entry field="true" id="59" symbol="Label5Title"/>
+        <entry id="8391260" method="true" symbol="onCharacteristicWrite"/>
+        <entry id="33" method="true" symbol="printRect"/>
+        <entry id="37" method="true" symbol="deleteLast"/>
+        <entry id="32" method="true" symbol="metrics"/>
+        <entry field="true" id="46" symbol="Key2Title"/>
+        <entry id="9" object="true" symbol="KeypadBleDelegate"/>
+    </symbolTable>
+    <localVars>
+        <entry arg="true" endPc="268435623" name="index" stackId="1" startPc="268435600"/>
+        <entry arg="true" endPc="268435949" name="event" stackId="1" startPc="268435624"/>
+        <entry endPc="268435949" name="xy" stackId="2" startPc="268435627"/>
+        <entry endPc="268435949" name="x" stackId="3" startPc="268435627"/>
+        <entry endPc="268435949" name="y" stackId="4" startPc="268435627"/>
+        <entry endPc="268435949" name="settings" stackId="5" startPc="268435627"/>
+        <entry endPc="268435949" name="w" stackId="6" startPc="268435627"/>
+        <entry endPc="268435949" name="h" stackId="7" startPc="268435627"/>
+        <entry endPc="268435949" name="app" stackId="8" startPc="268435627"/>
+        <entry endPc="268435860" name="key" stackId="9" startPc="268435737"/>
+        <entry endPc="268435860" name="current" stackId="10" startPc="268435737"/>
+        <entry arg="true" endPc="268436313" name="dc" stackId="1" startPc="268435965"/>
+        <entry endPc="268436312" name="app" stackId="2" startPc="268435968"/>
+        <entry endPc="268436312" name="w" stackId="3" startPc="268435968"/>
+        <entry endPc="268436312" name="h" stackId="4" startPc="268435968"/>
+        <entry endPc="268436312" name="connectionText" stackId="5" startPc="268435968"/>
+        <entry endPc="268436312" name="textWidth" stackId="6" startPc="268435968"/>
+        <entry endPc="268436312" name="startX" stackId="7" startPc="268435968"/>
+        <entry endPc="268436312" name="print" stackId="8" startPc="268435968"/>
+        <entry endPc="268436312" name="rowColors" stackId="9" startPc="268435968"/>
+        <entry endPc="268436312" name="i" stackId="10" startPc="268436249"/>
+        <entry endPc="268436302" name="rect" stackId="11" startPc="268436249"/>
+        <entry arg="true" endPc="268436423" name="dc" stackId="1" startPc="268436314"/>
+        <entry arg="true" endPc="268436423" name="rect" stackId="2" startPc="268436314"/>
+        <entry arg="true" endPc="268436423" name="label" stackId="3" startPc="268436314"/>
+        <entry arg="true" endPc="268436423" name="color" stackId="4" startPc="268436314"/>
+        <entry arg="true" endPc="268436423" name="font" stackId="5" startPc="268436314"/>
+        <entry arg="true" endPc="268436699" name="event" stackId="1" startPc="268436439"/>
+        <entry endPc="268436699" name="xy" stackId="2" startPc="268436442"/>
+        <entry endPc="268436699" name="x" stackId="3" startPc="268436442"/>
+        <entry endPc="268436699" name="y" stackId="4" startPc="268436442"/>
+        <entry endPc="268436699" name="app" stackId="5" startPc="268436442"/>
+        <entry endPc="268436699" name="settings" stackId="6" startPc="268436442"/>
+        <entry endPc="268436699" name="w" stackId="7" startPc="268436442"/>
+        <entry endPc="268436699" name="h" stackId="8" startPc="268436442"/>
+        <entry endPc="268436697" name="i" stackId="9" startPc="268436625"/>
+        <entry arg="true" endPc="268436776" name="index" stackId="1" startPc="268436700"/>
+        <entry endPc="268436776" name="key" stackId="2" startPc="268436703"/>
+        <entry endPc="268436776" name="letterIndex" stackId="3" startPc="268436703"/>
+        <entry arg="true" endPc="268436937" name="letter" stackId="1" startPc="268436826"/>
+        <entry endPc="268436936" name="bytes" stackId="2" startPc="268436829"/>
+        <entry arg="true" endPc="268436987" name="uuid" stackId="1" startPc="268436938"/>
+        <entry arg="true" endPc="268436987" name="status" stackId="2" startPc="268436938"/>
+        <entry arg="true" endPc="268437010" name="text" stackId="1" startPc="268436988"/>
+        <entry arg="true" endPc="268437169" name="device" stackId="1" startPc="268437011"/>
+        <entry arg="true" endPc="268437169" name="state" stackId="2" startPc="268437011"/>
+        <entry endPc="268437135" name="service" stackId="3" startPc="268437022"/>
+        <entry arg="true" endPc="268437329" name="index" stackId="1" startPc="268437260"/>
+        <entry endPc="268437329" name="key" stackId="2" startPc="268437263"/>
+        <entry endPc="268437329" name="label" stackId="3" startPc="268437263"/>
+        <entry arg="true" endPc="268437660" name="results" stackId="1" startPc="268437531"/>
+        <entry endPc="268437659" name="result" stackId="2" startPc="268437534"/>
+        <entry endPc="268437656" name="name" stackId="3" startPc="268437549"/>
+        <entry arg="true" endPc="268437684" name="index" stackId="1" startPc="268437661"/>
+        <entry arg="true" endPc="268438179" name="dc" stackId="1" startPc="268437685"/>
+        <entry endPc="268438178" name="w" stackId="2" startPc="268437688"/>
+        <entry endPc="268438178" name="h" stackId="3" startPc="268437688"/>
+        <entry endPc="268438178" name="app" stackId="4" startPc="268437688"/>
+        <entry arg="true" endPc="268438598" name="dc" stackId="1" startPc="268438195"/>
+        <entry endPc="268438597" name="w" stackId="2" startPc="268438198"/>
+        <entry endPc="268438597" name="h" stackId="3" startPc="268438198"/>
+        <entry endPc="268438597" name="app" stackId="4" startPc="268438198"/>
+        <entry endPc="268438508" name="i" stackId="5" startPc="268438330"/>
+        <entry endPc="268438498" name="y" stackId="6" startPc="268438330"/>
+        <entry endPc="268438498" name="color" stackId="7" startPc="268438330"/>
+        <entry endPc="268438498" name="rowText" stackId="8" startPc="268438330"/>
+        <entry arg="true" endPc="268438624" name="width" stackId="1" startPc="268438599"/>
+        <entry arg="true" endPc="268438695" name="rect" stackId="1" startPc="268438625"/>
+        <entry arg="true" endPc="268438695" name="x" stackId="2" startPc="268438625"/>
+        <entry arg="true" endPc="268438695" name="y" stackId="3" startPc="268438625"/>
+        <entry arg="true" endPc="268438884" name="index" stackId="1" startPc="268438696"/>
+        <entry arg="true" endPc="268438884" name="width" stackId="2" startPc="268438696"/>
+        <entry arg="true" endPc="268438884" name="height" stackId="3" startPc="268438696"/>
+        <entry endPc="268438884" name="m" stackId="4" startPc="268438707"/>
+        <entry endPc="268438884" name="row" stackId="5" startPc="268438707"/>
+        <entry endPc="268438884" name="col" stackId="6" startPc="268438707"/>
+        <entry endPc="268438884" name="h" stackId="7" startPc="268438707"/>
+        <entry endPc="268438884" name="y" stackId="8" startPc="268438707"/>
+        <entry arg="true" endPc="268438989" name="width" stackId="1" startPc="268438885"/>
+        <entry arg="true" endPc="268438989" name="height" stackId="2" startPc="268438885"/>
+        <entry endPc="268438989" name="buttonWidth" stackId="3" startPc="268438896"/>
+        <entry endPc="268438989" name="available" stackId="4" startPc="268438896"/>
+        <entry endPc="268438989" name="h1" stackId="5" startPc="268438896"/>
+        <entry endPc="268438989" name="h2" stackId="6" startPc="268438896"/>
+        <entry endPc="268438989" name="h3" stackId="7" startPc="268438896"/>
+        <entry arg="true" endPc="268439280" name="dc" stackId="1" startPc="268439158"/>
+        <entry arg="true" endPc="268439280" name="width" stackId="2" startPc="268439158"/>
+        <entry arg="true" endPc="268439280" name="letters" stackId="3" startPc="268439158"/>
+        <entry arg="true" endPc="268439280" name="y" stackId="4" startPc="268439158"/>
+        <entry endPc="268439279" name="count" stackId="5" startPc="268439161"/>
+        <entry endPc="268439279" name="gap" stackId="6" startPc="268439161"/>
+        <entry endPc="268439279" name="keyW" stackId="7" startPc="268439161"/>
+        <entry endPc="268439279" name="x" stackId="8" startPc="268439161"/>
+        <entry endPc="268439279" name="i" stackId="9" startPc="268439226"/>
+        <entry arg="true" endPc="268439331" name="index" stackId="1" startPc="268439281"/>
+        <entry arg="true" endPc="268439757" name="dc" stackId="1" startPc="268439332"/>
+        <entry endPc="268439756" name="w" stackId="2" startPc="268439335"/>
+        <entry endPc="268439756" name="gap" stackId="3" startPc="268439335"/>
+        <entry endPc="268439756" name="x" stackId="4" startPc="268439335"/>
+        <entry endPc="268439756" name="buttonW" stackId="5" startPc="268439335"/>
+        <entry arg="true" endPc="268439806" name="text" stackId="1" startPc="268439758"/>
+        <entry arg="true" endPc="268439895" name="dc" stackId="1" startPc="268439807"/>
+        <entry arg="true" endPc="268439895" name="x" stackId="2" startPc="268439807"/>
+        <entry arg="true" endPc="268439895" name="y" stackId="3" startPc="268439807"/>
+        <entry arg="true" endPc="268439895" name="w" stackId="4" startPc="268439807"/>
+        <entry arg="true" endPc="268439895" name="h" stackId="5" startPc="268439807"/>
+        <entry arg="true" endPc="268439895" name="text" stackId="6" startPc="268439807"/>
+        <entry arg="true" endPc="268439919" name="index" stackId="1" startPc="268439896"/>
+        <entry arg="true" endPc="268440263" name="event" stackId="1" startPc="268439920"/>
+        <entry endPc="268440263" name="xy" stackId="2" startPc="268439923"/>
+        <entry endPc="268440263" name="x" stackId="3" startPc="268439923"/>
+        <entry endPc="268440263" name="y" stackId="4" startPc="268439923"/>
+        <entry endPc="268440263" name="w" stackId="5" startPc="268439923"/>
+        <entry endPc="268440263" name="currentView" stackId="6" startPc="268439923"/>
+        <entry endPc="268440263" name="view" stackId="7" startPc="268439923"/>
+        <entry endPc="268440258" name="gap" stackId="8" startPc="268440162"/>
+        <entry endPc="268440258" name="buttonW" stackId="9" startPc="268440162"/>
+        <entry endPc="268440258" name="column" stackId="10" startPc="268440162"/>
+        <entry arg="true" endPc="268440377" name="x" stackId="1" startPc="268440264"/>
+        <entry arg="true" endPc="268440377" name="width" stackId="2" startPc="268440264"/>
+        <entry arg="true" endPc="268440377" name="letters" stackId="3" startPc="268440264"/>
+        <entry arg="true" endPc="268440377" name="count" stackId="4" startPc="268440264"/>
+        <entry arg="true" endPc="268440377" name="view" stackId="5" startPc="268440264"/>
+        <entry endPc="268440376" name="gap" stackId="6" startPc="268440267"/>
+        <entry endPc="268440376" name="keyW" stackId="7" startPc="268440267"/>
+        <entry endPc="268440376" name="rowWidth" stackId="8" startPc="268440267"/>
+        <entry endPc="268440376" name="start" stackId="9" startPc="268440267"/>
+        <entry endPc="268440376" name="index" stackId="10" startPc="268440267"/>
+        <entry endPc="268440373" name="letter" stackId="11" startPc="268440344"/>
+        <entry arg="true" endPc="268440409" name="characteristic" stackId="1" startPc="268440378"/>
+        <entry arg="true" endPc="268440409" name="status" stackId="2" startPc="268440378"/>
+        <entry arg="true" endPc="268440430" name="device" stackId="1" startPc="268440410"/>
+        <entry arg="true" endPc="268440430" name="state" stackId="2" startPc="268440410"/>
+        <entry arg="true" endPc="268440454" name="app" stackId="1" startPc="268440431"/>
+        <entry arg="true" endPc="268440475" name="uuid" stackId="1" startPc="268440455"/>
+        <entry arg="true" endPc="268440475" name="status" stackId="2" startPc="268440455"/>
+        <entry arg="true" endPc="268440494" name="results" stackId="1" startPc="268440476"/>
+        <entry arg="true" endPc="268440669" name="event" stackId="1" startPc="268440510"/>
+        <entry endPc="268440669" name="xy" stackId="2" startPc="268440513"/>
+        <entry endPc="268440669" name="y" stackId="3" startPc="268440513"/>
+        <entry endPc="268440669" name="h" stackId="4" startPc="268440513"/>
+        <entry endPc="268440669" name="index" stackId="5" startPc="268440513"/>
+    </localVars>
+    <deviceInfo deviceVersion="c7196fc773490c003682cbc02aced4b99cd9aa78" partNumber="006-B3843-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key2Title"/>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Label1Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key1Prompt"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key5Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key2Prompt"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Label4Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key6Prompt"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Label2Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Label5Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key3Prompt"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Label6Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key4Prompt"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key4Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="LabelPrompt"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Label3Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key6Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key1Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key3Title"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Key5Prompt"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="58" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/ButtonEditDelegate" offset="197" parentId="globals" symbolId="ButtonEditDelegate" type="class"/>
+        <dataEntry label="globals/KeypadView" offset="259" parentId="globals" symbolId="KeypadView" type="class"/>
+        <dataEntry label="globals/KeypadInputDelegate" offset="321" parentId="globals" symbolId="KeypadInputDelegate" type="class"/>
+        <dataEntry label="globals/Rez" offset="374" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/BleKeypadApp" offset="418" parentId="globals" symbolId="BleKeypadApp" type="class"/>
+        <dataEntry label="globals/ButtonEditView" offset="606" parentId="globals" symbolId="ButtonEditView" type="class"/>
+        <dataEntry label="globals/KeypadSettingsView" offset="668" parentId="globals" symbolId="KeypadSettingsView" type="class"/>
+        <dataEntry label="globals/KeypadLayout" offset="721" parentId="globals" symbolId="KeypadLayout" type="module"/>
+        <dataEntry label="globals/LabelEditorView" offset="783" parentId="globals" symbolId="LabelEditorView" type="class"/>
+        <dataEntry label="globals/LabelEditorDelegate" offset="917" parentId="globals" symbolId="LabelEditorDelegate" type="class"/>
+        <dataEntry label="globals/KeypadBleDelegate" offset="988" parentId="globals" symbolId="KeypadBleDelegate" type="class"/>
+        <dataEntry label="globals/KeypadSettingsDelegate" offset="1077" parentId="globals" symbolId="KeypadSettingsDelegate" type="class"/>
+        <dataEntry label="globals/Rez/Drawables" offset="1130" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="1165" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" endPc="268435471" name="&lt;init&gt;" parent="ButtonEditDelegate" startPc="268435460">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435483" name="&lt;init&gt;" parent="KeypadView" startPc="268435472">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435495" name="&lt;init&gt;" parent="KeypadInputDelegate" startPc="268435484">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435515" name="&lt;init&gt;" parent="Rez" startPc="268435496">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435527" name="&lt;init&gt;" parent="BleKeypadApp" startPc="268435516">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435539" name="&lt;init&gt;" parent="ButtonEditView" startPc="268435528">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435551" name="&lt;init&gt;" parent="KeypadSettingsView" startPc="268435540">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="KeypadLayout">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435563" name="&lt;init&gt;" parent="LabelEditorView" startPc="268435552">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435575" name="&lt;init&gt;" parent="LabelEditorDelegate" startPc="268435564">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435587" name="&lt;init&gt;" parent="KeypadBleDelegate" startPc="268435576">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435599" name="&lt;init&gt;" parent="KeypadSettingsDelegate" startPc="268435588">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435623" name="initialize" parent="ButtonEditDelegate" startPc="268435600">
+            <param id="index"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435949" name="onTap" parent="ButtonEditDelegate" startPc="268435624">
+            <param id="event"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435964" name="initialize" parent="KeypadView" startPc="268435950">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436313" name="onUpdate" parent="KeypadView" startPc="268435965">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436423" name="drawButton" parent="KeypadView" startPc="268436314">
+            <param id="dc"/>
+            <param id="rect"/>
+            <param id="label"/>
+            <param id="color"/>
+            <param id="font"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436438" name="initialize" parent="KeypadInputDelegate" startPc="268436424">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436699" name="onTap" parent="KeypadInputDelegate" startPc="268436439">
+            <param id="event"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436776" name="getButtonLetter" parent="BleKeypadApp" startPc="268436700">
+            <param id="index"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436825" name="getInitialView" parent="BleKeypadApp" startPc="268436777">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436937" name="sendLetter" parent="BleKeypadApp" startPc="268436826">
+            <param id="letter"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436987" name="onProfileRegister" parent="BleKeypadApp" startPc="268436938">
+            <param id="uuid"/>
+            <param id="status"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437010" name="setStatus" parent="BleKeypadApp" startPc="268436988">
+            <param id="text"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437169" name="onConnected" parent="BleKeypadApp" startPc="268437011">
+            <param id="device"/>
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437259" name="sendPrintScreen" parent="BleKeypadApp" startPc="268437170">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437329" name="getButtonLabel" parent="BleKeypadApp" startPc="268437260">
+            <param id="index"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437378" name="getSettingsView" parent="BleKeypadApp" startPc="268437330">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437381" name="onStart" parent="BleKeypadApp" startPc="268437379">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437530" name="initialize" parent="BleKeypadApp" startPc="268437382">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437660" name="onScanResults" parent="BleKeypadApp" startPc="268437531">
+            <param id="results"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437684" name="initialize" parent="ButtonEditView" startPc="268437661">
+            <param id="index"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438179" name="onUpdate" parent="ButtonEditView" startPc="268437685">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438194" name="initialize" parent="KeypadSettingsView" startPc="268438180">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438598" name="onUpdate" parent="KeypadSettingsView" startPc="268438195">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438624" name="printRect" parent="KeypadLayout" startPc="268438599">
+            <param id="width"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438695" name="contains" parent="KeypadLayout" startPc="268438625">
+            <param id="rect"/>
+            <param id="x"/>
+            <param id="y"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438884" name="keyRect" parent="KeypadLayout" startPc="268438696">
+            <param id="index"/>
+            <param id="width"/>
+            <param id="height"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438989" name="metrics" parent="KeypadLayout" startPc="268438885">
+            <param id="width"/>
+            <param id="height"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439007" name="cancel" parent="LabelEditorView" startPc="268438990">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439033" name="clearText" parent="LabelEditorView" startPc="268439008">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439101" name="deleteLast" parent="LabelEditorView" startPc="268439034">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439157" name="save" parent="LabelEditorView" startPc="268439102">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439280" name="drawLetters" parent="LabelEditorView" startPc="268439158">
+            <param id="dc"/>
+            <param id="width"/>
+            <param id="letters"/>
+            <param id="y"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439331" name="initialize" parent="LabelEditorView" startPc="268439281">
+            <param id="index"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439757" name="onUpdate" parent="LabelEditorView" startPc="268439332">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439806" name="append" parent="LabelEditorView" startPc="268439758">
+            <param id="text"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439895" name="drawButton" parent="LabelEditorView" startPc="268439807">
+            <param id="dc"/>
+            <param id="x"/>
+            <param id="y"/>
+            <param id="w"/>
+            <param id="h"/>
+            <param id="text"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439919" name="initialize" parent="LabelEditorDelegate" startPc="268439896">
+            <param id="index"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440263" name="onTap" parent="LabelEditorDelegate" startPc="268439920">
+            <param id="event"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440377" name="addFromRow" parent="LabelEditorDelegate" startPc="268440264">
+            <param id="x"/>
+            <param id="width"/>
+            <param id="letters"/>
+            <param id="count"/>
+            <param id="view"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440409" name="onCharacteristicWrite" parent="KeypadBleDelegate" startPc="268440378">
+            <param id="characteristic"/>
+            <param id="status"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440430" name="onConnectedStateChanged" parent="KeypadBleDelegate" startPc="268440410">
+            <param id="device"/>
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440454" name="initialize" parent="KeypadBleDelegate" startPc="268440431">
+            <param id="app"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440475" name="onProfileRegister" parent="KeypadBleDelegate" startPc="268440455">
+            <param id="uuid"/>
+            <param id="status"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440494" name="onScanResults" parent="KeypadBleDelegate" startPc="268440476">
+            <param id="results"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440509" name="initialize" parent="KeypadSettingsDelegate" startPc="268440495">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440669" name="onTap" parent="KeypadSettingsDelegate" startPc="268440510">
+            <param id="event"/>
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>

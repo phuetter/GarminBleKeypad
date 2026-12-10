@@ -1,0 +1,260 @@
+<settings>
+  <setting propertyKey="@Properties.key1" title="@Strings.Key1Title" prompt="@Strings.Key1Prompt">
+    <settingConfig type="list">
+      <listEntry value="0">A</listEntry>
+      <listEntry value="1">B</listEntry>
+      <listEntry value="2">C</listEntry>
+      <listEntry value="3">D</listEntry>
+      <listEntry value="4">E</listEntry>
+      <listEntry value="5">F</listEntry>
+      <listEntry value="6">G</listEntry>
+      <listEntry value="7">H</listEntry>
+      <listEntry value="8">I</listEntry>
+      <listEntry value="9">J</listEntry>
+      <listEntry value="10">K</listEntry>
+      <listEntry value="11">L</listEntry>
+      <listEntry value="12">M</listEntry>
+      <listEntry value="13">N</listEntry>
+      <listEntry value="14">O</listEntry>
+      <listEntry value="15">P</listEntry>
+      <listEntry value="16">Q</listEntry>
+      <listEntry value="17">R</listEntry>
+      <listEntry value="18">S</listEntry>
+      <listEntry value="19">T</listEntry>
+      <listEntry value="20">U</listEntry>
+      <listEntry value="21">V</listEntry>
+      <listEntry value="22">W</listEntry>
+      <listEntry value="23">X</listEntry>
+      <listEntry value="24">Y</listEntry>
+      <listEntry value="25">Z</listEntry>
+      <listEntry value="26">0</listEntry>
+      <listEntry value="27">1</listEntry>
+      <listEntry value="28">2</listEntry>
+      <listEntry value="29">3</listEntry>
+      <listEntry value="30">4</listEntry>
+      <listEntry value="31">5</listEntry>
+      <listEntry value="32">6</listEntry>
+      <listEntry value="33">7</listEntry>
+      <listEntry value="34">8</listEntry>
+      <listEntry value="35">9</listEntry>
+    </settingConfig>
+  </setting>
+  <setting propertyKey="@Properties.label1" title="@Strings.Label1Title" prompt="@Strings.LabelPrompt">
+    <settingConfig type="alphaNumeric" maxLength="10" />
+  </setting>
+  <setting propertyKey="@Properties.key2" title="@Strings.Key2Title" prompt="@Strings.Key2Prompt">
+    <settingConfig type="list">
+      <listEntry value="0">A</listEntry>
+      <listEntry value="1">B</listEntry>
+      <listEntry value="2">C</listEntry>
+      <listEntry value="3">D</listEntry>
+      <listEntry value="4">E</listEntry>
+      <listEntry value="5">F</listEntry>
+      <listEntry value="6">G</listEntry>
+      <listEntry value="7">H</listEntry>
+      <listEntry value="8">I</listEntry>
+      <listEntry value="9">J</listEntry>
+      <listEntry value="10">K</listEntry>
+      <listEntry value="11">L</listEntry>
+      <listEntry value="12">M</listEntry>
+      <listEntry value="13">N</listEntry>
+      <listEntry value="14">O</listEntry>
+      <listEntry value="15">P</listEntry>
+      <listEntry value="16">Q</listEntry>
+      <listEntry value="17">R</listEntry>
+      <listEntry value="18">S</listEntry>
+      <listEntry value="19">T</listEntry>
+      <listEntry value="20">U</listEntry>
+      <listEntry value="21">V</listEntry>
+      <listEntry value="22">W</listEntry>
+      <listEntry value="23">X</listEntry>
+      <listEntry value="24">Y</listEntry>
+      <listEntry value="25">Z</listEntry>
+      <listEntry value="26">0</listEntry>
+      <listEntry value="27">1</listEntry>
+      <listEntry value="28">2</listEntry>
+      <listEntry value="29">3</listEntry>
+      <listEntry value="30">4</listEntry>
+      <listEntry value="31">5</listEntry>
+      <listEntry value="32">6</listEntry>
+      <listEntry value="33">7</listEntry>
+      <listEntry value="34">8</listEntry>
+      <listEntry value="35">9</listEntry>
+    </settingConfig>
+  </setting>
+  <setting propertyKey="@Properties.label2" title="@Strings.Label2Title" prompt="@Strings.LabelPrompt">
+    <settingConfig type="alphaNumeric" maxLength="10" />
+  </setting>
+  <setting propertyKey="@Properties.key3" title="@Strings.Key3Title" prompt="@Strings.Key3Prompt">
+    <settingConfig type="list">
+      <listEntry value="0">A</listEntry>
+      <listEntry value="1">B</listEntry>
+      <listEntry value="2">C</listEntry>
+      <listEntry value="3">D</listEntry>
+      <listEntry value="4">E</listEntry>
+      <listEntry value="5">F</listEntry>
+      <listEntry value="6">G</listEntry>
+      <listEntry value="7">H</listEntry>
+      <listEntry value="8">I</listEntry>
+      <listEntry value="9">J</listEntry>
+      <listEntry value="10">K</listEntry>
+      <listEntry value="11">L</listEntry>
+      <listEntry value="12">M</listEntry>
+      <listEntry value="13">N</listEntry>
+      <listEntry value="14">O</listEntry>
+      <listEntry value="15">P</listEntry>
+      <listEntry value="16">Q</listEntry>
+      <listEntry value="17">R</listEntry>
+      <listEntry value="18">S</listEntry>
+      <listEntry value="19">T</listEntry>
+      <listEntry value="20">U</listEntry>
+      <listEntry value="21">V</listEntry>
+      <listEntry value="22">W</listEntry>
+      <listEntry value="23">X</listEntry>
+      <listEntry value="24">Y</listEntry>
+      <listEntry value="25">Z</listEntry>
+      <listEntry value="26">0</listEntry>
+      <listEntry value="27">1</listEntry>
+      <listEntry value="28">2</listEntry>
+      <listEntry value="29">3</listEntry>
+      <listEntry value="30">4</listEntry>
+      <listEntry value="31">5</listEntry>
+      <listEntry value="32">6</listEntry>
+      <listEntry value="33">7</listEntry>
+      <listEntry value="34">8</listEntry>
+      <listEntry value="35">9</listEntry>
+    </settingConfig>
+  </setting>
+  <setting propertyKey="@Properties.label3" title="@Strings.Label3Title" prompt="@Strings.LabelPrompt">
+    <settingConfig type="alphaNumeric" maxLength="10" />
+  </setting>
+  <setting propertyKey="@Properties.key4" title="@Strings.Key4Title" prompt="@Strings.Key4Prompt">
+    <settingConfig type="list">
+      <listEntry value="0">A</listEntry>
+      <listEntry value="1">B</listEntry>
+      <listEntry value="2">C</listEntry>
+      <listEntry value="3">D</listEntry>
+      <listEntry value="4">E</listEntry>
+      <listEntry value="5">F</listEntry>
+      <listEntry value="6">G</listEntry>
+      <listEntry value="7">H</listEntry>
+      <listEntry value="8">I</listEntry>
+      <listEntry value="9">J</listEntry>
+      <listEntry value="10">K</listEntry>
+      <listEntry value="11">L</listEntry>
+      <listEntry value="12">M</listEntry>
+      <listEntry value="13">N</listEntry>
+      <listEntry value="14">O</listEntry>
+      <listEntry value="15">P</listEntry>
+      <listEntry value="16">Q</listEntry>
+      <listEntry value="17">R</listEntry>
+      <listEntry value="18">S</listEntry>
+      <listEntry value="19">T</listEntry>
+      <listEntry value="20">U</listEntry>
+      <listEntry value="21">V</listEntry>
+      <listEntry value="22">W</listEntry>
+      <listEntry value="23">X</listEntry>
+      <listEntry value="24">Y</listEntry>
+      <listEntry value="25">Z</listEntry>
+      <listEntry value="26">0</listEntry>
+      <listEntry value="27">1</listEntry>
+      <listEntry value="28">2</listEntry>
+      <listEntry value="29">3</listEntry>
+      <listEntry value="30">4</listEntry>
+      <listEntry value="31">5</listEntry>
+      <listEntry value="32">6</listEntry>
+      <listEntry value="33">7</listEntry>
+      <listEntry value="34">8</listEntry>
+      <listEntry value="35">9</listEntry>
+    </settingConfig>
+  </setting>
+  <setting propertyKey="@Properties.label4" title="@Strings.Label4Title" prompt="@Strings.LabelPrompt">
+    <settingConfig type="alphaNumeric" maxLength="10" />
+  </setting>
+  <setting propertyKey="@Properties.key5" title="@Strings.Key5Title" prompt="@Strings.Key5Prompt">
+    <settingConfig type="list">
+      <listEntry value="0">A</listEntry>
+      <listEntry value="1">B</listEntry>
+      <listEntry value="2">C</listEntry>
+      <listEntry value="3">D</listEntry>
+      <listEntry value="4">E</listEntry>
+      <listEntry value="5">F</listEntry>
+      <listEntry value="6">G</listEntry>
+      <listEntry value="7">H</listEntry>
+      <listEntry value="8">I</listEntry>
+      <listEntry value="9">J</listEntry>
+      <listEntry value="10">K</listEntry>
+      <listEntry value="11">L</listEntry>
+      <listEntry value="12">M</listEntry>
+      <listEntry value="13">N</listEntry>
+      <listEntry value="14">O</listEntry>
+      <listEntry value="15">P</listEntry>
+      <listEntry value="16">Q</listEntry>
+      <listEntry value="17">R</listEntry>
+      <listEntry value="18">S</listEntry>
+      <listEntry value="19">T</listEntry>
+      <listEntry value="20">U</listEntry>
+      <listEntry value="21">V</listEntry>
+      <listEntry value="22">W</listEntry>
+      <listEntry value="23">X</listEntry>
+      <listEntry value="24">Y</listEntry>
+      <listEntry value="25">Z</listEntry>
+      <listEntry value="26">0</listEntry>
+      <listEntry value="27">1</listEntry>
+      <listEntry value="28">2</listEntry>
+      <listEntry value="29">3</listEntry>
+      <listEntry value="30">4</listEntry>
+      <listEntry value="31">5</listEntry>
+      <listEntry value="32">6</listEntry>
+      <listEntry value="33">7</listEntry>
+      <listEntry value="34">8</listEntry>
+      <listEntry value="35">9</listEntry>
+    </settingConfig>
+  </setting>
+  <setting propertyKey="@Properties.label5" title="@Strings.Label5Title" prompt="@Strings.LabelPrompt">
+    <settingConfig type="alphaNumeric" maxLength="10" />
+  </setting>
+  <setting propertyKey="@Properties.key6" title="@Strings.Key6Title" prompt="@Strings.Key6Prompt">
+    <settingConfig type="list">
+      <listEntry value="0">A</listEntry>
+      <listEntry value="1">B</listEntry>
+      <listEntry value="2">C</listEntry>
+      <listEntry value="3">D</listEntry>
+      <listEntry value="4">E</listEntry>
+      <listEntry value="5">F</listEntry>
+      <listEntry value="6">G</listEntry>
+      <listEntry value="7">H</listEntry>
+      <listEntry value="8">I</listEntry>
+      <listEntry value="9">J</listEntry>
+      <listEntry value="10">K</listEntry>
+      <listEntry value="11">L</listEntry>
+      <listEntry value="12">M</listEntry>
+      <listEntry value="13">N</listEntry>
+      <listEntry value="14">O</listEntry>
+      <listEntry value="15">P</listEntry>
+      <listEntry value="16">Q</listEntry>
+      <listEntry value="17">R</listEntry>
+      <listEntry value="18">S</listEntry>
+      <listEntry value="19">T</listEntry>
+      <listEntry value="20">U</listEntry>
+      <listEntry value="21">V</listEntry>
+      <listEntry value="22">W</listEntry>
+      <listEntry value="23">X</listEntry>
+      <listEntry value="24">Y</listEntry>
+      <listEntry value="25">Z</listEntry>
+      <listEntry value="26">0</listEntry>
+      <listEntry value="27">1</listEntry>
+      <listEntry value="28">2</listEntry>
+      <listEntry value="29">3</listEntry>
+      <listEntry value="30">4</listEntry>
+      <listEntry value="31">5</listEntry>
+      <listEntry value="32">6</listEntry>
+      <listEntry value="33">7</listEntry>
+      <listEntry value="34">8</listEntry>
+      <listEntry value="35">9</listEntry>
+    </settingConfig>
+  </setting>
+  <setting propertyKey="@Properties.label6" title="@Strings.Label6Title" prompt="@Strings.LabelPrompt">
+    <settingConfig type="alphaNumeric" maxLength="10" />
+  </setting>
+</settings>

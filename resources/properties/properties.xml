@@ -1,0 +1,17 @@
+<properties>
+    <property id="key1" type="number">28</property>
+    <property id="key2" type="number">1</property>
+    <property id="key3" type="number">2</property>
+    <property id="key4" type="number">3</property>
+    <property id="key5" type="number">4</property>
+    <property id="key6" type="number">5</property>
+    <property id="label1" type="string">Wave</property>
+    <property id="label2" type="string">MW 2</property>
+    <property id="label3" type="string">MW 3</property>
+    <property id="label4" type="string">MW 4</property>
+    <property id="label5" type="string">MW 5</property>
+    <property id="label6" type="string">MW 6</property>
+    <property id="keyDefaultsVersion" type="number">0</property>
+</properties>
+
+
