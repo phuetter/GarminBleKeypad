@@ -1,5 +1,5 @@
 # Garmin BLE Keypad + ESP32-S3
-Garmin Edge 1040, LilyGO T-Dongle-S3, ESP32-S3, BLE HID / Keypad
+Garmin Edge 1040, LilyGO T-Dongle-S3, ESP32-S3, BLE HID / Keypad with MyWoosh Shortcuts (eg. virtual Shifting,Screenshot etc. )
 
 Prototype for an Garmin Edge (eg. 1040)   Connect IQ app with six configurable alphanumeric actions and a fixed Print Screen button. Each letter action A-Z has a separate short display label editable in app settings. The ESP32-S3 advertises a custom GATT command service to the Garmin and a BLE HID keyboard to Windows.
 
