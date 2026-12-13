@@ -2,7 +2,6 @@
 /gen/
 /mir/
 /internal-mir/
-*.prg
-*.prg.debug.xml
+/.pio/
 *.iq
 *-settings.json
