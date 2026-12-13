@@ -27,7 +27,9 @@ BLE HID transmits keyboard usages, not literal ASCII bytes to Windows. The ESP32
 4. Keep the ESP32 advertising; launch BLE Keypad on the Edge. It scans for the ESP32 and pairs to its custom GATT service.
 5. Tap a letter or Print Screen on the Edge screen.
 
-If Windows does not pair, remove any old `ESP32S3-Keyboard` entry under **Settings → Bluetooth & devices**, then power-cycle the ESP32 and add it again as a Bluetooth keyboard. The sketch enables Just Works bonding with LE Secure Connections. First test Windows pairing with the Garmin disconnected; after it works, reconnect the Garmin so both links can be checked together.
+If Windows does not show the device, open the serial monitor at **115200 baud** and check for `Advertising ESP32S3-Keyboard`. The messages `BLE initialization failed`, `GATT server start failed`, or `BLE advertising start failed` identify which startup step failed. If advertising started but Windows still does not list the keyboard, check **Settings → Bluetooth & devices → Devices → Bluetooth devices discovery** and select **Advanced**, then scan again.
+
+If Windows shows the device but does not pair, remove any old `ESP32S3-Keyboard` entry under **Settings → Bluetooth & devices**, then power-cycle the ESP32 and add it again as a Bluetooth keyboard. The sketch enables Just Works bonding with LE Secure Connections. First test Windows pairing with the Garmin disconnected; after it works, reconnect the Garmin so both links can be checked together.
 
 The Connect IQ app must remain in the foreground to send commands. The first version auto-scans for the advertised name `ESP32S3-Keyboard`; if you change the name in the sketch, change `ESP_NAME` in the Monkey C app too.
 

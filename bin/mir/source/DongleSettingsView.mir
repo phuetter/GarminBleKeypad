@@ -163,9 +163,9 @@ C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_25_27_30_0_start:
     symbol [ MenuItem %tmp.27 28 24 32 ];
     %tmp.27 = getv function ? %tmp.26 :MenuItem;
     %tmp.28 = "Dongle Setup";
-    %tmp.29 = "MAC-Lock, OS, Queue";
+    %tmp.29 = "Host-BLE, MAC-Lock, OS";
     %tmp.31 = const :menu_dongle;
-    symbol [ menu_dongle %tmp.31 28 73 84 const ];
+    symbol [ menu_dongle %tmp.31 28 76 87 const ];
     %tmp.32 = newd 0;
     %tmp.24 = newc %tmp.27 (%tmp.28, %tmp.29, %tmp.31, %tmp.32);
     invoke %tmp.22 %tmp.23(%tmp.24);
@@ -206,1021 +206,1152 @@ C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_33_26_33_47_start:
         invoke %tmp.2 %tmp.3();
 C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_33_26_33_47_stop:
     }
-    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 35; @symbol_functiondef = [onUpdate,35,13,21]; @symbol_param<0> = [dc,35,22,24]; ]
-    function onUpdate(dc) {
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start:
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 35; @symbol_functiondef = [drawToggleSwitch,35,13,29]; @symbol_param<0> = [dc,35,30,32]; @symbol_param<1> = [y,35,34,35]; @symbol_param<2> = [h,35,37,38]; @symbol_param<3> = [w,35,40,41]; @symbol_param<4> = [title,35,43,48]; @symbol_param<5> = [subtitle,35,50,58]; @symbol_param<6> = [isOn,35,60,64]; @symbol_param<7> = [onBorderColor,35,66,79]; ]
+    function drawToggleSwitch(dc, y, h, w, title, subtitle, isOn, onBorderColor) {
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_start:
 [ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 36 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
-        %w.1 = local;
-        symbol [ w %w.1 36 12 13 ];
         %tmp.1 = lgetv %dc;
-        symbol [ dc %tmp.1 36 16 18 ];
-        symbol [ getWidth %tmp.2 36 19 27 ];
+        symbol [ dc %tmp.1 36 8 10 ];
+        symbol [ setColor %tmp.2 36 11 19 ];
+        %tmp.2 = getv function %tmp.1 :setColor;
+        %tmp.3 = 0x222222;
+        symbol [ Gfx %tmp.4 36 30 33 ];
+        %tmp.4 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.5 36 34 45 ];
+        %tmp.5 = getv %tmp.4 :COLOR_BLACK;
+        invoke %tmp.1 %tmp.2(%tmp.3, %tmp.5);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 37 8 ]
+        %tmp.6 = lgetv %dc;
+        symbol [ dc %tmp.6 37 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.7 37 11 31 ];
+        %tmp.7 = getv function %tmp.6 :fillRoundedRectangle;
+        %tmp.8 = 10;
+        %tmp.9 = lgetv %y;
+        symbol [ y %tmp.9 37 36 37 ];
+        %tmp.10 = lgetv %w;
+        symbol [ w %tmp.10 37 39 40 ];
+        %tmp.11 = 20;
+        %tmp.12 = sub %tmp.10 %tmp.11;
+        %tmp.13 = lgetv %h;
+        symbol [ h %tmp.13 37 47 48 ];
+        %tmp.14 = 8;
+        invoke %tmp.6 %tmp.7(%tmp.8, %tmp.9, %tmp.12, %tmp.13, %tmp.14);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 38 8 ]
+        %tmp.15 = lgetv %dc;
+        symbol [ dc %tmp.15 38 8 10 ];
+        symbol [ setColor %tmp.16 38 11 19 ];
+        %tmp.16 = getv function %tmp.15 :setColor;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_38_20_38_47_begin:
+        %tmp.17 = lgetv %isOn;
+        symbol [ isOn %tmp.17 38 20 24 ];
+        bf %tmp.17 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_38_20_38_47_else_false;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_38_20_38_47_true:
+        %tmp.18 = lgetv %onBorderColor;
+        symbol [ onBorderColor %tmp.18 38 27 40 ];
+        push %tmp.18;
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_38_20_38_47_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_38_20_38_47_else_false:
+        symbol [ Gfx %tmp.19 38 43 46 ];
+        %tmp.19 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GRAY %tmp.20 38 47 60 ];
+        %tmp.20 = getv %tmp.19 :COLOR_DK_GRAY;
+        push %tmp.20;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_38_20_38_47_end:
+        %tmp.21 = phi [%tmp.17 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_38_20_38_47_begin] [%tmp.18 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_38_20_38_47_true] [%tmp.20 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_38_20_38_47_else_false] [%tmp.21 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_38_20_38_47_end];
+        symbol [ Gfx %tmp.22 38 62 65 ];
+        %tmp.22 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.23 38 66 77 ];
+        %tmp.23 = getv %tmp.22 :COLOR_BLACK;
+        invoke %tmp.15 %tmp.16(%tmp.21, %tmp.23);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 39 8 ]
+        %tmp.24 = lgetv %dc;
+        symbol [ dc %tmp.24 39 8 10 ];
+        symbol [ drawRoundedRectangle %tmp.25 39 11 31 ];
+        %tmp.25 = getv function %tmp.24 :drawRoundedRectangle;
+        %tmp.26 = 10;
+        %tmp.27 = lgetv %y;
+        symbol [ y %tmp.27 39 36 37 ];
+        %tmp.28 = lgetv %w;
+        symbol [ w %tmp.28 39 39 40 ];
+        %tmp.29 = 20;
+        %tmp.30 = sub %tmp.28 %tmp.29;
+        %tmp.31 = lgetv %h;
+        symbol [ h %tmp.31 39 47 48 ];
+        %tmp.32 = 8;
+        invoke %tmp.24 %tmp.25(%tmp.26, %tmp.27, %tmp.30, %tmp.31, %tmp.32);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 41 8 ]
+        %tmp.33 = lgetv %dc;
+        symbol [ dc %tmp.33 41 8 10 ];
+        symbol [ setColor %tmp.34 41 11 19 ];
+        %tmp.34 = getv function %tmp.33 :setColor;
+        symbol [ Gfx %tmp.35 41 20 23 ];
+        %tmp.35 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.36 41 24 35 ];
+        %tmp.36 = getv %tmp.35 :COLOR_WHITE;
+        %tmp.37 = 0x222222;
+        invoke %tmp.33 %tmp.34(%tmp.36, %tmp.37);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 42 8 ]
+        %tmp.38 = lgetv %dc;
+        symbol [ dc %tmp.38 42 8 10 ];
+        symbol [ drawText %tmp.39 42 11 19 ];
+        %tmp.39 = getv function %tmp.38 :drawText;
+        %tmp.40 = 20;
+        %tmp.41 = lgetv %y;
+        symbol [ y %tmp.41 42 24 25 ];
+        %tmp.42 = 8;
+        %tmp.43 = add %tmp.41 %tmp.42;
+        symbol [ Gfx %tmp.44 42 31 34 ];
+        %tmp.44 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.45 42 35 45 ];
+        %tmp.45 = getv %tmp.44 :FONT_SMALL;
+        %tmp.46 = lgetv %title;
+        symbol [ title %tmp.46 42 47 52 ];
+        symbol [ Gfx %tmp.47 42 54 57 ];
+        %tmp.47 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.48 42 58 75 ];
+        %tmp.48 = getv %tmp.47 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.38 %tmp.39(%tmp.40, %tmp.43, %tmp.45, %tmp.46, %tmp.48);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 43 8 ]
+        %tmp.49 = lgetv %dc;
+        symbol [ dc %tmp.49 43 8 10 ];
+        symbol [ setColor %tmp.50 43 11 19 ];
+        %tmp.50 = getv function %tmp.49 :setColor;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_43_20_43_51_begin:
+        %tmp.51 = lgetv %isOn;
+        symbol [ isOn %tmp.51 43 20 24 ];
+        bf %tmp.51 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_43_20_43_51_else_false;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_43_20_43_51_true:
+        symbol [ Gfx %tmp.52 43 27 30 ];
+        %tmp.52 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.53 43 31 44 ];
+        %tmp.53 = getv %tmp.52 :COLOR_LT_GRAY;
+        push %tmp.53;
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_43_20_43_51_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_43_20_43_51_else_false:
+        symbol [ Gfx %tmp.54 43 47 50 ];
+        %tmp.54 = getm $.Toybox.Graphics;
+        symbol [ COLOR_ORANGE %tmp.55 43 51 63 ];
+        %tmp.55 = getv %tmp.54 :COLOR_ORANGE;
+        push %tmp.55;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_43_20_43_51_end:
+        %tmp.56 = phi [%tmp.51 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_43_20_43_51_begin] [%tmp.53 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_43_20_43_51_true] [%tmp.55 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_43_20_43_51_else_false] [%tmp.56 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_43_20_43_51_end];
+        %tmp.57 = 0x222222;
+        invoke %tmp.49 %tmp.50(%tmp.56, %tmp.57);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 44 8 ]
+        %tmp.58 = lgetv %dc;
+        symbol [ dc %tmp.58 44 8 10 ];
+        symbol [ drawText %tmp.59 44 11 19 ];
+        %tmp.59 = getv function %tmp.58 :drawText;
+        %tmp.60 = 20;
+        %tmp.61 = lgetv %y;
+        symbol [ y %tmp.61 44 24 25 ];
+        %tmp.62 = 34;
+        %tmp.63 = add %tmp.61 %tmp.62;
+        symbol [ Gfx %tmp.64 44 32 35 ];
+        %tmp.64 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.65 44 36 46 ];
+        %tmp.65 = getv %tmp.64 :FONT_XTINY;
+        %tmp.66 = lgetv %subtitle;
+        symbol [ subtitle %tmp.66 44 48 56 ];
+        symbol [ Gfx %tmp.67 44 58 61 ];
+        %tmp.67 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.68 44 62 79 ];
+        %tmp.68 = getv %tmp.67 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.58 %tmp.59(%tmp.60, %tmp.63, %tmp.65, %tmp.66, %tmp.68);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 46 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_stop" ]
+        %swW.1 = local;
+        symbol [ swW %swW.1 46 12 15 ];
+        %tmp.69 = 76;
+        lputv %swW.1 %tmp.69;
+        symbol [ swW %swW.1 46 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 47 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_stop" ]
+        %swH.2 = local;
+        symbol [ swH %swH.2 47 12 15 ];
+        %tmp.70 = 28;
+        lputv %swH.2 %tmp.70;
+        symbol [ swH %swH.2 47 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 48 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_stop" ]
+        %swX.3 = local;
+        symbol [ swX %swX.3 48 12 15 ];
+        %tmp.71 = lgetv %w;
+        symbol [ w %tmp.71 48 18 19 ];
+        %tmp.72 = 20;
+        %tmp.73 = sub %tmp.71 %tmp.72;
+        %tmp.74 = lgetv %swW.1;
+        symbol [ swW %tmp.74 48 27 30 ];
+        %tmp.75 = sub %tmp.73 %tmp.74;
+        lputv %swX.3 %tmp.75;
+        symbol [ swX %swX.3 48 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 49 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_stop" ]
+        %swY.4 = local;
+        symbol [ swY %swY.4 49 12 15 ];
+        %tmp.76 = lgetv %y;
+        symbol [ y %tmp.76 49 18 19 ];
+        %tmp.77 = lgetv %h;
+        symbol [ h %tmp.77 49 23 24 ];
+        %tmp.78 = lgetv %swH.2;
+        symbol [ swH %tmp.78 49 27 30 ];
+        %tmp.79 = sub %tmp.77 %tmp.78;
+        %tmp.80 = 2;
+        %tmp.81 = div %tmp.79 %tmp.80;
+        %tmp.82 = add %tmp.76 %tmp.81;
+        lputv %swY.4 %tmp.82;
+        symbol [ swY %swY.4 49 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 50 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_stop" ]
+        %pillColor.5 = local;
+        symbol [ pillColor %pillColor.5 50 12 21 ];
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_50_24_50_56_begin:
+        %tmp.83 = lgetv %isOn;
+        symbol [ isOn %tmp.83 50 24 28 ];
+        bf %tmp.83 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_50_24_50_56_else_false;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_50_24_50_56_true:
+        symbol [ Gfx %tmp.84 50 31 34 ];
+        %tmp.84 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GREEN %tmp.85 50 35 49 ];
+        %tmp.85 = getv %tmp.84 :COLOR_DK_GREEN;
+        push %tmp.85;
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_50_24_50_56_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_50_24_50_56_else_false:
+        symbol [ Gfx %tmp.86 50 52 55 ];
+        %tmp.86 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_RED %tmp.87 50 56 68 ];
+        %tmp.87 = getv %tmp.86 :COLOR_DK_RED;
+        push %tmp.87;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_50_24_50_56_end:
+        %tmp.88 = phi [%tmp.83 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_50_24_50_56_begin] [%tmp.85 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_50_24_50_56_true] [%tmp.87 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_50_24_50_56_else_false] [%tmp.88 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_50_24_50_56_end];
+        lputv %pillColor.5 %tmp.88;
+        symbol [ pillColor %pillColor.5 50 12 21 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 51 8 ]
+        %tmp.89 = lgetv %dc;
+        symbol [ dc %tmp.89 51 8 10 ];
+        symbol [ setColor %tmp.90 51 11 19 ];
+        %tmp.90 = getv function %tmp.89 :setColor;
+        %tmp.91 = lgetv %pillColor.5;
+        symbol [ pillColor %tmp.91 51 20 29 ];
+        %tmp.92 = 0x222222;
+        invoke %tmp.89 %tmp.90(%tmp.91, %tmp.92);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 52 8 ]
+        %tmp.93 = lgetv %dc;
+        symbol [ dc %tmp.93 52 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.94 52 11 31 ];
+        %tmp.94 = getv function %tmp.93 :fillRoundedRectangle;
+        %tmp.95 = lgetv %swX.3;
+        symbol [ swX %tmp.95 52 32 35 ];
+        %tmp.96 = lgetv %swY.4;
+        symbol [ swY %tmp.96 52 37 40 ];
+        %tmp.97 = lgetv %swW.1;
+        symbol [ swW %tmp.97 52 42 45 ];
+        %tmp.98 = lgetv %swH.2;
+        symbol [ swH %tmp.98 52 47 50 ];
+        %tmp.99 = 14;
+        invoke %tmp.93 %tmp.94(%tmp.95, %tmp.96, %tmp.97, %tmp.98, %tmp.99);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 53 8 ]
+        %tmp.100 = lgetv %dc;
+        symbol [ dc %tmp.100 53 8 10 ];
+        symbol [ setColor %tmp.101 53 11 19 ];
+        %tmp.101 = getv function %tmp.100 :setColor;
+        symbol [ Gfx %tmp.102 53 20 23 ];
+        %tmp.102 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.103 53 24 35 ];
+        %tmp.103 = getv %tmp.102 :COLOR_WHITE;
+        %tmp.104 = lgetv %pillColor.5;
+        symbol [ pillColor %tmp.104 53 37 46 ];
+        invoke %tmp.100 %tmp.101(%tmp.103, %tmp.104);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 54 8 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_54_8_61_8_if_stmt:
+        %tmp.105 = lgetv %isOn;
+        symbol [ isOn %tmp.105 54 12 16 ];
+        bf %tmp.105 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_54_8_61_8_if_else_false;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_54_8_61_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_54_18_57_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 55 12 ]
+        %tmp.106 = lgetv %dc;
+        symbol [ dc %tmp.106 55 12 14 ];
+        symbol [ drawText %tmp.107 55 15 23 ];
+        %tmp.107 = getv function %tmp.106 :drawText;
+        %tmp.108 = lgetv %swX.3;
+        symbol [ swX %tmp.108 55 24 27 ];
+        %tmp.109 = 24;
+        %tmp.110 = add %tmp.108 %tmp.109;
+        %tmp.111 = lgetv %swY.4;
+        symbol [ swY %tmp.111 55 34 37 ];
+        %tmp.112 = 5;
+        %tmp.113 = add %tmp.111 %tmp.112;
+        symbol [ Gfx %tmp.114 55 43 46 ];
+        %tmp.114 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.115 55 47 57 ];
+        %tmp.115 = getv %tmp.114 :FONT_XTINY;
+        %tmp.116 = "EIN";
+        symbol [ Gfx %tmp.117 55 66 69 ];
+        %tmp.117 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.118 55 70 89 ];
+        %tmp.118 = getv %tmp.117 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.106 %tmp.107(%tmp.110, %tmp.113, %tmp.115, %tmp.116, %tmp.118);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 56 12 ]
+        %tmp.119 = lgetv %dc;
+        symbol [ dc %tmp.119 56 12 14 ];
+        symbol [ fillCircle %tmp.120 56 15 25 ];
+        %tmp.120 = getv function %tmp.119 :fillCircle;
+        %tmp.121 = lgetv %swX.3;
+        symbol [ swX %tmp.121 56 26 29 ];
+        %tmp.122 = lgetv %swW.1;
+        symbol [ swW %tmp.122 56 32 35 ];
+        %tmp.123 = add %tmp.121 %tmp.122;
+        %tmp.124 = 14;
+        %tmp.125 = sub %tmp.123 %tmp.124;
+        %tmp.126 = lgetv %swY.4;
+        symbol [ swY %tmp.126 56 42 45 ];
+        %tmp.127 = lgetv %swH.2;
+        symbol [ swH %tmp.127 56 48 51 ];
+        %tmp.128 = 2;
+        %tmp.129 = div %tmp.127 %tmp.128;
+        %tmp.130 = add %tmp.126 %tmp.129;
+        %tmp.131 = 10;
+        invoke %tmp.119 %tmp.120(%tmp.125, %tmp.130, %tmp.131);
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_54_18_57_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_54_8_61_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_54_8_61_8_if_else_false:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_57_15_61_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 58 12 ]
+        %tmp.132 = lgetv %dc;
+        symbol [ dc %tmp.132 58 12 14 ];
+        symbol [ drawText %tmp.133 58 15 23 ];
+        %tmp.133 = getv function %tmp.132 :drawText;
+        %tmp.134 = lgetv %swX.3;
+        symbol [ swX %tmp.134 58 24 27 ];
+        %tmp.135 = lgetv %swW.1;
+        symbol [ swW %tmp.135 58 30 33 ];
+        %tmp.136 = add %tmp.134 %tmp.135;
+        %tmp.137 = 24;
+        %tmp.138 = sub %tmp.136 %tmp.137;
+        %tmp.139 = lgetv %swY.4;
+        symbol [ swY %tmp.139 58 40 43 ];
+        %tmp.140 = 5;
+        %tmp.141 = add %tmp.139 %tmp.140;
+        symbol [ Gfx %tmp.142 58 49 52 ];
+        %tmp.142 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.143 58 53 63 ];
+        %tmp.143 = getv %tmp.142 :FONT_XTINY;
+        %tmp.144 = "AUS";
+        symbol [ Gfx %tmp.145 58 72 75 ];
+        %tmp.145 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.146 58 76 95 ];
+        %tmp.146 = getv %tmp.145 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.132 %tmp.133(%tmp.138, %tmp.141, %tmp.143, %tmp.144, %tmp.146);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 59 12 ]
+        %tmp.147 = lgetv %dc;
+        symbol [ dc %tmp.147 59 12 14 ];
+        symbol [ setColor %tmp.148 59 15 23 ];
+        %tmp.148 = getv function %tmp.147 :setColor;
+        symbol [ Gfx %tmp.149 59 24 27 ];
+        %tmp.149 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.150 59 28 41 ];
+        %tmp.150 = getv %tmp.149 :COLOR_LT_GRAY;
+        %tmp.151 = lgetv %pillColor.5;
+        symbol [ pillColor %tmp.151 59 43 52 ];
+        invoke %tmp.147 %tmp.148(%tmp.150, %tmp.151);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 60 12 ]
+        %tmp.152 = lgetv %dc;
+        symbol [ dc %tmp.152 60 12 14 ];
+        symbol [ fillCircle %tmp.153 60 15 25 ];
+        %tmp.153 = getv function %tmp.152 :fillCircle;
+        %tmp.154 = lgetv %swX.3;
+        symbol [ swX %tmp.154 60 26 29 ];
+        %tmp.155 = 14;
+        %tmp.156 = add %tmp.154 %tmp.155;
+        %tmp.157 = lgetv %swY.4;
+        symbol [ swY %tmp.157 60 36 39 ];
+        %tmp.158 = lgetv %swH.2;
+        symbol [ swH %tmp.158 60 42 45 ];
+        %tmp.159 = 2;
+        %tmp.160 = div %tmp.158 %tmp.159;
+        %tmp.161 = add %tmp.157 %tmp.160;
+        %tmp.162 = 10;
+        invoke %tmp.152 %tmp.153(%tmp.156, %tmp.161, %tmp.162);
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_57_15_61_8_stop:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_54_8_61_8_if_end:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_81_62_4_stop:
+    }
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 64; @symbol_functiondef = [onUpdate,64,13,21]; @symbol_param<0> = [dc,64,22,24]; ]
+    function onUpdate(dc) {
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 65 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 65 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 65 16 18 ];
+        symbol [ getWidth %tmp.2 65 19 27 ];
         %tmp.2 = getv function %tmp.1 :getWidth;
         %tmp.3 = invoke %tmp.1 %tmp.2();
         lputv %w.1 %tmp.3;
-        symbol [ w %w.1 36 12 13 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 37 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
+        symbol [ w %w.1 65 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 66 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_stop" ]
         %h.2 = local;
-        symbol [ h %h.2 37 12 13 ];
+        symbol [ h %h.2 66 12 13 ];
         %tmp.4 = lgetv %dc;
-        symbol [ dc %tmp.4 37 16 18 ];
-        symbol [ getHeight %tmp.5 37 19 28 ];
+        symbol [ dc %tmp.4 66 16 18 ];
+        symbol [ getHeight %tmp.5 66 19 28 ];
         %tmp.5 = getv function %tmp.4 :getHeight;
         %tmp.6 = invoke %tmp.4 %tmp.5();
         lputv %h.2 %tmp.6;
-        symbol [ h %h.2 37 12 13 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 38 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
+        symbol [ h %h.2 66 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 67 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_stop" ]
         %app.3 = local;
-        symbol [ app %app.3 38 12 15 ];
-        symbol [ App %tmp.7 38 18 21 ];
+        symbol [ app %app.3 67 12 15 ];
+        symbol [ App %tmp.7 67 18 21 ];
         %tmp.7 = getm $.Toybox.Application;
-        symbol [ getApp %tmp.8 38 22 28 ];
+        symbol [ getApp %tmp.8 67 22 28 ];
         %tmp.8 = getv function %tmp.7 :getApp;
         %tmp.9 = invoke %tmp.7 %tmp.8();
         lputv %app.3 %tmp.9;
-        symbol [ app %app.3 38 12 15 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 39 8 ]
+        symbol [ app %app.3 67 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 68 8 ]
         %tmp.10 = lgetv %dc;
-        symbol [ dc %tmp.10 39 8 10 ];
-        symbol [ setColor %tmp.11 39 11 19 ];
+        symbol [ dc %tmp.10 68 8 10 ];
+        symbol [ setColor %tmp.11 68 11 19 ];
         %tmp.11 = getv function %tmp.10 :setColor;
-        symbol [ Gfx %tmp.12 39 20 23 ];
+        symbol [ Gfx %tmp.12 68 20 23 ];
         %tmp.12 = getm $.Toybox.Graphics;
-        symbol [ COLOR_WHITE %tmp.13 39 24 35 ];
+        symbol [ COLOR_WHITE %tmp.13 68 24 35 ];
         %tmp.13 = getv %tmp.12 :COLOR_WHITE;
-        symbol [ Gfx %tmp.14 39 37 40 ];
+        symbol [ Gfx %tmp.14 68 37 40 ];
         %tmp.14 = getm $.Toybox.Graphics;
-        symbol [ COLOR_BLACK %tmp.15 39 41 52 ];
+        symbol [ COLOR_BLACK %tmp.15 68 41 52 ];
         %tmp.15 = getv %tmp.14 :COLOR_BLACK;
         invoke %tmp.10 %tmp.11(%tmp.13, %tmp.15);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 40 8 ]
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 69 8 ]
         %tmp.16 = lgetv %dc;
-        symbol [ dc %tmp.16 40 8 10 ];
-        symbol [ clear %tmp.17 40 11 16 ];
+        symbol [ dc %tmp.16 69 8 10 ];
+        symbol [ clear %tmp.17 69 11 16 ];
         %tmp.17 = getv function %tmp.16 :clear;
         invoke %tmp.16 %tmp.17();
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 41 8 ]
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 70 8 ]
         %tmp.18 = lgetv %dc;
-        symbol [ dc %tmp.18 41 8 10 ];
-        symbol [ drawText %tmp.19 41 11 19 ];
+        symbol [ dc %tmp.18 70 8 10 ];
+        symbol [ drawText %tmp.19 70 11 19 ];
         %tmp.19 = getv function %tmp.18 :drawText;
         %tmp.20 = lgetv %w.1;
-        symbol [ w %tmp.20 41 20 21 ];
+        symbol [ w %tmp.20 70 20 21 ];
         %tmp.21 = 2;
         %tmp.22 = div %tmp.20 %tmp.21;
-        %tmp.23 = 8;
-        symbol [ Gfx %tmp.24 41 30 33 ];
+        %tmp.23 = 6;
+        symbol [ Gfx %tmp.24 70 30 33 ];
         %tmp.24 = getm $.Toybox.Graphics;
-        symbol [ FONT_SMALL %tmp.25 41 34 44 ];
+        symbol [ FONT_SMALL %tmp.25 70 34 44 ];
         %tmp.25 = getv %tmp.24 :FONT_SMALL;
         %tmp.26 = "DONGLE SETUP";
-        symbol [ Gfx %tmp.27 41 62 65 ];
+        symbol [ Gfx %tmp.27 70 62 65 ];
         %tmp.27 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.28 41 66 85 ];
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.28 70 66 85 ];
         %tmp.28 = getv %tmp.27 :TEXT_JUSTIFY_CENTER;
         invoke %tmp.18 %tmp.19(%tmp.22, %tmp.23, %tmp.25, %tmp.26, %tmp.28);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 44 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
-        %isLocked.4 = local;
-        symbol [ isLocked %isLocked.4 44 12 20 ];
-        %tmp.29 = lgetv %app.3;
-        symbol [ app %tmp.29 44 23 26 ];
-        symbol [ isMacLockEnabled %tmp.30 44 27 43 ];
-        %tmp.30 = getv function %tmp.29 :isMacLockEnabled;
-        %tmp.31 = invoke %tmp.29 %tmp.30();
-        lputv %isLocked.4 %tmp.31;
-        symbol [ isLocked %isLocked.4 44 12 20 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 45 8 ]
-        %tmp.32 = lgetv %dc;
-        symbol [ dc %tmp.32 45 8 10 ];
-        symbol [ setColor %tmp.33 45 11 19 ];
-        %tmp.33 = getv function %tmp.32 :setColor;
-        %tmp.34 = 0x222222;
-        symbol [ Gfx %tmp.35 45 30 33 ];
-        %tmp.35 = getm $.Toybox.Graphics;
-        symbol [ COLOR_BLACK %tmp.36 45 34 45 ];
-        %tmp.36 = getv %tmp.35 :COLOR_BLACK;
-        invoke %tmp.32 %tmp.33(%tmp.34, %tmp.36);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 46 8 ]
-        %tmp.37 = lgetv %dc;
-        symbol [ dc %tmp.37 46 8 10 ];
-        symbol [ fillRoundedRectangle %tmp.38 46 11 31 ];
-        %tmp.38 = getv function %tmp.37 :fillRoundedRectangle;
-        %tmp.39 = 10;
-        %tmp.40 = 44;
-        %tmp.41 = lgetv %w.1;
-        symbol [ w %tmp.41 46 40 41 ];
-        %tmp.42 = 20;
-        %tmp.43 = sub %tmp.41 %tmp.42;
-        %tmp.44 = 72;
-        %tmp.45 = 8;
-        invoke %tmp.37 %tmp.38(%tmp.39, %tmp.40, %tmp.43, %tmp.44, %tmp.45);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 47 8 ]
-        %tmp.46 = lgetv %dc;
-        symbol [ dc %tmp.46 47 8 10 ];
-        symbol [ setColor %tmp.47 47 11 19 ];
-        %tmp.47 = getv function %tmp.46 :setColor;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_47_20_47_54_begin:
-        %tmp.48 = lgetv %isLocked.4;
-        symbol [ isLocked %tmp.48 47 20 28 ];
-        bf %tmp.48 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_47_20_47_54_else_false;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_47_20_47_54_true:
-        symbol [ Gfx %tmp.49 47 31 34 ];
-        %tmp.49 = getm $.Toybox.Graphics;
-        symbol [ COLOR_ORANGE %tmp.50 47 35 47 ];
-        %tmp.50 = getv %tmp.49 :COLOR_ORANGE;
-        push %tmp.50;
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_47_20_47_54_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_47_20_47_54_else_false:
-        symbol [ Gfx %tmp.51 47 50 53 ];
-        %tmp.51 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_GRAY %tmp.52 47 54 67 ];
-        %tmp.52 = getv %tmp.51 :COLOR_DK_GRAY;
-        push %tmp.52;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_47_20_47_54_end:
-        %tmp.53 = phi [%tmp.48 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_47_20_47_54_begin] [%tmp.50 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_47_20_47_54_true] [%tmp.52 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_47_20_47_54_else_false] [%tmp.53 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_47_20_47_54_end];
-        symbol [ Gfx %tmp.54 47 69 72 ];
-        %tmp.54 = getm $.Toybox.Graphics;
-        symbol [ COLOR_BLACK %tmp.55 47 73 84 ];
-        %tmp.55 = getv %tmp.54 :COLOR_BLACK;
-        invoke %tmp.46 %tmp.47(%tmp.53, %tmp.55);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 48 8 ]
-        %tmp.56 = lgetv %dc;
-        symbol [ dc %tmp.56 48 8 10 ];
-        symbol [ drawRoundedRectangle %tmp.57 48 11 31 ];
-        %tmp.57 = getv function %tmp.56 :drawRoundedRectangle;
-        %tmp.58 = 10;
-        %tmp.59 = 44;
-        %tmp.60 = lgetv %w.1;
-        symbol [ w %tmp.60 48 40 41 ];
-        %tmp.61 = 20;
-        %tmp.62 = sub %tmp.60 %tmp.61;
-        %tmp.63 = 72;
-        %tmp.64 = 8;
-        invoke %tmp.56 %tmp.57(%tmp.58, %tmp.59, %tmp.62, %tmp.63, %tmp.64);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 50 8 ]
-        %tmp.65 = lgetv %dc;
-        symbol [ dc %tmp.65 50 8 10 ];
-        symbol [ setColor %tmp.66 50 11 19 ];
-        %tmp.66 = getv function %tmp.65 :setColor;
-        symbol [ Gfx %tmp.67 50 20 23 ];
-        %tmp.67 = getm $.Toybox.Graphics;
-        symbol [ COLOR_WHITE %tmp.68 50 24 35 ];
-        %tmp.68 = getv %tmp.67 :COLOR_WHITE;
-        %tmp.69 = 0x222222;
-        invoke %tmp.65 %tmp.66(%tmp.68, %tmp.69);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 51 8 ]
-        %tmp.70 = lgetv %dc;
-        symbol [ dc %tmp.70 51 8 10 ];
-        symbol [ drawText %tmp.71 51 11 19 ];
-        %tmp.71 = getv function %tmp.70 :drawText;
-        %tmp.72 = 20;
-        %tmp.73 = 56;
-        symbol [ Gfx %tmp.74 51 28 31 ];
-        %tmp.74 = getm $.Toybox.Graphics;
-        symbol [ FONT_SMALL %tmp.75 51 32 42 ];
-        %tmp.75 = getv %tmp.74 :FONT_SMALL;
-        %tmp.76 = "MAC-Lock";
-        symbol [ Gfx %tmp.77 51 56 59 ];
-        %tmp.77 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_LEFT %tmp.78 51 60 77 ];
-        %tmp.78 = getv %tmp.77 :TEXT_JUSTIFY_LEFT;
-        invoke %tmp.70 %tmp.71(%tmp.72, %tmp.73, %tmp.75, %tmp.76, %tmp.78);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 52 8 ]
-        %tmp.79 = lgetv %dc;
-        symbol [ dc %tmp.79 52 8 10 ];
-        symbol [ setColor %tmp.80 52 11 19 ];
-        %tmp.80 = getv function %tmp.79 :setColor;
-        symbol [ Gfx %tmp.81 52 20 23 ];
-        %tmp.81 = getm $.Toybox.Graphics;
-        symbol [ COLOR_LT_GRAY %tmp.82 52 24 37 ];
-        %tmp.82 = getv %tmp.81 :COLOR_LT_GRAY;
-        %tmp.83 = 0x222222;
-        invoke %tmp.79 %tmp.80(%tmp.82, %tmp.83);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 53 8 ]
-        %tmp.84 = lgetv %dc;
-        symbol [ dc %tmp.84 53 8 10 ];
-        symbol [ drawText %tmp.85 53 11 19 ];
-        %tmp.85 = getv function %tmp.84 :drawText;
-        %tmp.86 = 20;
-        %tmp.87 = 84;
-        symbol [ Gfx %tmp.88 53 28 31 ];
-        %tmp.88 = getm $.Toybox.Graphics;
-        symbol [ FONT_XTINY %tmp.89 53 32 42 ];
-        %tmp.89 = getv %tmp.88 :FONT_XTINY;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_53_44_53_77_begin:
-        %tmp.90 = lgetv %isLocked.4;
-        symbol [ isLocked %tmp.90 53 44 52 ];
-        bf %tmp.90 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_53_44_53_77_else_false;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_53_44_53_77_true:
-        %tmp.91 = "Nur dieser Garmin";
-        push %tmp.91;
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_53_44_53_77_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_53_44_53_77_else_false:
-        %tmp.92 = "Alle Garmins";
-        push %tmp.92;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_53_44_53_77_end:
-        %tmp.93 = phi [%tmp.90 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_53_44_53_77_begin] [%tmp.91 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_53_44_53_77_true] [%tmp.92 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_53_44_53_77_else_false] [%tmp.93 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_53_44_53_77_end];
-        symbol [ Gfx %tmp.94 53 93 96 ];
-        %tmp.94 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_LEFT %tmp.95 53 97 114 ];
-        %tmp.95 = getv %tmp.94 :TEXT_JUSTIFY_LEFT;
-        invoke %tmp.84 %tmp.85(%tmp.86, %tmp.87, %tmp.89, %tmp.93, %tmp.95);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 55 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
-        %swW.5 = local;
-        symbol [ swW %swW.5 55 12 15 ];
-        %tmp.96 = 76;
-        lputv %swW.5 %tmp.96;
-        symbol [ swW %swW.5 55 12 15 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 56 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
-        %swH.6 = local;
-        symbol [ swH %swH.6 56 12 15 ];
-        %tmp.97 = 30;
-        lputv %swH.6 %tmp.97;
-        symbol [ swH %swH.6 56 12 15 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 57 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
-        %swX.7 = local;
-        symbol [ swX %swX.7 57 12 15 ];
-        %tmp.98 = lgetv %w.1;
-        symbol [ w %tmp.98 57 18 19 ];
-        %tmp.99 = 20;
-        %tmp.100 = sub %tmp.98 %tmp.99;
-        %tmp.101 = lgetv %swW.5;
-        symbol [ swW %tmp.101 57 27 30 ];
-        %tmp.102 = sub %tmp.100 %tmp.101;
-        lputv %swX.7 %tmp.102;
-        symbol [ swX %swX.7 57 12 15 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 58 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
-        %swY.8 = local;
-        symbol [ swY %swY.8 58 12 15 ];
-        %tmp.103 = 65;
-        lputv %swY.8 %tmp.103;
-        symbol [ swY %swY.8 58 12 15 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 59 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
-        %pillColor.9 = local;
-        symbol [ pillColor %pillColor.9 59 12 21 ];
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_59_24_59_60_begin:
-        %tmp.104 = lgetv %isLocked.4;
-        symbol [ isLocked %tmp.104 59 24 32 ];
-        bf %tmp.104 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_59_24_59_60_else_false;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_59_24_59_60_true:
-        symbol [ Gfx %tmp.105 59 35 38 ];
-        %tmp.105 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_GREEN %tmp.106 59 39 53 ];
-        %tmp.106 = getv %tmp.105 :COLOR_DK_GREEN;
-        push %tmp.106;
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_59_24_59_60_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_59_24_59_60_else_false:
-        symbol [ Gfx %tmp.107 59 56 59 ];
-        %tmp.107 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_GRAY %tmp.108 59 60 73 ];
-        %tmp.108 = getv %tmp.107 :COLOR_DK_GRAY;
-        push %tmp.108;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_59_24_59_60_end:
-        %tmp.109 = phi [%tmp.104 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_59_24_59_60_begin] [%tmp.106 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_59_24_59_60_true] [%tmp.108 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_59_24_59_60_else_false] [%tmp.109 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_59_24_59_60_end];
-        lputv %pillColor.9 %tmp.109;
-        symbol [ pillColor %pillColor.9 59 12 21 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 60 8 ]
-        %tmp.110 = lgetv %dc;
-        symbol [ dc %tmp.110 60 8 10 ];
-        symbol [ setColor %tmp.111 60 11 19 ];
-        %tmp.111 = getv function %tmp.110 :setColor;
-        %tmp.112 = lgetv %pillColor.9;
-        symbol [ pillColor %tmp.112 60 20 29 ];
-        %tmp.113 = 0x222222;
-        invoke %tmp.110 %tmp.111(%tmp.112, %tmp.113);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 61 8 ]
-        %tmp.114 = lgetv %dc;
-        symbol [ dc %tmp.114 61 8 10 ];
-        symbol [ fillRoundedRectangle %tmp.115 61 11 31 ];
-        %tmp.115 = getv function %tmp.114 :fillRoundedRectangle;
-        %tmp.116 = lgetv %swX.7;
-        symbol [ swX %tmp.116 61 32 35 ];
-        %tmp.117 = lgetv %swY.8;
-        symbol [ swY %tmp.117 61 37 40 ];
-        %tmp.118 = lgetv %swW.5;
-        symbol [ swW %tmp.118 61 42 45 ];
-        %tmp.119 = lgetv %swH.6;
-        symbol [ swH %tmp.119 61 47 50 ];
-        %tmp.120 = 15;
-        invoke %tmp.114 %tmp.115(%tmp.116, %tmp.117, %tmp.118, %tmp.119, %tmp.120);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 62 8 ]
-        %tmp.121 = lgetv %dc;
-        symbol [ dc %tmp.121 62 8 10 ];
-        symbol [ setColor %tmp.122 62 11 19 ];
-        %tmp.122 = getv function %tmp.121 :setColor;
-        symbol [ Gfx %tmp.123 62 20 23 ];
-        %tmp.123 = getm $.Toybox.Graphics;
-        symbol [ COLOR_WHITE %tmp.124 62 24 35 ];
-        %tmp.124 = getv %tmp.123 :COLOR_WHITE;
-        %tmp.125 = lgetv %pillColor.9;
-        symbol [ pillColor %tmp.125 62 37 46 ];
-        invoke %tmp.121 %tmp.122(%tmp.124, %tmp.125);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 63 8 ]
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_63_8_70_8_if_stmt:
-        %tmp.126 = lgetv %isLocked.4;
-        symbol [ isLocked %tmp.126 63 12 20 ];
-        bf %tmp.126 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_63_8_70_8_if_else_false;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_63_8_70_8_if_true:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_63_22_66_8_start:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 64 12 ]
-        %tmp.127 = lgetv %dc;
-        symbol [ dc %tmp.127 64 12 14 ];
-        symbol [ drawText %tmp.128 64 15 23 ];
-        %tmp.128 = getv function %tmp.127 :drawText;
-        %tmp.129 = lgetv %swX.7;
-        symbol [ swX %tmp.129 64 24 27 ];
-        %tmp.130 = 24;
-        %tmp.131 = add %tmp.129 %tmp.130;
-        %tmp.132 = lgetv %swY.8;
-        symbol [ swY %tmp.132 64 34 37 ];
-        %tmp.133 = 6;
-        %tmp.134 = add %tmp.132 %tmp.133;
-        symbol [ Gfx %tmp.135 64 43 46 ];
-        %tmp.135 = getm $.Toybox.Graphics;
-        symbol [ FONT_XTINY %tmp.136 64 47 57 ];
-        %tmp.136 = getv %tmp.135 :FONT_XTINY;
-        %tmp.137 = "EIN";
-        symbol [ Gfx %tmp.138 64 66 69 ];
-        %tmp.138 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.139 64 70 89 ];
-        %tmp.139 = getv %tmp.138 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.127 %tmp.128(%tmp.131, %tmp.134, %tmp.136, %tmp.137, %tmp.139);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 65 12 ]
-        %tmp.140 = lgetv %dc;
-        symbol [ dc %tmp.140 65 12 14 ];
-        symbol [ fillCircle %tmp.141 65 15 25 ];
-        %tmp.141 = getv function %tmp.140 :fillCircle;
-        %tmp.142 = lgetv %swX.7;
-        symbol [ swX %tmp.142 65 26 29 ];
-        %tmp.143 = lgetv %swW.5;
-        symbol [ swW %tmp.143 65 32 35 ];
-        %tmp.144 = add %tmp.142 %tmp.143;
-        %tmp.145 = 15;
-        %tmp.146 = sub %tmp.144 %tmp.145;
-        %tmp.147 = lgetv %swY.8;
-        symbol [ swY %tmp.147 65 42 45 ];
-        %tmp.148 = lgetv %swH.6;
-        symbol [ swH %tmp.148 65 48 51 ];
-        %tmp.149 = 2;
-        %tmp.150 = div %tmp.148 %tmp.149;
-        %tmp.151 = add %tmp.147 %tmp.150;
-        %tmp.152 = 11;
-        invoke %tmp.140 %tmp.141(%tmp.146, %tmp.151, %tmp.152);
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_63_22_66_8_stop:
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_63_8_70_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_63_8_70_8_if_else_false:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_66_15_70_8_start:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 67 12 ]
-        %tmp.153 = lgetv %dc;
-        symbol [ dc %tmp.153 67 12 14 ];
-        symbol [ drawText %tmp.154 67 15 23 ];
-        %tmp.154 = getv function %tmp.153 :drawText;
-        %tmp.155 = lgetv %swX.7;
-        symbol [ swX %tmp.155 67 24 27 ];
-        %tmp.156 = lgetv %swW.5;
-        symbol [ swW %tmp.156 67 30 33 ];
-        %tmp.157 = add %tmp.155 %tmp.156;
-        %tmp.158 = 24;
-        %tmp.159 = sub %tmp.157 %tmp.158;
-        %tmp.160 = lgetv %swY.8;
-        symbol [ swY %tmp.160 67 40 43 ];
-        %tmp.161 = 6;
-        %tmp.162 = add %tmp.160 %tmp.161;
-        symbol [ Gfx %tmp.163 67 49 52 ];
-        %tmp.163 = getm $.Toybox.Graphics;
-        symbol [ FONT_XTINY %tmp.164 67 53 63 ];
-        %tmp.164 = getv %tmp.163 :FONT_XTINY;
-        %tmp.165 = "AUS";
-        symbol [ Gfx %tmp.166 67 72 75 ];
-        %tmp.166 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.167 67 76 95 ];
-        %tmp.167 = getv %tmp.166 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.153 %tmp.154(%tmp.159, %tmp.162, %tmp.164, %tmp.165, %tmp.167);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 68 12 ]
-        %tmp.168 = lgetv %dc;
-        symbol [ dc %tmp.168 68 12 14 ];
-        symbol [ setColor %tmp.169 68 15 23 ];
-        %tmp.169 = getv function %tmp.168 :setColor;
-        symbol [ Gfx %tmp.170 68 24 27 ];
-        %tmp.170 = getm $.Toybox.Graphics;
-        symbol [ COLOR_LT_GRAY %tmp.171 68 28 41 ];
-        %tmp.171 = getv %tmp.170 :COLOR_LT_GRAY;
-        %tmp.172 = lgetv %pillColor.9;
-        symbol [ pillColor %tmp.172 68 43 52 ];
-        invoke %tmp.168 %tmp.169(%tmp.171, %tmp.172);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 69 12 ]
-        %tmp.173 = lgetv %dc;
-        symbol [ dc %tmp.173 69 12 14 ];
-        symbol [ fillCircle %tmp.174 69 15 25 ];
-        %tmp.174 = getv function %tmp.173 :fillCircle;
-        %tmp.175 = lgetv %swX.7;
-        symbol [ swX %tmp.175 69 26 29 ];
-        %tmp.176 = 15;
-        %tmp.177 = add %tmp.175 %tmp.176;
-        %tmp.178 = lgetv %swY.8;
-        symbol [ swY %tmp.178 69 36 39 ];
-        %tmp.179 = lgetv %swH.6;
-        symbol [ swH %tmp.179 69 42 45 ];
-        %tmp.180 = 2;
-        %tmp.181 = div %tmp.179 %tmp.180;
-        %tmp.182 = add %tmp.178 %tmp.181;
-        %tmp.183 = 11;
-        invoke %tmp.173 %tmp.174(%tmp.177, %tmp.182, %tmp.183);
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_66_15_70_8_stop:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_63_8_70_8_if_end:
 [ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 73 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
-        %osIdx.10 = local;
-        symbol [ osIdx %osIdx.10 73 12 17 ];
-        %tmp.184 = lgetv %app.3;
-        symbol [ app %tmp.184 73 20 23 ];
-        symbol [ getTargetOs %tmp.185 73 24 35 ];
-        %tmp.185 = getv function %tmp.184 :getTargetOs;
-        %tmp.186 = invoke %tmp.184 %tmp.185();
-        lputv %osIdx.10 %tmp.186;
-        symbol [ osIdx %osIdx.10 73 12 17 ];
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_stop" ]
+        %isHostOn.4 = local;
+        symbol [ isHostOn %isHostOn.4 73 12 20 ];
+        %tmp.29 = lgetv %app.3;
+        symbol [ app %tmp.29 73 23 26 ];
+        symbol [ isHostBleEnabled %tmp.30 73 27 43 ];
+        %tmp.30 = getv function %tmp.29 :isHostBleEnabled;
+        %tmp.31 = invoke %tmp.29 %tmp.30();
+        lputv %isHostOn.4 %tmp.31;
+        symbol [ isHostOn %isHostOn.4 73 12 20 ];
 [ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 74 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop" ]
-        %osLabel.11 = local;
-        symbol [ osLabel %osLabel.11 74 12 19 ];
-        %tmp.187 = "WINDOWS";
-        lputv %osLabel.11 %tmp.187;
-        symbol [ osLabel %osLabel.11 74 12 19 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 75 8 ]
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_75_8_76_52_if_stmt:
-        %tmp.188 = lgetv %osIdx.10;
-        symbol [ osIdx %tmp.188 75 12 17 ];
-        %tmp.189 = 1;
-        %tmp.190 = eq %tmp.188 %tmp.189;
-        bf %tmp.190 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_75_8_76_52_if_false;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_75_8_76_52_if_true:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_75_24_75_52_start:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 75 26 ]
-        %tmp.191 = "iOS / iPadOS";
-        lputv %osLabel.11 %tmp.191;
-        symbol [ osLabel %osLabel.11 75 26 33 ];
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_75_24_75_52_stop:
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_75_8_76_52_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_75_8_76_52_if_false:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 76 13 ]
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_76_13_76_52_if_stmt:
-        %tmp.192 = lgetv %osIdx.10;
-        symbol [ osIdx %tmp.192 76 17 22 ];
-        %tmp.193 = 2;
-        %tmp.194 = eq %tmp.192 %tmp.193;
-        bf %tmp.194 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_76_13_76_52_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_76_13_76_52_if_true:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_76_29_76_52_start:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 76 31 ]
-        %tmp.195 = "ANDROID";
-        lputv %osLabel.11 %tmp.195;
-        symbol [ osLabel %osLabel.11 76 31 38 ];
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_76_29_76_52_stop:
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_76_13_76_52_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_76_13_76_52_if_end:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_75_8_76_52_if_end:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 78 8 ]
-        %tmp.196 = lgetv %dc;
-        symbol [ dc %tmp.196 78 8 10 ];
-        symbol [ setColor %tmp.197 78 11 19 ];
-        %tmp.197 = getv function %tmp.196 :setColor;
-        symbol [ Gfx %tmp.198 78 20 23 ];
+        %tmp.32 = self;
+        symbol [ drawToggleSwitch %tmp.33 74 8 24 ];
+        %tmp.33 = getv function %tmp.32 :drawToggleSwitch;
+        %tmp.34 = lgetv %dc;
+        symbol [ dc %tmp.34 75 12 14 ];
+        %tmp.35 = 36;
+        %tmp.36 = 62;
+        %tmp.37 = lgetv %w.1;
+        symbol [ w %tmp.37 75 24 25 ];
+        %tmp.38 = "Host BLE";
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_77_12_77_42_begin:
+        %tmp.39 = lgetv %isHostOn.4;
+        symbol [ isHostOn %tmp.39 77 12 20 ];
+        bf %tmp.39 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_77_12_77_42_else_false;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_77_12_77_42_true:
+        %tmp.40 = "Tastatur aktiv";
+        push %tmp.40;
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_77_12_77_42_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_77_12_77_42_else_false:
+        %tmp.41 = "Getrennt (iOS Tast.)";
+        push %tmp.41;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_77_12_77_42_end:
+        %tmp.42 = phi [%tmp.39 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_77_12_77_42_begin] [%tmp.40 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_77_12_77_42_true] [%tmp.41 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_77_12_77_42_else_false] [%tmp.42 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_77_12_77_42_end];
+        %tmp.43 = lgetv %isHostOn.4;
+        symbol [ isHostOn %tmp.43 78 12 20 ];
+        symbol [ Gfx %tmp.44 79 12 15 ];
+        %tmp.44 = getm $.Toybox.Graphics;
+        symbol [ COLOR_GREEN %tmp.45 79 16 27 ];
+        %tmp.45 = getv %tmp.44 :COLOR_GREEN;
+        invoke %tmp.32 %tmp.33(%tmp.34, %tmp.35, %tmp.36, %tmp.37, %tmp.38, %tmp.42, %tmp.43, %tmp.45);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 83 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_stop" ]
+        %isLocked.5 = local;
+        symbol [ isLocked %isLocked.5 83 12 20 ];
+        %tmp.46 = lgetv %app.3;
+        symbol [ app %tmp.46 83 23 26 ];
+        symbol [ isMacLockEnabled %tmp.47 83 27 43 ];
+        %tmp.47 = getv function %tmp.46 :isMacLockEnabled;
+        %tmp.48 = invoke %tmp.46 %tmp.47();
+        lputv %isLocked.5 %tmp.48;
+        symbol [ isLocked %isLocked.5 83 12 20 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 84 8 ]
+        %tmp.49 = self;
+        symbol [ drawToggleSwitch %tmp.50 84 8 24 ];
+        %tmp.50 = getv function %tmp.49 :drawToggleSwitch;
+        %tmp.51 = lgetv %dc;
+        symbol [ dc %tmp.51 85 12 14 ];
+        %tmp.52 = 106;
+        %tmp.53 = 62;
+        %tmp.54 = lgetv %w.1;
+        symbol [ w %tmp.54 85 25 26 ];
+        %tmp.55 = "MAC-Lock";
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_87_12_87_45_begin:
+        %tmp.56 = lgetv %isLocked.5;
+        symbol [ isLocked %tmp.56 87 12 20 ];
+        bf %tmp.56 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_87_12_87_45_else_false;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_87_12_87_45_true:
+        %tmp.57 = "Nur dieser Garmin";
+        push %tmp.57;
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_87_12_87_45_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_87_12_87_45_else_false:
+        %tmp.58 = "Alle Garmins";
+        push %tmp.58;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_87_12_87_45_end:
+        %tmp.59 = phi [%tmp.56 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_87_12_87_45_begin] [%tmp.57 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_87_12_87_45_true] [%tmp.58 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_87_12_87_45_else_false] [%tmp.59 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_87_12_87_45_end];
+        %tmp.60 = lgetv %isLocked.5;
+        symbol [ isLocked %tmp.60 88 12 20 ];
+        symbol [ Gfx %tmp.61 89 12 15 ];
+        %tmp.61 = getm $.Toybox.Graphics;
+        symbol [ COLOR_ORANGE %tmp.62 89 16 28 ];
+        %tmp.62 = getv %tmp.61 :COLOR_ORANGE;
+        invoke %tmp.49 %tmp.50(%tmp.51, %tmp.52, %tmp.53, %tmp.54, %tmp.55, %tmp.59, %tmp.60, %tmp.62);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 93 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_stop" ]
+        %osIdx.6 = local;
+        symbol [ osIdx %osIdx.6 93 12 17 ];
+        %tmp.63 = lgetv %app.3;
+        symbol [ app %tmp.63 93 20 23 ];
+        symbol [ getTargetOs %tmp.64 93 24 35 ];
+        %tmp.64 = getv function %tmp.63 :getTargetOs;
+        %tmp.65 = invoke %tmp.63 %tmp.64();
+        lputv %osIdx.6 %tmp.65;
+        symbol [ osIdx %osIdx.6 93 12 17 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 94 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_stop" ]
+        %osLabel.7 = local;
+        symbol [ osLabel %osLabel.7 94 12 19 ];
+        %tmp.66 = "WINDOWS";
+        lputv %osLabel.7 %tmp.66;
+        symbol [ osLabel %osLabel.7 94 12 19 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 95 8 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_95_8_96_52_if_stmt:
+        %tmp.67 = lgetv %osIdx.6;
+        symbol [ osIdx %tmp.67 95 12 17 ];
+        %tmp.68 = 1;
+        %tmp.69 = eq %tmp.67 %tmp.68;
+        bf %tmp.69 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_95_8_96_52_if_false;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_95_8_96_52_if_true:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_95_24_95_52_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 95 26 ]
+        %tmp.70 = "iOS / iPadOS";
+        lputv %osLabel.7 %tmp.70;
+        symbol [ osLabel %osLabel.7 95 26 33 ];
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_95_24_95_52_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_95_8_96_52_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_95_8_96_52_if_false:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 96 13 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_96_13_96_52_if_stmt:
+        %tmp.71 = lgetv %osIdx.6;
+        symbol [ osIdx %tmp.71 96 17 22 ];
+        %tmp.72 = 2;
+        %tmp.73 = eq %tmp.71 %tmp.72;
+        bf %tmp.73 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_96_13_96_52_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_96_13_96_52_if_true:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_96_29_96_52_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 96 31 ]
+        %tmp.74 = "ANDROID";
+        lputv %osLabel.7 %tmp.74;
+        symbol [ osLabel %osLabel.7 96 31 38 ];
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_96_29_96_52_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_96_13_96_52_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_96_13_96_52_if_end:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_95_8_96_52_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 98 8 ]
+        %tmp.75 = lgetv %dc;
+        symbol [ dc %tmp.75 98 8 10 ];
+        symbol [ setColor %tmp.76 98 11 19 ];
+        %tmp.76 = getv function %tmp.75 :setColor;
+        symbol [ Gfx %tmp.77 98 20 23 ];
+        %tmp.77 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_BLUE %tmp.78 98 24 37 ];
+        %tmp.78 = getv %tmp.77 :COLOR_DK_BLUE;
+        symbol [ Gfx %tmp.79 98 39 42 ];
+        %tmp.79 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.80 98 43 54 ];
+        %tmp.80 = getv %tmp.79 :COLOR_BLACK;
+        invoke %tmp.75 %tmp.76(%tmp.78, %tmp.80);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 99 8 ]
+        %tmp.81 = lgetv %dc;
+        symbol [ dc %tmp.81 99 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.82 99 11 31 ];
+        %tmp.82 = getv function %tmp.81 :fillRoundedRectangle;
+        %tmp.83 = 10;
+        %tmp.84 = 176;
+        %tmp.85 = lgetv %w.1;
+        symbol [ w %tmp.85 99 41 42 ];
+        %tmp.86 = 20;
+        %tmp.87 = sub %tmp.85 %tmp.86;
+        %tmp.88 = 64;
+        %tmp.89 = 8;
+        invoke %tmp.81 %tmp.82(%tmp.83, %tmp.84, %tmp.87, %tmp.88, %tmp.89);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 100 8 ]
+        %tmp.90 = lgetv %dc;
+        symbol [ dc %tmp.90 100 8 10 ];
+        symbol [ setColor %tmp.91 100 11 19 ];
+        %tmp.91 = getv function %tmp.90 :setColor;
+        symbol [ Gfx %tmp.92 100 20 23 ];
+        %tmp.92 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.93 100 24 37 ];
+        %tmp.93 = getv %tmp.92 :COLOR_LT_GRAY;
+        symbol [ Gfx %tmp.94 100 39 42 ];
+        %tmp.94 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_BLUE %tmp.95 100 43 56 ];
+        %tmp.95 = getv %tmp.94 :COLOR_DK_BLUE;
+        invoke %tmp.90 %tmp.91(%tmp.93, %tmp.95);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 101 8 ]
+        %tmp.96 = lgetv %dc;
+        symbol [ dc %tmp.96 101 8 10 ];
+        symbol [ drawText %tmp.97 101 11 19 ];
+        %tmp.97 = getv function %tmp.96 :drawText;
+        %tmp.98 = lgetv %w.1;
+        symbol [ w %tmp.98 101 20 21 ];
+        %tmp.99 = 2;
+        %tmp.100 = div %tmp.98 %tmp.99;
+        %tmp.101 = 182;
+        symbol [ Gfx %tmp.102 101 32 35 ];
+        %tmp.102 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.103 101 36 46 ];
+        %tmp.103 = getv %tmp.102 :FONT_XTINY;
+        %tmp.104 = "SCREENSHOT ZIEL-OS";
+        symbol [ Gfx %tmp.105 101 70 73 ];
+        %tmp.105 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.106 101 74 93 ];
+        %tmp.106 = getv %tmp.105 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.96 %tmp.97(%tmp.100, %tmp.101, %tmp.103, %tmp.104, %tmp.106);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 102 8 ]
+        %tmp.107 = lgetv %dc;
+        symbol [ dc %tmp.107 102 8 10 ];
+        symbol [ setColor %tmp.108 102 11 19 ];
+        %tmp.108 = getv function %tmp.107 :setColor;
+        symbol [ Gfx %tmp.109 102 20 23 ];
+        %tmp.109 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.110 102 24 35 ];
+        %tmp.110 = getv %tmp.109 :COLOR_WHITE;
+        symbol [ Gfx %tmp.111 102 37 40 ];
+        %tmp.111 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_BLUE %tmp.112 102 41 54 ];
+        %tmp.112 = getv %tmp.111 :COLOR_DK_BLUE;
+        invoke %tmp.107 %tmp.108(%tmp.110, %tmp.112);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 103 8 ]
+        %tmp.113 = lgetv %dc;
+        symbol [ dc %tmp.113 103 8 10 ];
+        symbol [ drawText %tmp.114 103 11 19 ];
+        %tmp.114 = getv function %tmp.113 :drawText;
+        %tmp.115 = lgetv %w.1;
+        symbol [ w %tmp.115 103 20 21 ];
+        %tmp.116 = 2;
+        %tmp.117 = div %tmp.115 %tmp.116;
+        %tmp.118 = 204;
+        symbol [ Gfx %tmp.119 103 32 35 ];
+        %tmp.119 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.120 103 36 47 ];
+        %tmp.120 = getv %tmp.119 :FONT_MEDIUM;
+        %tmp.121 = lgetv %osLabel.7;
+        symbol [ osLabel %tmp.121 103 49 56 ];
+        symbol [ Gfx %tmp.122 103 58 61 ];
+        %tmp.122 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.123 103 62 81 ];
+        %tmp.123 = getv %tmp.122 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.113 %tmp.114(%tmp.117, %tmp.118, %tmp.120, %tmp.121, %tmp.123);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 106 8 ]
+        %tmp.124 = lgetv %dc;
+        symbol [ dc %tmp.124 106 8 10 ];
+        symbol [ setColor %tmp.125 106 11 19 ];
+        %tmp.125 = getv function %tmp.124 :setColor;
+        %tmp.126 = 0x222222;
+        symbol [ Gfx %tmp.127 106 30 33 ];
+        %tmp.127 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.128 106 34 45 ];
+        %tmp.128 = getv %tmp.127 :COLOR_BLACK;
+        invoke %tmp.124 %tmp.125(%tmp.126, %tmp.128);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 107 8 ]
+        %tmp.129 = lgetv %dc;
+        symbol [ dc %tmp.129 107 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.130 107 11 31 ];
+        %tmp.130 = getv function %tmp.129 :fillRoundedRectangle;
+        %tmp.131 = 10;
+        %tmp.132 = 248;
+        %tmp.133 = lgetv %w.1;
+        symbol [ w %tmp.133 107 41 42 ];
+        %tmp.134 = 20;
+        %tmp.135 = sub %tmp.133 %tmp.134;
+        %tmp.136 = 64;
+        %tmp.137 = 8;
+        invoke %tmp.129 %tmp.130(%tmp.131, %tmp.132, %tmp.135, %tmp.136, %tmp.137);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 108 8 ]
+        %tmp.138 = lgetv %dc;
+        symbol [ dc %tmp.138 108 8 10 ];
+        symbol [ setColor %tmp.139 108 11 19 ];
+        %tmp.139 = getv function %tmp.138 :setColor;
+        symbol [ Gfx %tmp.140 108 20 23 ];
+        %tmp.140 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.141 108 24 37 ];
+        %tmp.141 = getv %tmp.140 :COLOR_LT_GRAY;
+        %tmp.142 = 0x222222;
+        invoke %tmp.138 %tmp.139(%tmp.141, %tmp.142);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 109 8 ]
+        %tmp.143 = lgetv %dc;
+        symbol [ dc %tmp.143 109 8 10 ];
+        symbol [ drawText %tmp.144 109 11 19 ];
+        %tmp.144 = getv function %tmp.143 :drawText;
+        %tmp.145 = lgetv %w.1;
+        symbol [ w %tmp.145 109 20 21 ];
+        %tmp.146 = 2;
+        %tmp.147 = div %tmp.145 %tmp.146;
+        %tmp.148 = 254;
+        symbol [ Gfx %tmp.149 109 32 35 ];
+        %tmp.149 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.150 109 36 46 ];
+        %tmp.150 = getv %tmp.149 :FONT_XTINY;
+        %tmp.151 = "TASTEN-QUEUE (1 - 8)";
+        symbol [ Gfx %tmp.152 109 72 75 ];
+        %tmp.152 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.153 109 76 95 ];
+        %tmp.153 = getv %tmp.152 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.143 %tmp.144(%tmp.147, %tmp.148, %tmp.150, %tmp.151, %tmp.153);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 110 8 ]
+        %tmp.154 = lgetv %dc;
+        symbol [ dc %tmp.154 110 8 10 ];
+        symbol [ setColor %tmp.155 110 11 19 ];
+        %tmp.155 = getv function %tmp.154 :setColor;
+        symbol [ Gfx %tmp.156 110 20 23 ];
+        %tmp.156 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.157 110 24 35 ];
+        %tmp.157 = getv %tmp.156 :COLOR_WHITE;
+        %tmp.158 = 0x222222;
+        invoke %tmp.154 %tmp.155(%tmp.157, %tmp.158);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 111 8 ]
+        %tmp.159 = lgetv %dc;
+        symbol [ dc %tmp.159 111 8 10 ];
+        symbol [ drawText %tmp.160 111 11 19 ];
+        %tmp.160 = getv function %tmp.159 :drawText;
+        %tmp.161 = 42;
+        %tmp.162 = 274;
+        symbol [ Gfx %tmp.163 111 29 32 ];
+        %tmp.163 = getm $.Toybox.Graphics;
+        symbol [ FONT_LARGE %tmp.164 111 33 43 ];
+        %tmp.164 = getv %tmp.163 :FONT_LARGE;
+        %tmp.165 = "-";
+        symbol [ Gfx %tmp.166 111 50 53 ];
+        %tmp.166 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.167 111 54 73 ];
+        %tmp.167 = getv %tmp.166 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.159 %tmp.160(%tmp.161, %tmp.162, %tmp.164, %tmp.165, %tmp.167);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 112 8 ]
+        %tmp.168 = lgetv %dc;
+        symbol [ dc %tmp.168 112 8 10 ];
+        symbol [ drawText %tmp.169 112 11 19 ];
+        %tmp.169 = getv function %tmp.168 :drawText;
+        %tmp.170 = lgetv %w.1;
+        symbol [ w %tmp.170 112 20 21 ];
+        %tmp.171 = 2;
+        %tmp.172 = div %tmp.170 %tmp.171;
+        %tmp.173 = 274;
+        symbol [ Gfx %tmp.174 112 32 35 ];
+        %tmp.174 = getm $.Toybox.Graphics;
+        symbol [ FONT_LARGE %tmp.175 112 36 46 ];
+        %tmp.175 = getv %tmp.174 :FONT_LARGE;
+        %tmp.176 = lgetv %app.3;
+        symbol [ app %tmp.176 112 48 51 ];
+        symbol [ getQueueLen %tmp.177 112 52 63 ];
+        %tmp.177 = getv function %tmp.176 :getQueueLen;
+        %tmp.178 = invoke %tmp.176 %tmp.177();
+        symbol [ toString %tmp.179 112 66 74 ];
+        %tmp.179 = getv function %tmp.178 :toString;
+        %tmp.180 = invoke %tmp.178 %tmp.179();
+        symbol [ Gfx %tmp.181 112 78 81 ];
+        %tmp.181 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.182 112 82 101 ];
+        %tmp.182 = getv %tmp.181 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.168 %tmp.169(%tmp.172, %tmp.173, %tmp.175, %tmp.180, %tmp.182);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 113 8 ]
+        %tmp.183 = lgetv %dc;
+        symbol [ dc %tmp.183 113 8 10 ];
+        symbol [ drawText %tmp.184 113 11 19 ];
+        %tmp.184 = getv function %tmp.183 :drawText;
+        %tmp.185 = lgetv %w.1;
+        symbol [ w %tmp.185 113 20 21 ];
+        %tmp.186 = 42;
+        %tmp.187 = sub %tmp.185 %tmp.186;
+        %tmp.188 = 274;
+        symbol [ Gfx %tmp.189 113 33 36 ];
+        %tmp.189 = getm $.Toybox.Graphics;
+        symbol [ FONT_LARGE %tmp.190 113 37 47 ];
+        %tmp.190 = getv %tmp.189 :FONT_LARGE;
+        %tmp.191 = "+";
+        symbol [ Gfx %tmp.192 113 54 57 ];
+        %tmp.192 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.193 113 58 77 ];
+        %tmp.193 = getv %tmp.192 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.183 %tmp.184(%tmp.187, %tmp.188, %tmp.190, %tmp.191, %tmp.193);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 116 8 ]
+        %tmp.194 = lgetv %dc;
+        symbol [ dc %tmp.194 116 8 10 ];
+        symbol [ setColor %tmp.195 116 11 19 ];
+        %tmp.195 = getv function %tmp.194 :setColor;
+        symbol [ Gfx %tmp.196 116 20 23 ];
+        %tmp.196 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GRAY %tmp.197 116 24 37 ];
+        %tmp.197 = getv %tmp.196 :COLOR_DK_GRAY;
+        symbol [ Gfx %tmp.198 116 39 42 ];
         %tmp.198 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_BLUE %tmp.199 78 24 37 ];
-        %tmp.199 = getv %tmp.198 :COLOR_DK_BLUE;
-        symbol [ Gfx %tmp.200 78 39 42 ];
-        %tmp.200 = getm $.Toybox.Graphics;
-        symbol [ COLOR_BLACK %tmp.201 78 43 54 ];
-        %tmp.201 = getv %tmp.200 :COLOR_BLACK;
-        invoke %tmp.196 %tmp.197(%tmp.199, %tmp.201);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 79 8 ]
-        %tmp.202 = lgetv %dc;
-        symbol [ dc %tmp.202 79 8 10 ];
-        symbol [ fillRoundedRectangle %tmp.203 79 11 31 ];
-        %tmp.203 = getv function %tmp.202 :fillRoundedRectangle;
-        %tmp.204 = 10;
-        %tmp.205 = 128;
+        symbol [ COLOR_BLACK %tmp.199 116 43 54 ];
+        %tmp.199 = getv %tmp.198 :COLOR_BLACK;
+        invoke %tmp.194 %tmp.195(%tmp.197, %tmp.199);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 117 8 ]
+        %tmp.200 = lgetv %dc;
+        symbol [ dc %tmp.200 117 8 10 ];
+        symbol [ fillRoundedRectangle %tmp.201 117 11 31 ];
+        %tmp.201 = getv function %tmp.200 :fillRoundedRectangle;
+        %tmp.202 = 10;
+        %tmp.203 = lgetv %h.2;
+        symbol [ h %tmp.203 117 36 37 ];
+        %tmp.204 = 48;
+        %tmp.205 = sub %tmp.203 %tmp.204;
         %tmp.206 = lgetv %w.1;
-        symbol [ w %tmp.206 79 41 42 ];
+        symbol [ w %tmp.206 117 44 45 ];
         %tmp.207 = 20;
         %tmp.208 = sub %tmp.206 %tmp.207;
-        %tmp.209 = 76;
-        %tmp.210 = 8;
-        invoke %tmp.202 %tmp.203(%tmp.204, %tmp.205, %tmp.208, %tmp.209, %tmp.210);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 80 8 ]
+        %tmp.209 = 40;
+        %tmp.210 = 6;
+        invoke %tmp.200 %tmp.201(%tmp.202, %tmp.205, %tmp.208, %tmp.209, %tmp.210);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 118 8 ]
         %tmp.211 = lgetv %dc;
-        symbol [ dc %tmp.211 80 8 10 ];
-        symbol [ setColor %tmp.212 80 11 19 ];
+        symbol [ dc %tmp.211 118 8 10 ];
+        symbol [ setColor %tmp.212 118 11 19 ];
         %tmp.212 = getv function %tmp.211 :setColor;
-        symbol [ Gfx %tmp.213 80 20 23 ];
+        symbol [ Gfx %tmp.213 118 20 23 ];
         %tmp.213 = getm $.Toybox.Graphics;
-        symbol [ COLOR_LT_GRAY %tmp.214 80 24 37 ];
-        %tmp.214 = getv %tmp.213 :COLOR_LT_GRAY;
-        symbol [ Gfx %tmp.215 80 39 42 ];
+        symbol [ COLOR_WHITE %tmp.214 118 24 35 ];
+        %tmp.214 = getv %tmp.213 :COLOR_WHITE;
+        symbol [ Gfx %tmp.215 118 37 40 ];
         %tmp.215 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_BLUE %tmp.216 80 43 56 ];
-        %tmp.216 = getv %tmp.215 :COLOR_DK_BLUE;
+        symbol [ COLOR_DK_GRAY %tmp.216 118 41 54 ];
+        %tmp.216 = getv %tmp.215 :COLOR_DK_GRAY;
         invoke %tmp.211 %tmp.212(%tmp.214, %tmp.216);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 81 8 ]
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 119 8 ]
         %tmp.217 = lgetv %dc;
-        symbol [ dc %tmp.217 81 8 10 ];
-        symbol [ drawText %tmp.218 81 11 19 ];
+        symbol [ dc %tmp.217 119 8 10 ];
+        symbol [ drawText %tmp.218 119 11 19 ];
         %tmp.218 = getv function %tmp.217 :drawText;
         %tmp.219 = lgetv %w.1;
-        symbol [ w %tmp.219 81 20 21 ];
+        symbol [ w %tmp.219 119 20 21 ];
         %tmp.220 = 2;
         %tmp.221 = div %tmp.219 %tmp.220;
-        %tmp.222 = 136;
-        symbol [ Gfx %tmp.223 81 32 35 ];
-        %tmp.223 = getm $.Toybox.Graphics;
-        symbol [ FONT_XTINY %tmp.224 81 36 46 ];
-        %tmp.224 = getv %tmp.223 :FONT_XTINY;
-        %tmp.225 = "SCREENSHOT ZIEL-OS";
-        symbol [ Gfx %tmp.226 81 70 73 ];
-        %tmp.226 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.227 81 74 93 ];
-        %tmp.227 = getv %tmp.226 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.217 %tmp.218(%tmp.221, %tmp.222, %tmp.224, %tmp.225, %tmp.227);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 82 8 ]
-        %tmp.228 = lgetv %dc;
-        symbol [ dc %tmp.228 82 8 10 ];
-        symbol [ setColor %tmp.229 82 11 19 ];
-        %tmp.229 = getv function %tmp.228 :setColor;
-        symbol [ Gfx %tmp.230 82 20 23 ];
-        %tmp.230 = getm $.Toybox.Graphics;
-        symbol [ COLOR_WHITE %tmp.231 82 24 35 ];
-        %tmp.231 = getv %tmp.230 :COLOR_WHITE;
-        symbol [ Gfx %tmp.232 82 37 40 ];
-        %tmp.232 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_BLUE %tmp.233 82 41 54 ];
-        %tmp.233 = getv %tmp.232 :COLOR_DK_BLUE;
-        invoke %tmp.228 %tmp.229(%tmp.231, %tmp.233);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 83 8 ]
-        %tmp.234 = lgetv %dc;
-        symbol [ dc %tmp.234 83 8 10 ];
-        symbol [ drawText %tmp.235 83 11 19 ];
-        %tmp.235 = getv function %tmp.234 :drawText;
-        %tmp.236 = lgetv %w.1;
-        symbol [ w %tmp.236 83 20 21 ];
-        %tmp.237 = 2;
-        %tmp.238 = div %tmp.236 %tmp.237;
-        %tmp.239 = 162;
-        symbol [ Gfx %tmp.240 83 32 35 ];
-        %tmp.240 = getm $.Toybox.Graphics;
-        symbol [ FONT_MEDIUM %tmp.241 83 36 47 ];
-        %tmp.241 = getv %tmp.240 :FONT_MEDIUM;
-        %tmp.242 = lgetv %osLabel.11;
-        symbol [ osLabel %tmp.242 83 49 56 ];
-        symbol [ Gfx %tmp.243 83 58 61 ];
-        %tmp.243 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.244 83 62 81 ];
-        %tmp.244 = getv %tmp.243 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.234 %tmp.235(%tmp.238, %tmp.239, %tmp.241, %tmp.242, %tmp.244);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 86 8 ]
-        %tmp.245 = lgetv %dc;
-        symbol [ dc %tmp.245 86 8 10 ];
-        symbol [ setColor %tmp.246 86 11 19 ];
-        %tmp.246 = getv function %tmp.245 :setColor;
-        %tmp.247 = 0x222222;
-        symbol [ Gfx %tmp.248 86 30 33 ];
-        %tmp.248 = getm $.Toybox.Graphics;
-        symbol [ COLOR_BLACK %tmp.249 86 34 45 ];
-        %tmp.249 = getv %tmp.248 :COLOR_BLACK;
-        invoke %tmp.245 %tmp.246(%tmp.247, %tmp.249);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 87 8 ]
-        %tmp.250 = lgetv %dc;
-        symbol [ dc %tmp.250 87 8 10 ];
-        symbol [ fillRoundedRectangle %tmp.251 87 11 31 ];
-        %tmp.251 = getv function %tmp.250 :fillRoundedRectangle;
-        %tmp.252 = 10;
-        %tmp.253 = 216;
-        %tmp.254 = lgetv %w.1;
-        symbol [ w %tmp.254 87 41 42 ];
-        %tmp.255 = 20;
-        %tmp.256 = sub %tmp.254 %tmp.255;
-        %tmp.257 = 76;
-        %tmp.258 = 8;
-        invoke %tmp.250 %tmp.251(%tmp.252, %tmp.253, %tmp.256, %tmp.257, %tmp.258);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 88 8 ]
-        %tmp.259 = lgetv %dc;
-        symbol [ dc %tmp.259 88 8 10 ];
-        symbol [ setColor %tmp.260 88 11 19 ];
-        %tmp.260 = getv function %tmp.259 :setColor;
-        symbol [ Gfx %tmp.261 88 20 23 ];
-        %tmp.261 = getm $.Toybox.Graphics;
-        symbol [ COLOR_LT_GRAY %tmp.262 88 24 37 ];
-        %tmp.262 = getv %tmp.261 :COLOR_LT_GRAY;
-        %tmp.263 = 0x222222;
-        invoke %tmp.259 %tmp.260(%tmp.262, %tmp.263);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 89 8 ]
-        %tmp.264 = lgetv %dc;
-        symbol [ dc %tmp.264 89 8 10 ];
-        symbol [ drawText %tmp.265 89 11 19 ];
-        %tmp.265 = getv function %tmp.264 :drawText;
-        %tmp.266 = lgetv %w.1;
-        symbol [ w %tmp.266 89 20 21 ];
-        %tmp.267 = 2;
-        %tmp.268 = div %tmp.266 %tmp.267;
-        %tmp.269 = 224;
-        symbol [ Gfx %tmp.270 89 32 35 ];
-        %tmp.270 = getm $.Toybox.Graphics;
-        symbol [ FONT_XTINY %tmp.271 89 36 46 ];
-        %tmp.271 = getv %tmp.270 :FONT_XTINY;
-        %tmp.272 = "TASTEN-QUEUE (1 - 8)";
-        symbol [ Gfx %tmp.273 89 72 75 ];
-        %tmp.273 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.274 89 76 95 ];
-        %tmp.274 = getv %tmp.273 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.264 %tmp.265(%tmp.268, %tmp.269, %tmp.271, %tmp.272, %tmp.274);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 90 8 ]
-        %tmp.275 = lgetv %dc;
-        symbol [ dc %tmp.275 90 8 10 ];
-        symbol [ setColor %tmp.276 90 11 19 ];
-        %tmp.276 = getv function %tmp.275 :setColor;
-        symbol [ Gfx %tmp.277 90 20 23 ];
-        %tmp.277 = getm $.Toybox.Graphics;
-        symbol [ COLOR_WHITE %tmp.278 90 24 35 ];
-        %tmp.278 = getv %tmp.277 :COLOR_WHITE;
-        %tmp.279 = 0x222222;
-        invoke %tmp.275 %tmp.276(%tmp.278, %tmp.279);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 91 8 ]
-        %tmp.280 = lgetv %dc;
-        symbol [ dc %tmp.280 91 8 10 ];
-        symbol [ drawText %tmp.281 91 11 19 ];
-        %tmp.281 = getv function %tmp.280 :drawText;
-        %tmp.282 = 42;
-        %tmp.283 = 248;
-        symbol [ Gfx %tmp.284 91 29 32 ];
-        %tmp.284 = getm $.Toybox.Graphics;
-        symbol [ FONT_LARGE %tmp.285 91 33 43 ];
-        %tmp.285 = getv %tmp.284 :FONT_LARGE;
-        %tmp.286 = "-";
-        symbol [ Gfx %tmp.287 91 50 53 ];
-        %tmp.287 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.288 91 54 73 ];
-        %tmp.288 = getv %tmp.287 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.280 %tmp.281(%tmp.282, %tmp.283, %tmp.285, %tmp.286, %tmp.288);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 92 8 ]
-        %tmp.289 = lgetv %dc;
-        symbol [ dc %tmp.289 92 8 10 ];
-        symbol [ drawText %tmp.290 92 11 19 ];
-        %tmp.290 = getv function %tmp.289 :drawText;
-        %tmp.291 = lgetv %w.1;
-        symbol [ w %tmp.291 92 20 21 ];
-        %tmp.292 = 2;
-        %tmp.293 = div %tmp.291 %tmp.292;
-        %tmp.294 = 248;
-        symbol [ Gfx %tmp.295 92 32 35 ];
-        %tmp.295 = getm $.Toybox.Graphics;
-        symbol [ FONT_LARGE %tmp.296 92 36 46 ];
-        %tmp.296 = getv %tmp.295 :FONT_LARGE;
-        %tmp.297 = lgetv %app.3;
-        symbol [ app %tmp.297 92 48 51 ];
-        symbol [ getQueueLen %tmp.298 92 52 63 ];
-        %tmp.298 = getv function %tmp.297 :getQueueLen;
-        %tmp.299 = invoke %tmp.297 %tmp.298();
-        symbol [ toString %tmp.300 92 66 74 ];
-        %tmp.300 = getv function %tmp.299 :toString;
-        %tmp.301 = invoke %tmp.299 %tmp.300();
-        symbol [ Gfx %tmp.302 92 78 81 ];
-        %tmp.302 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.303 92 82 101 ];
-        %tmp.303 = getv %tmp.302 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.289 %tmp.290(%tmp.293, %tmp.294, %tmp.296, %tmp.301, %tmp.303);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 93 8 ]
-        %tmp.304 = lgetv %dc;
-        symbol [ dc %tmp.304 93 8 10 ];
-        symbol [ drawText %tmp.305 93 11 19 ];
-        %tmp.305 = getv function %tmp.304 :drawText;
-        %tmp.306 = lgetv %w.1;
-        symbol [ w %tmp.306 93 20 21 ];
-        %tmp.307 = 42;
-        %tmp.308 = sub %tmp.306 %tmp.307;
-        %tmp.309 = 248;
-        symbol [ Gfx %tmp.310 93 33 36 ];
-        %tmp.310 = getm $.Toybox.Graphics;
-        symbol [ FONT_LARGE %tmp.311 93 37 47 ];
-        %tmp.311 = getv %tmp.310 :FONT_LARGE;
-        %tmp.312 = "+";
-        symbol [ Gfx %tmp.313 93 54 57 ];
-        %tmp.313 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.314 93 58 77 ];
-        %tmp.314 = getv %tmp.313 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.304 %tmp.305(%tmp.308, %tmp.309, %tmp.311, %tmp.312, %tmp.314);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 96 8 ]
-        %tmp.315 = lgetv %dc;
-        symbol [ dc %tmp.315 96 8 10 ];
-        symbol [ setColor %tmp.316 96 11 19 ];
-        %tmp.316 = getv function %tmp.315 :setColor;
-        symbol [ Gfx %tmp.317 96 20 23 ];
-        %tmp.317 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_GRAY %tmp.318 96 24 37 ];
-        %tmp.318 = getv %tmp.317 :COLOR_DK_GRAY;
-        symbol [ Gfx %tmp.319 96 39 42 ];
-        %tmp.319 = getm $.Toybox.Graphics;
-        symbol [ COLOR_BLACK %tmp.320 96 43 54 ];
-        %tmp.320 = getv %tmp.319 :COLOR_BLACK;
-        invoke %tmp.315 %tmp.316(%tmp.318, %tmp.320);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 97 8 ]
-        %tmp.321 = lgetv %dc;
-        symbol [ dc %tmp.321 97 8 10 ];
-        symbol [ fillRoundedRectangle %tmp.322 97 11 31 ];
-        %tmp.322 = getv function %tmp.321 :fillRoundedRectangle;
-        %tmp.323 = 10;
-        %tmp.324 = lgetv %h.2;
-        symbol [ h %tmp.324 97 36 37 ];
-        %tmp.325 = 52;
-        %tmp.326 = sub %tmp.324 %tmp.325;
-        %tmp.327 = lgetv %w.1;
-        symbol [ w %tmp.327 97 44 45 ];
-        %tmp.328 = 20;
-        %tmp.329 = sub %tmp.327 %tmp.328;
-        %tmp.330 = 42;
-        %tmp.331 = 6;
-        invoke %tmp.321 %tmp.322(%tmp.323, %tmp.326, %tmp.329, %tmp.330, %tmp.331);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 98 8 ]
-        %tmp.332 = lgetv %dc;
-        symbol [ dc %tmp.332 98 8 10 ];
-        symbol [ setColor %tmp.333 98 11 19 ];
-        %tmp.333 = getv function %tmp.332 :setColor;
-        symbol [ Gfx %tmp.334 98 20 23 ];
-        %tmp.334 = getm $.Toybox.Graphics;
-        symbol [ COLOR_WHITE %tmp.335 98 24 35 ];
-        %tmp.335 = getv %tmp.334 :COLOR_WHITE;
-        symbol [ Gfx %tmp.336 98 37 40 ];
-        %tmp.336 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_GRAY %tmp.337 98 41 54 ];
-        %tmp.337 = getv %tmp.336 :COLOR_DK_GRAY;
-        invoke %tmp.332 %tmp.333(%tmp.335, %tmp.337);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 99 8 ]
-        %tmp.338 = lgetv %dc;
-        symbol [ dc %tmp.338 99 8 10 ];
-        symbol [ drawText %tmp.339 99 11 19 ];
-        %tmp.339 = getv function %tmp.338 :drawText;
-        %tmp.340 = lgetv %w.1;
-        symbol [ w %tmp.340 99 20 21 ];
-        %tmp.341 = 2;
-        %tmp.342 = div %tmp.340 %tmp.341;
-        %tmp.343 = lgetv %h.2;
-        symbol [ h %tmp.343 99 27 28 ];
-        %tmp.344 = 41;
-        %tmp.345 = sub %tmp.343 %tmp.344;
-        symbol [ Gfx %tmp.346 99 35 38 ];
-        %tmp.346 = getm $.Toybox.Graphics;
-        symbol [ FONT_SMALL %tmp.347 99 39 49 ];
-        %tmp.347 = getv %tmp.346 :FONT_SMALL;
-        %tmp.348 = "ZURÜCK";
-        symbol [ Gfx %tmp.349 99 61 64 ];
-        %tmp.349 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_CENTER %tmp.350 99 65 84 ];
-        %tmp.350 = getv %tmp.349 :TEXT_JUSTIFY_CENTER;
-        invoke %tmp.338 %tmp.339(%tmp.342, %tmp.345, %tmp.347, %tmp.348, %tmp.350);
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_35_26_100_4_stop:
+        %tmp.222 = lgetv %h.2;
+        symbol [ h %tmp.222 119 27 28 ];
+        %tmp.223 = 38;
+        %tmp.224 = sub %tmp.222 %tmp.223;
+        symbol [ Gfx %tmp.225 119 35 38 ];
+        %tmp.225 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.226 119 39 49 ];
+        %tmp.226 = getv %tmp.225 :FONT_SMALL;
+        %tmp.227 = "ZURÜCK";
+        symbol [ Gfx %tmp.228 119 61 64 ];
+        %tmp.228 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.229 119 65 84 ];
+        %tmp.229 = getv %tmp.228 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.217 %tmp.218(%tmp.221, %tmp.224, %tmp.226, %tmp.227, %tmp.229);
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_64_26_120_4_stop:
     }
 }
-[ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 103; @symbol_classdef = [DongleSettingsDelegate,103,6,28]; @symbol_extends<0> = [Ui,103,37,39]; @symbol_extends<1> = [InputDelegate,103,40,53]; ]
+[ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 123; @symbol_classdef = [DongleSettingsDelegate,123,6,28]; @symbol_extends<0> = [Ui,123,37,39]; @symbol_extends<1> = [InputDelegate,123,40,53]; ]
 class DongleSettingsDelegate extends Ui.InputDelegate {
-    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 103; ]
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 123; ]
     <init> {
     }
-    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 103; ]
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 123; ]
     static
     <init> {
     }
-    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 104; @symbol_functiondef = [initialize,104,13,23]; ]
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 124; @symbol_functiondef = [initialize,124,13,23]; ]
     function initialize() as Void {
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_104_26_104_56_start:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 104 28 ]
-        symbol [ InputDelegate %tmp.2 104 28 41 ];
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_124_26_124_56_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 124 28 ]
+        symbol [ InputDelegate %tmp.2 124 28 41 ];
         %tmp.2 = getv ? :InputDelegate;
-        symbol [ initialize %tmp.3 104 42 52 ];
+        symbol [ initialize %tmp.3 124 42 52 ];
         %tmp.3 = getv function %tmp.2 :initialize;
         invoke %tmp.2 %tmp.3();
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_104_26_104_56_stop:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_124_26_124_56_stop:
     }
-    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 106; @symbol_functiondef = [onTap,106,13,18]; @symbol_param<0> = [event,106,19,24]; ]
+    [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 126; @symbol_functiondef = [onTap,126,13,18]; @symbol_param<0> = [event,126,19,24]; ]
     function onTap(event) {
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_start:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 107 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_stop" ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 127 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_stop" ]
         %xy.1 = local;
-        symbol [ xy %xy.1 107 12 14 ];
+        symbol [ xy %xy.1 127 12 14 ];
         %tmp.1 = lgetv %event;
-        symbol [ event %tmp.1 107 17 22 ];
-        symbol [ getCoordinates %tmp.2 107 23 37 ];
+        symbol [ event %tmp.1 127 17 22 ];
+        symbol [ getCoordinates %tmp.2 127 23 37 ];
         %tmp.2 = getv function %tmp.1 :getCoordinates;
         %tmp.3 = invoke %tmp.1 %tmp.2();
         lputv %xy.1 %tmp.3;
-        symbol [ xy %xy.1 107 12 14 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 108 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_stop" ]
+        symbol [ xy %xy.1 127 12 14 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 128 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_stop" ]
         %x.2 = local;
-        symbol [ x %x.2 108 12 13 ];
+        symbol [ x %x.2 128 12 13 ];
         %tmp.4 = lgetv %xy.1;
-        symbol [ xy %tmp.4 108 16 18 ];
+        symbol [ xy %tmp.4 128 16 18 ];
         %tmp.5 = 0;
         %tmp.6 = agetv %tmp.4 %tmp.5;
         lputv %x.2 %tmp.6;
-        symbol [ x %x.2 108 12 13 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 109 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_stop" ]
+        symbol [ x %x.2 128 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 129 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_stop" ]
         %y.3 = local;
-        symbol [ y %y.3 109 12 13 ];
+        symbol [ y %y.3 129 12 13 ];
         %tmp.7 = lgetv %xy.1;
-        symbol [ xy %tmp.7 109 16 18 ];
+        symbol [ xy %tmp.7 129 16 18 ];
         %tmp.8 = 1;
         %tmp.9 = agetv %tmp.7 %tmp.8;
         lputv %y.3 %tmp.9;
-        symbol [ y %y.3 109 12 13 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 110 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_stop" ]
+        symbol [ y %y.3 129 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 130 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_stop" ]
         %w.4 = local;
-        symbol [ w %w.4 110 12 13 ];
-        symbol [ Sys %tmp.10 110 16 19 ];
+        symbol [ w %w.4 130 12 13 ];
+        symbol [ Sys %tmp.10 130 16 19 ];
         %tmp.10 = getm $.Toybox.System;
-        symbol [ getDeviceSettings %tmp.11 110 20 37 ];
+        symbol [ getDeviceSettings %tmp.11 130 20 37 ];
         %tmp.11 = getv function %tmp.10 :getDeviceSettings;
         %tmp.12 = invoke %tmp.10 %tmp.11();
-        symbol [ screenWidth %tmp.13 110 40 51 ];
+        symbol [ screenWidth %tmp.13 130 40 51 ];
         %tmp.13 = getv %tmp.12 :screenWidth;
         lputv %w.4 %tmp.13;
-        symbol [ w %w.4 110 12 13 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 111 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_stop" ]
+        symbol [ w %w.4 130 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 131 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_stop" ]
         %h.5 = local;
-        symbol [ h %h.5 111 12 13 ];
-        symbol [ Sys %tmp.14 111 16 19 ];
+        symbol [ h %h.5 131 12 13 ];
+        symbol [ Sys %tmp.14 131 16 19 ];
         %tmp.14 = getm $.Toybox.System;
-        symbol [ getDeviceSettings %tmp.15 111 20 37 ];
+        symbol [ getDeviceSettings %tmp.15 131 20 37 ];
         %tmp.15 = getv function %tmp.14 :getDeviceSettings;
         %tmp.16 = invoke %tmp.14 %tmp.15();
-        symbol [ screenHeight %tmp.17 111 40 52 ];
+        symbol [ screenHeight %tmp.17 131 40 52 ];
         %tmp.17 = getv %tmp.16 :screenHeight;
         lputv %h.5 %tmp.17;
-        symbol [ h %h.5 111 12 13 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 112 8 ]
-        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_stop" ]
+        symbol [ h %h.5 131 12 13 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 132 8 ]
+        [ "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_start" "C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_stop" ]
         %app.6 = local;
-        symbol [ app %app.6 112 12 15 ];
-        symbol [ App %tmp.18 112 18 21 ];
+        symbol [ app %app.6 132 12 15 ];
+        symbol [ App %tmp.18 132 18 21 ];
         %tmp.18 = getm $.Toybox.Application;
-        symbol [ getApp %tmp.19 112 22 28 ];
+        symbol [ getApp %tmp.19 132 22 28 ];
         %tmp.19 = getv function %tmp.18 :getApp;
         %tmp.20 = invoke %tmp.18 %tmp.19();
         lputv %app.6 %tmp.20;
-        symbol [ app %app.6 112 12 15 ];
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 114 8 ]
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_114_8_117_8_if_stmt:
+        symbol [ app %app.6 132 12 15 ];
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 134 8 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_134_8_137_8_if_stmt:
         %tmp.21 = lgetv %y.3;
-        symbol [ y %tmp.21 114 12 13 ];
+        symbol [ y %tmp.21 134 12 13 ];
         %tmp.22 = lgetv %h.5;
-        symbol [ h %tmp.22 114 17 18 ];
-        %tmp.23 = 56;
+        symbol [ h %tmp.22 134 17 18 ];
+        %tmp.23 = 52;
         %tmp.24 = sub %tmp.22 %tmp.23;
         %tmp.25 = gte %tmp.21 %tmp.24;
-        bf %tmp.25 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_114_8_117_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_114_8_117_8_if_true:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_114_25_117_8_start:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 115 12 ]
-        symbol [ Ui %tmp.26 115 12 14 ];
+        bf %tmp.25 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_134_8_137_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_134_8_137_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_134_25_137_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 135 12 ]
+        symbol [ Ui %tmp.26 135 12 14 ];
         %tmp.26 = getm $.Toybox.WatchUi;
-        symbol [ popView %tmp.27 115 15 22 ];
+        symbol [ popView %tmp.27 135 15 22 ];
         %tmp.27 = getv function %tmp.26 :popView;
-        symbol [ Ui %tmp.28 115 23 25 ];
+        symbol [ Ui %tmp.28 135 23 25 ];
         %tmp.28 = getm $.Toybox.WatchUi;
-        symbol [ SLIDE_DOWN %tmp.29 115 26 36 ];
+        symbol [ SLIDE_DOWN %tmp.29 135 26 36 ];
         %tmp.29 = getv %tmp.28 :SLIDE_DOWN;
         invoke %tmp.26 %tmp.27(%tmp.29);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 116 12 ]
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 136 12 ]
         %tmp.30 = true;
         ret %tmp.30;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_114_25_117_8_stop:
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_114_8_117_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_114_8_117_8_if_end:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 118 8 ]
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_8_121_8_if_stmt:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_12_118_28_begin:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_134_25_137_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_134_8_137_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_134_8_137_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 138 8 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_8_141_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_12_138_28_begin:
         %tmp.31 = lgetv %y.3;
-        symbol [ y %tmp.31 118 12 13 ];
-        %tmp.32 = 44;
+        symbol [ y %tmp.31 138 12 13 ];
+        %tmp.32 = 36;
         %tmp.33 = gte %tmp.31 %tmp.32;
-        bf %tmp.33 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_8_121_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_23_118_28_true:
+        bf %tmp.33 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_8_141_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_23_138_28_true:
         %tmp.34 = lgetv %y.3;
-        symbol [ y %tmp.34 118 23 24 ];
-        %tmp.35 = 116;
+        symbol [ y %tmp.34 138 23 24 ];
+        %tmp.35 = 98;
         %tmp.36 = lte %tmp.34 %tmp.35;
         push %tmp.36;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_23_118_28_end:
-        %tmp.37 = phi [%tmp.33 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_12_118_28_begin] [%tmp.36 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_23_118_28_true] [%tmp.37 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_23_118_28_end];
-        bf %tmp.37 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_8_121_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_8_121_8_if_true:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_33_121_8_start:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 119 12 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_23_138_28_end:
+        %tmp.37 = phi [%tmp.33 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_12_138_28_begin] [%tmp.36 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_23_138_28_true] [%tmp.37 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_23_138_28_end];
+        bf %tmp.37 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_8_141_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_8_141_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_32_141_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 139 12 ]
         %tmp.38 = lgetv %app.6;
-        symbol [ app %tmp.38 119 12 15 ];
-        symbol [ toggleMacLock %tmp.39 119 16 29 ];
-        %tmp.39 = getv function %tmp.38 :toggleMacLock;
+        symbol [ app %tmp.38 139 12 15 ];
+        symbol [ toggleHostBle %tmp.39 139 16 29 ];
+        %tmp.39 = getv function %tmp.38 :toggleHostBle;
         invoke %tmp.38 %tmp.39();
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 120 12 ]
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 140 12 ]
         %tmp.40 = true;
         ret %tmp.40;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_33_121_8_stop:
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_8_121_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_118_8_121_8_if_end:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 122 8 ]
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_8_125_8_if_stmt:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_12_122_29_begin:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_32_141_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_8_141_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_138_8_141_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 142 8 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_8_145_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_12_142_29_begin:
         %tmp.41 = lgetv %y.3;
-        symbol [ y %tmp.41 122 12 13 ];
-        %tmp.42 = 128;
+        symbol [ y %tmp.41 142 12 13 ];
+        %tmp.42 = 106;
         %tmp.43 = gte %tmp.41 %tmp.42;
-        bf %tmp.43 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_8_125_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_24_122_29_true:
+        bf %tmp.43 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_8_145_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_24_142_29_true:
         %tmp.44 = lgetv %y.3;
-        symbol [ y %tmp.44 122 24 25 ];
-        %tmp.45 = 204;
+        symbol [ y %tmp.44 142 24 25 ];
+        %tmp.45 = 168;
         %tmp.46 = lte %tmp.44 %tmp.45;
         push %tmp.46;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_24_122_29_end:
-        %tmp.47 = phi [%tmp.43 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_12_122_29_begin] [%tmp.46 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_24_122_29_true] [%tmp.47 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_24_122_29_end];
-        bf %tmp.47 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_8_125_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_8_125_8_if_true:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_34_125_8_start:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 123 12 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_24_142_29_end:
+        %tmp.47 = phi [%tmp.43 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_12_142_29_begin] [%tmp.46 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_24_142_29_true] [%tmp.47 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_24_142_29_end];
+        bf %tmp.47 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_8_145_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_8_145_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_34_145_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 143 12 ]
         %tmp.48 = lgetv %app.6;
-        symbol [ app %tmp.48 123 12 15 ];
-        symbol [ cycleTargetOs %tmp.49 123 16 29 ];
-        %tmp.49 = getv function %tmp.48 :cycleTargetOs;
+        symbol [ app %tmp.48 143 12 15 ];
+        symbol [ toggleMacLock %tmp.49 143 16 29 ];
+        %tmp.49 = getv function %tmp.48 :toggleMacLock;
         invoke %tmp.48 %tmp.49();
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 124 12 ]
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 144 12 ]
         %tmp.50 = true;
         ret %tmp.50;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_34_125_8_stop:
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_8_125_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_122_8_125_8_if_end:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 126 8 ]
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_8_129_8_if_stmt:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_12_126_29_begin:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_34_145_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_8_145_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_142_8_145_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 146 8 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_8_149_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_12_146_29_begin:
         %tmp.51 = lgetv %y.3;
-        symbol [ y %tmp.51 126 12 13 ];
-        %tmp.52 = 216;
+        symbol [ y %tmp.51 146 12 13 ];
+        %tmp.52 = 176;
         %tmp.53 = gte %tmp.51 %tmp.52;
-        bf %tmp.53 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_8_129_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_24_126_29_true:
+        bf %tmp.53 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_8_149_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_24_146_29_true:
         %tmp.54 = lgetv %y.3;
-        symbol [ y %tmp.54 126 24 25 ];
-        %tmp.55 = 292;
+        symbol [ y %tmp.54 146 24 25 ];
+        %tmp.55 = 240;
         %tmp.56 = lte %tmp.54 %tmp.55;
         push %tmp.56;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_24_126_29_end:
-        %tmp.57 = phi [%tmp.53 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_12_126_29_begin] [%tmp.56 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_24_126_29_true] [%tmp.57 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_24_126_29_end];
-        bf %tmp.57 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_8_129_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_8_129_8_if_true:
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_34_129_8_start:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 127 12 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_24_146_29_end:
+        %tmp.57 = phi [%tmp.53 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_12_146_29_begin] [%tmp.56 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_24_146_29_true] [%tmp.57 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_24_146_29_end];
+        bf %tmp.57 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_8_149_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_8_149_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_34_149_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 147 12 ]
         %tmp.58 = lgetv %app.6;
-        symbol [ app %tmp.58 127 12 15 ];
-        symbol [ changeQueueLen %tmp.59 127 16 30 ];
-        %tmp.59 = getv function %tmp.58 :changeQueueLen;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_127_31_127_48_begin:
-        %tmp.60 = lgetv %x.2;
-        symbol [ x %tmp.60 127 31 32 ];
-        %tmp.61 = lgetv %w.4;
-        symbol [ w %tmp.61 127 35 36 ];
-        %tmp.62 = 2;
-        %tmp.63 = div %tmp.61 %tmp.62;
-        %tmp.64 = lt %tmp.60 %tmp.63;
-        bf %tmp.64 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_127_31_127_48_else_false;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_127_31_127_48_true:
-        %tmp.65 = -1;
-        push %tmp.65;
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_127_31_127_48_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_127_31_127_48_else_false:
-        %tmp.66 = 1;
+        symbol [ app %tmp.58 147 12 15 ];
+        symbol [ cycleTargetOs %tmp.59 147 16 29 ];
+        %tmp.59 = getv function %tmp.58 :cycleTargetOs;
+        invoke %tmp.58 %tmp.59();
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 148 12 ]
+        %tmp.60 = true;
+        ret %tmp.60;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_34_149_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_8_149_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_146_8_149_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 150 8 ]
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_8_153_8_if_stmt:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_12_150_29_begin:
+        %tmp.61 = lgetv %y.3;
+        symbol [ y %tmp.61 150 12 13 ];
+        %tmp.62 = 248;
+        %tmp.63 = gte %tmp.61 %tmp.62;
+        bf %tmp.63 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_8_153_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_24_150_29_true:
+        %tmp.64 = lgetv %y.3;
+        symbol [ y %tmp.64 150 24 25 ];
+        %tmp.65 = 312;
+        %tmp.66 = lte %tmp.64 %tmp.65;
         push %tmp.66;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_127_31_127_48_end:
-        %tmp.67 = phi [%tmp.64 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_127_31_127_48_begin] [%tmp.65 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_127_31_127_48_true] [%tmp.66 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_127_31_127_48_else_false] [%tmp.67 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_127_31_127_48_end];
-        invoke %tmp.58 %tmp.59(%tmp.67);
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 128 12 ]
-        %tmp.68 = true;
-        ret %tmp.68;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_34_129_8_stop:
-        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_8_129_8_if_end;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_8_129_8_if_end:
-[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 130 8 ]
-        %tmp.69 = true;
-        ret %tmp.69;
-C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_106_26_131_4_stop:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_24_150_29_end:
+        %tmp.67 = phi [%tmp.63 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_12_150_29_begin] [%tmp.66 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_24_150_29_true] [%tmp.67 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_24_150_29_end];
+        bf %tmp.67 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_8_153_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_8_153_8_if_true:
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_34_153_8_start:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 151 12 ]
+        %tmp.68 = lgetv %app.6;
+        symbol [ app %tmp.68 151 12 15 ];
+        symbol [ changeQueueLen %tmp.69 151 16 30 ];
+        %tmp.69 = getv function %tmp.68 :changeQueueLen;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_151_31_151_48_begin:
+        %tmp.70 = lgetv %x.2;
+        symbol [ x %tmp.70 151 31 32 ];
+        %tmp.71 = lgetv %w.4;
+        symbol [ w %tmp.71 151 35 36 ];
+        %tmp.72 = 2;
+        %tmp.73 = div %tmp.71 %tmp.72;
+        %tmp.74 = lt %tmp.70 %tmp.73;
+        bf %tmp.74 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_151_31_151_48_else_false;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_151_31_151_48_true:
+        %tmp.75 = -1;
+        push %tmp.75;
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_151_31_151_48_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_151_31_151_48_else_false:
+        %tmp.76 = 1;
+        push %tmp.76;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_151_31_151_48_end:
+        %tmp.77 = phi [%tmp.74 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_151_31_151_48_begin] [%tmp.75 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_151_31_151_48_true] [%tmp.76 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_151_31_151_48_else_false] [%tmp.77 @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_151_31_151_48_end];
+        invoke %tmp.68 %tmp.69(%tmp.77);
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 152 12 ]
+        %tmp.78 = true;
+        ret %tmp.78;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_34_153_8_stop:
+        goto @C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_8_153_8_if_end;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_150_8_153_8_if_end:
+[ "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc" 154 8 ]
+        %tmp.79 = true;
+        ret %tmp.79;
+C__MyWoosh_GarminBleKeypad_source_DongleSettingsView_mc_126_26_155_4_stop:
     }
 }
 [ @file = "C:\MyWoosh\GarminBleKeypad\source\DongleSettingsView.mc"; @line = 1; ]

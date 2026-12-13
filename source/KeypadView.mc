@@ -56,23 +56,36 @@ class KeypadView extends Ui.View {
         dc.setColor(Gfx.COLOR_WHITE, Gfx.COLOR_BLACK);
         dc.clear();
 
-        var connectionText = app._connected ? "BLE verbunden" : "BLE nicht verbunden";
+        var hostOn = app.isHostBleEnabled();
+        var connectionText = "BLE nicht verbunden";
+        var dotColor = Gfx.COLOR_RED;
+        if (app._connected) {
+            if (hostOn) {
+                connectionText = "BLE verbunden";
+                dotColor = Gfx.COLOR_GREEN;
+            } else {
+                connectionText = "Host getrennt";
+                dotColor = Gfx.COLOR_ORANGE;
+            }
+        }
+
         var textWidth = dc.getTextWidthInPixels(connectionText, Gfx.FONT_SMALL);
         var startX = (w - textWidth - 18) / 2;
         dc.drawText(startX, 6, Gfx.FONT_SMALL, connectionText, Gfx.TEXT_JUSTIFY_LEFT);
-        dc.setColor(app._connected ? Gfx.COLOR_GREEN : Gfx.COLOR_RED, Gfx.COLOR_BLACK);
+        dc.setColor(dotColor, Gfx.COLOR_BLACK);
         dc.fillCircle(startX + textWidth + 9, 15, 5);
 
-        dc.setColor(Gfx.COLOR_LT_GRAY, Gfx.COLOR_BLACK);
+        dc.setColor(hostOn ? Gfx.COLOR_LT_GRAY : Gfx.COLOR_ORANGE, Gfx.COLOR_BLACK);
         dc.drawText(w / 2, 26, Gfx.FONT_XTINY, app._status, Gfx.TEXT_JUSTIFY_CENTER);
 
         var print = KeypadLayout.printRect(w);
-        drawButton(dc, print, "PRINT SCREEN", Gfx.COLOR_ORANGE, Gfx.FONT_SMALL);
+        drawButton(dc, print, "PRINT SCREEN", hostOn ? Gfx.COLOR_ORANGE : Gfx.COLOR_DK_GRAY, Gfx.FONT_SMALL);
 
         var rowColors = [Gfx.COLOR_DK_RED, Gfx.COLOR_BLUE, Gfx.COLOR_DK_GREEN];
         for (var i = 0; i < 6; i += 1) {
             var rect = KeypadLayout.keyRect(i, w, h);
-            drawButton(dc, rect, app.getButtonLabel(i), rowColors[i / 2], Gfx.FONT_SMALL);
+            var btnColor = hostOn ? rowColors[i / 2] : Gfx.COLOR_DK_GRAY;
+            drawButton(dc, rect, app.getButtonLabel(i), btnColor, Gfx.FONT_SMALL);
         }
     }
 
@@ -85,12 +98,9 @@ class KeypadView extends Ui.View {
     }
 }
 
-// class KeypadInputDelegate extends Ui.InputDelegate {
-//    function initialize() { InputDelegate.initialize(); }
-
 class KeypadInputDelegate extends Ui.BehaviorDelegate {
     function initialize() { BehaviorDelegate.initialize(); }
-    // Oeffnet das Menu2 mit "Garmin Tasten" und "Dongle Setup" beim Tippen auf "..."
+
     function onMenu() {
         openAppMainMenu();
         return true;
@@ -123,5 +133,3 @@ class KeypadInputDelegate extends Ui.BehaviorDelegate {
         return true;
     }
 }
-
-
