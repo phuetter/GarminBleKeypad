@@ -1,8 +1,26 @@
-/bin/
-/gen/
-/mir/
-/internal-mir/
+# === PlatformIO ===
+.pio/               # Wichtigster Ordner: Enthält kompilierte Firmware & heruntergeladene Bibliotheken
+.vscode/            # PlatformIO generiert hier ständig lokale Pfade (c_cpp_properties.json etc.)
+.clangd/            # Falls du clangd für Code-Vervollständigung nutzt
+compile_commands.json
+
+# === Garmin Connect IQ (Monkey C) ===
+bin/                # Kompilierte .prg-, .iq- und temporäre .mir-Dateien
+gen/
+mir/
+internal-mir/
+
 *.prg
-*.prg.debug.xml
 *.iq
-*-settings.json
+*.mir
+developer_key*      # WICHTIG: Schützt deinen privaten Garmin-Signaturschlüssel
+*.der
+*.pem
+
+# === Eigene Zugangsdaten (Optional, sehr empfohlen) ===
+include/secrets.h   # Falls du WLAN-Passwörter oder API-Keys auslagerst
+src/secrets.h
+
+# === Betriebssystem ===
+.DS_Store
+Thumbs.db
