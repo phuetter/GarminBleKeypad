@@ -1,34 +1,77 @@
 using Toybox.Application as App;
 using Toybox.BluetoothLowEnergy as Ble;
-using Toybox.Lang as Lang;
+using Toybox.System as Sys;
 using Toybox.WatchUi as Ui;
+
+const APP_VERSION = "0.9b";
 
 const SERVICE_UUID = "f3641400-00b0-4240-ba50-05ca45bf8abc";
 const COMMAND_UUID = "f3641401-00b0-4240-ba50-05ca45bf8abc";
 const ESP_NAME = "ESP32S3-Keyboard";
 const BUTTON_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const BUTTON_LOWER = "abcdefghijklmnopqrstuvwxyz";
+const KEY_PROPS = ["key1", "key2", "key3", "key4", "key5", "key6"];
+const LABEL_PROPS = ["label1", "label2", "label3", "label4", "label5", "label6"];
+const DEFAULT_LABELS = ["MW1", "MW2", "MW3", "MW4", "MW5", "MW6"];
+const MAX_PENDING_WRITES = 12;
 
 class BleKeypadApp extends App.AppBase {
     var _bleDelegate;
+    var _serviceUuid;
+    var _commandUuid;
     var _commandCharacteristic;
-    var _status = "SUCHE ESP32";
     var _device;
+
+    var _status = "SUCHE ESP32";
     var _connected = false;
+    var _scanning = false;
     var _pendingWrites = [];
     var _pendingWriteIndex = 0;
     var _writeInProgress = false;
 
+    // Vorab angelegte BLE-Optionen (vermeidet Heap-Allokationen bei jedem Tastendruck)
+    var _fastWriteOpts = {:writeType => Ble.WRITE_TYPE_DEFAULT};
+    var _syncWriteOpts = {:writeType => Ble.WRITE_TYPE_WITH_RESPONSE};
+
+    // Im RAM gecachte Einstellungen & fertige BLE-Pakete fuer minimale Latenz
+    var _buttonLetters = ["2", "B", "C", "D", "E", "F"];
+    var _buttonLabels = ["Wave", "MW 2", "MW 3", "MW 4", "MW 5", "MW 6"];
+    var _keyPayloads = [[1, 50]b, [1, 66]b, [1, 67]b, [1, 68]b, [1, 69]b, [1, 70]b];
+    var _keyStatusTexts = ["GESENDET 2", "GESENDET B", "GESENDET C", "GESENDET D", "GESENDET E", "GESENDET F"];
+    var _printScreenPayload = [2]b;
+
+    var _hostBle = true;
+    var _macLock = false;
+    var _targetOs = 0;
+    var _queueLen = 8;
+    var _screenW = 282;
+    var _screenH = 470;
+
     function initialize() {
         AppBase.initialize();
+        var dev = Sys.getDeviceSettings();
+        if (dev != null) {
+            _screenW = dev.screenWidth;
+            _screenH = dev.screenHeight;
+        }
+        _serviceUuid = Ble.stringToUuid(SERVICE_UUID);
+        _commandUuid = Ble.stringToUuid(COMMAND_UUID);
         _bleDelegate = new KeypadBleDelegate(self);
         Ble.setDelegate(_bleDelegate);
         Ble.registerProfile({
-            :uuid => Ble.stringToUuid(SERVICE_UUID),
+            :uuid => _serviceUuid,
             :characteristics => [{
-                :uuid => Ble.stringToUuid(COMMAND_UUID),
+                :uuid => _commandUuid,
                 :descriptors => []
             }]
         });
+    }
+
+    function createMainMenu() {
+        var menu = new Ui.Menu2({:title => "Einstellungen"});
+        menu.addItem(new Ui.MenuItem("Garmin Tasten", "Tasten & Beschriftung", :menu_garmin, {}));
+        menu.addItem(new Ui.MenuItem("Dongle Setup", "Host-BLE, MAC-Lock, OS", :menu_dongle, {}));
+        return menu;
     }
 
     function getInitialView() {
@@ -36,12 +79,10 @@ class BleKeypadApp extends App.AppBase {
     }
 
     function getSettingsView() {
-        var menu = new Ui.Menu2({:title => "Einstellungen"});
-        menu.addItem(new Ui.MenuItem("Garmin Tasten", "Tasten & Beschriftung", :menu_garmin, {}));
-        menu.addItem(new Ui.MenuItem("Dongle Setup", "Host-BLE, MAC-Lock, OS", :menu_dongle, {}));
-        return [menu, new AppMainMenuDelegate()];
+        return [createMainMenu(), new AppMainMenuDelegate()];
     }
 
+    // Nutzt bewusst getProperty/setProperty: 100% absturzsicher beim USB-Sideloading vorhandener .SET-Dateien
     function onStart(state) {
         var defaultsVersion = getProperty("keyDefaultsVersion");
         if (defaultsVersion == null || defaultsVersion < 1) {
@@ -53,104 +94,175 @@ class BleKeypadApp extends App.AppBase {
             }
             setProperty("keyDefaultsVersion", 1);
         }
+        reloadCachedSettings();
+    }
+
+    function onStop(state) {
+        setScanActive(false);
+        if (_device != null) {
+            Ble.unpairDevice(_device);
+            _device = null;
+        }
+        _commandCharacteristic = null;
+        _connected = false;
+        _pendingWrites = [];
+        _pendingWriteIndex = 0;
+        _writeInProgress = false;
+    }
+
+    function onSettingsChanged() {
+        reloadCachedSettings();
+        Ui.requestUpdate();
+    }
+
+    function updateCachedKey(index) {
+        var charIndex = getProperty(KEY_PROPS[index]);
+        if (charIndex == null || charIndex < 0 || charIndex >= BUTTON_CHARACTERS.length()) {
+            charIndex = (index == 0) ? 28 : index;
+        }
+        var letter = BUTTON_CHARACTERS.substring(charIndex, charIndex + 1);
+        _buttonLetters[index] = letter;
+        var chars = letter.toCharArray();
+        _keyPayloads[index] = [1, chars[0]]b;
+        _keyStatusTexts[index] = "GESENDET " + letter;
+
+        var label = getProperty(LABEL_PROPS[index]);
+        _buttonLabels[index] = (label == null || label.equals("")) ? DEFAULT_LABELS[index] : label;
+    }
+
+    function reloadCachedSettings() {
+        for (var i = 0; i < 6; i += 1) {
+            updateCachedKey(i);
+        }
+        var hostVal = getProperty("hostBle");
+        _hostBle = (hostVal == null || hostVal == true);
+
+        var lockVal = getProperty("macLock");
+        _macLock = (lockVal != null && lockVal == true);
+
+        var osVal = getProperty("targetOs");
+        _targetOs = (osVal != null && osVal >= 0 && osVal <= 2) ? osVal : 0;
+
+        var qVal = getProperty("queueLen");
+        _queueLen = (qVal != null && qVal >= 1 && qVal <= 8) ? qVal : 8;
+    }
+
+    function setScanActive(active) {
+        if (_scanning == active) { return; }
+        _scanning = active;
+        Ble.setScanState(active ? Ble.SCAN_STATE_SCANNING : Ble.SCAN_STATE_OFF);
     }
 
     function getButtonLetter(index) {
-        var key = "key" + (index + 1);
-        var charIndex = getProperty(key);
-        if (charIndex == null || charIndex < 0 || charIndex >= BUTTON_CHARACTERS.length()) {
-            charIndex = index == 0 ? 28 : index;
-        }
-        return BUTTON_CHARACTERS.substring(charIndex, charIndex + 1);
+        return _buttonLetters[index];
     }
 
     function setButtonCharacter(index, text) {
         if (text == null || text.length() != 1) { return false; }
         var character = text.substring(0, 1);
-        var lower = "abcdefghijklmnopqrstuvwxyz";
-        for (var i = 0; i < BUTTON_CHARACTERS.length(); i += 1) {
-            if (BUTTON_CHARACTERS.substring(i, i + 1).equals(character)) {
-                setProperty("key" + (index + 1), i);
-                return true;
-            }
+        var foundIdx = BUTTON_CHARACTERS.find(character);
+        if (foundIdx == null) {
+            foundIdx = BUTTON_LOWER.find(character);
         }
-        for (var j = 0; j < lower.length(); j += 1) {
-            if (lower.substring(j, j + 1).equals(character)) {
-                setProperty("key" + (index + 1), j);
-                return true;
-            }
+        if (foundIdx != null) {
+            setProperty(KEY_PROPS[index], foundIdx);
+            updateCachedKey(index);
+            return true;
         }
         return false;
     }
 
     function getButtonLabel(index) {
-        var key = "label" + (index + 1);
-        var label = getProperty(key);
-        if (label == null || label.equals("")) {
-            return "MW" + (index + 1);
-        }
-        return label;
+        return _buttonLabels[index];
     }
 
-    function isHostBleEnabled() {
-        var val = getProperty("hostBle");
-        return (val == null || val == true);
+    function setButtonLabel(index, value) {
+        setProperty(LABEL_PROPS[index], value);
+        updateCachedKey(index);
     }
+
+    function isHostBleEnabled() { return _hostBle; }
 
     function toggleHostBle() {
-        var newState = !isHostBleEnabled();
-        setProperty("hostBle", newState);
-        sendDongleCmd([6, newState ? 1 : 0]b, newState ? "HOST BLE: EIN" : "HOST BLE: GETRENNT");
+        _hostBle = !_hostBle;
+        setProperty("hostBle", _hostBle);
+        sendDongleCmd([6, _hostBle ? 1 : 0]b, _hostBle ? "HOST BLE: EIN" : "HOST BLE: GETRENNT");
         Ui.requestUpdate();
     }
 
-    function isMacLockEnabled() {
-        var val = getProperty("macLock");
-        return (val != null && val == true);
-    }
+    function isMacLockEnabled() { return _macLock; }
 
     function toggleMacLock() {
-        var newState = !isMacLockEnabled();
-        setProperty("macLock", newState);
-        sendDongleCmd([3, newState ? 1 : 0]b, newState ? "MAC-LOCK EIN" : "MAC-LOCK AUS");
+        _macLock = !_macLock;
+        setProperty("macLock", _macLock);
+        sendDongleCmd([3, _macLock ? 1 : 0]b, _macLock ? "MAC-LOCK EIN" : "MAC-LOCK AUS");
         Ui.requestUpdate();
     }
 
-    function getTargetOs() {
-        var val = getProperty("targetOs");
-        return (val != null && val >= 0 && val <= 2) ? val : 0;
-    }
+    function getTargetOs() { return _targetOs; }
 
     function cycleTargetOs() {
-        var nextOs = (getTargetOs() + 1) % 3;
-        setProperty("targetOs", nextOs);
+        _targetOs = (_targetOs + 1) % 3;
+        setProperty("targetOs", _targetOs);
         var label = "OS: WINDOWS";
-        if (nextOs == 1) { label = "OS: iOS / iPad"; }
-        else if (nextOs == 2) { label = "OS: ANDROID"; }
-        sendDongleCmd([4, nextOs]b, label);
+        if (_targetOs == 1) { label = "OS: iOS / iPad"; }
+        else if (_targetOs == 2) { label = "OS: ANDROID"; }
+        sendDongleCmd([4, _targetOs]b, label);
         Ui.requestUpdate();
     }
 
-    function getQueueLen() {
-        var val = getProperty("queueLen");
-        return (val != null && val >= 1 && val <= 8) ? val : 8;
-    }
+    function getQueueLen() { return _queueLen; }
 
     function changeQueueLen(delta) {
-        var q = getQueueLen() + delta;
+        var q = _queueLen + delta;
         if (q < 1) { q = 8; }
         if (q > 8) { q = 1; }
+        _queueLen = q;
         setProperty("queueLen", q);
         sendDongleCmd([5, q]b, "QUEUE: " + q);
         Ui.requestUpdate();
     }
 
-    function requestCommandWrite(bytes, statusText) {
+    // Direkter Fast-Path: sendet BLE-Paket sofort vor dem UI-Redraw, wenn keine Uebertragung aktiv ist
+    function dispatchFastKeyWrite(payload, statusText) {
+        if (_commandCharacteristic == null) {
+            setStatus("NICHT VERBUNDEN");
+            setScanActive(true);
+            return;
+        }
+        if (!_hostBle) {
+            setStatus("HOST BLE GETRENNT!");
+            return;
+        }
+        if (!_writeInProgress && _pendingWriteIndex >= _pendingWrites.size()) {
+            _writeInProgress = true;
+            try {
+                _commandCharacteristic.requestWrite(payload, _fastWriteOpts);
+                setStatus(statusText);
+                return;
+            } catch (e) {
+                _writeInProgress = false;
+                setStatus("BLE SCHREIBFEHLER");
+                return;
+            }
+        }
+        requestCommandWrite(payload, statusText, _fastWriteOpts);
+    }
+
+    function requestCommandWrite(bytes, statusText, writeOpts) {
         if (_commandCharacteristic == null) {
             setStatus("NICHT VERBUNDEN");
             return false;
         }
-        _pendingWrites.add({:bytes => bytes, :statusText => statusText});
+        var activeQueued = _pendingWrites.size() - _pendingWriteIndex;
+        if (activeQueued >= MAX_PENDING_WRITES) {
+            return false;
+        }
+        if (_pendingWriteIndex > 4) {
+            _pendingWrites = _pendingWrites.slice(_pendingWriteIndex, null);
+            _pendingWriteIndex = 0;
+        }
+        _pendingWrites.add({:bytes => bytes, :statusText => statusText, :opts => writeOpts});
         sendNextCommandWrite();
         return true;
     }
@@ -160,8 +272,10 @@ class BleKeypadApp extends App.AppBase {
             return;
         }
         if (_pendingWriteIndex >= _pendingWrites.size()) {
-            _pendingWrites = [];
-            _pendingWriteIndex = 0;
+            if (_pendingWrites.size() > 0) {
+                _pendingWrites = [];
+                _pendingWriteIndex = 0;
+            }
             return;
         }
 
@@ -169,7 +283,7 @@ class BleKeypadApp extends App.AppBase {
         _pendingWriteIndex += 1;
         _writeInProgress = true;
         try {
-            _commandCharacteristic.requestWrite(request[:bytes], {:writeType => Ble.WRITE_TYPE_WITH_RESPONSE});
+            _commandCharacteristic.requestWrite(request[:bytes], request[:opts]);
             if (request[:statusText] != null) { setStatus(request[:statusText]); }
         } catch (e) {
             _writeInProgress = false;
@@ -180,14 +294,14 @@ class BleKeypadApp extends App.AppBase {
     }
 
     function sendDongleCmd(bytes, statusText) {
-        requestCommandWrite(bytes, statusText);
+        requestCommandWrite(bytes, statusText, _syncWriteOpts);
     }
 
     function startSyncDongleSettings() {
-        requestCommandWrite([3, isMacLockEnabled() ? 1 : 0]b, null);
-        requestCommandWrite([4, getTargetOs()]b, null);
-        requestCommandWrite([5, getQueueLen()]b, null);
-        requestCommandWrite([6, isHostBleEnabled() ? 1 : 0]b, null);
+        requestCommandWrite([3, _macLock ? 1 : 0]b, null, _syncWriteOpts);
+        requestCommandWrite([4, _targetOs]b, null, _syncWriteOpts);
+        requestCommandWrite([5, _queueLen]b, null, _syncWriteOpts);
+        requestCommandWrite([6, _hostBle ? 1 : 0]b, null, _syncWriteOpts);
     }
 
     function onCommandWriteComplete(status) {
@@ -201,22 +315,28 @@ class BleKeypadApp extends App.AppBase {
         sendNextCommandWrite();
     }
 
+    // Zeichnet das Display nur neu, wenn sich der Statustext tatsaechlich aendert
     function setStatus(text) {
+        if (!_status.equals(text)) {
+            _status = text;
+            Ui.requestUpdate();
+        }
+    }
+
+    function forceStatusRefresh(text) {
         _status = text;
         Ui.requestUpdate();
     }
 
     function onScanResults(results) {
         var result = results.next();
-        var targetService = Ble.stringToUuid(SERVICE_UUID);
         while (result != null) {
-            var name = result.getDeviceName();
-            var serviceUuids = result.getServiceUuids();
             var advertisesTargetService = false;
+            var serviceUuids = result.getServiceUuids();
             if (serviceUuids != null) {
                 var advertisedUuid = serviceUuids.next();
                 while (advertisedUuid != null) {
-                    if (advertisedUuid.equals(targetService)) {
+                    if (advertisedUuid.equals(_serviceUuid)) {
                         advertisesTargetService = true;
                         break;
                     }
@@ -224,14 +344,15 @@ class BleKeypadApp extends App.AppBase {
                 }
             }
 
+            var name = advertisesTargetService ? null : result.getDeviceName();
             if (advertisesTargetService || (name != null && name.equals(ESP_NAME))) {
-                Ble.setScanState(Ble.SCAN_STATE_OFF);
+                setScanActive(false);
                 _device = Ble.pairDevice(result);
                 if (_device != null) {
                     setStatus("KOPPLE ESP32...");
                     return;
                 } else {
-                    Ble.setScanState(Ble.SCAN_STATE_SCANNING);
+                    setScanActive(true);
                 }
             }
             result = results.next();
@@ -241,23 +362,23 @@ class BleKeypadApp extends App.AppBase {
     function onConnected(device, state) {
         if (state == Ble.CONNECTION_STATE_CONNECTED) {
             _device = device;
-            var service = device.getService(Ble.stringToUuid(SERVICE_UUID));
+            var service = device.getService(_serviceUuid);
             if (service != null) {
-                _commandCharacteristic = service.getCharacteristic(Ble.stringToUuid(COMMAND_UUID));
+                _commandCharacteristic = service.getCharacteristic(_commandUuid);
             }
             if (_commandCharacteristic != null) {
                 _connected = true;
-                setStatus(isHostBleEnabled() ? "BEREIT" : "HOST GETRENNT");
+                forceStatusRefresh(_hostBle ? "BEREIT" : "HOST GETRENNT");
                 _pendingWrites = [];
                 _pendingWriteIndex = 0;
                 _writeInProgress = false;
                 startSyncDongleSettings();
             } else {
                 _connected = false;
-                setStatus("GATT RETRY...");
+                forceStatusRefresh("GATT RETRY...");
                 Ble.unpairDevice(device);
                 _device = null;
-                Ble.setScanState(Ble.SCAN_STATE_SCANNING);
+                setScanActive(true);
             }
         } else {
             _commandCharacteristic = null;
@@ -269,47 +390,32 @@ class BleKeypadApp extends App.AppBase {
                 Ble.unpairDevice(_device);
                 _device = null;
             }
-            setStatus("SUCHE ESP32...");
-            Ble.setScanState(Ble.SCAN_STATE_SCANNING);
+            forceStatusRefresh("SUCHE ESP32...");
+            setScanActive(true);
         }
     }
 
     function onProfileRegister(uuid, status) {
         if (status != Ble.STATUS_SUCCESS) {
             _connected = false;
-            setStatus("BLE PROFIL FEHLER");
+            forceStatusRefresh("BLE PROFIL FEHLER");
         } else {
             setStatus("SUCHE ESP32...");
-            Ble.setScanState(Ble.SCAN_STATE_SCANNING);
+            setScanActive(true);
         }
+    }
+
+    function pressButton(index) {
+        dispatchFastKeyWrite(_keyPayloads[index], _keyStatusTexts[index]);
     }
 
     function sendLetter(letter) {
-        if (_commandCharacteristic == null) {
-            setStatus("NICHT VERBUNDEN");
-            Ble.setScanState(Ble.SCAN_STATE_SCANNING);
-            return;
-        }
-        if (!isHostBleEnabled()) {
-            setStatus("HOST BLE GETRENNT!");
-            return;
-        }
         var charArray = letter.toCharArray();
-        var bytes = [1, charArray[0]]b;
-        requestCommandWrite(bytes, "GESENDET " + letter);
+        dispatchFastKeyWrite([1, charArray[0]]b, "GESENDET " + letter);
     }
 
     function sendPrintScreen() {
-        if (_commandCharacteristic == null) {
-            setStatus("NICHT VERBUNDEN");
-            Ble.setScanState(Ble.SCAN_STATE_SCANNING);
-            return;
-        }
-        if (!isHostBleEnabled()) {
-            setStatus("HOST BLE GETRENNT!");
-            return;
-        }
-        requestCommandWrite([2]b, "PRINT SCREEN");
+        dispatchFastKeyWrite(_printScreenPayload, "PRINT SCREEN");
     }
 }
 
@@ -319,10 +425,8 @@ class KeypadBleDelegate extends Ble.BleDelegate {
         BleDelegate.initialize();
         _app = app;
     }
-    function onProfileRegister(uuid, status) { _app.onProfileRegister(uuid, status); }
-    function onScanResults(results) { _app.onScanResults(results); }
+    function onProfileRegister(uuid, status)        { _app.onProfileRegister(uuid, status); }
+    function onScanResults(results)                 { _app.onScanResults(results); }
     function onConnectedStateChanged(device, state) { _app.onConnected(device, state); }
-    function onCharacteristicWrite(characteristic, status) {
-        _app.onCommandWriteComplete(status);
-    }
+    function onCharacteristicWrite(chr, status)     { _app.onCommandWriteComplete(status); }
 }

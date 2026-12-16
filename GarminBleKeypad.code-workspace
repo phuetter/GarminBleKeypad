@@ -1,8 +1,11 @@
 {
 	"folders": [
 		{
+			"name": "GarminBleKeypad (v0.9b)",
 			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {
+		"window.title": "GarminBleKeypad v0.9b — ${activeEditorShort}${dirty}"
+	}
 }

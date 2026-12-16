@@ -1,6 +1,5 @@
 using Toybox.Application as App;
 using Toybox.Graphics as Gfx;
-using Toybox.System as Sys;
 using Toybox.WatchUi as Ui;
 
 class AppMainMenuDelegate extends Ui.Menu2InputDelegate {
@@ -23,13 +22,12 @@ class AppMainMenuDelegate extends Ui.Menu2InputDelegate {
 }
 
 function openAppMainMenu() {
-    var menu = new Ui.Menu2({:title => "Einstellungen"});
-    menu.addItem(new Ui.MenuItem("Garmin Tasten", "Tasten & Beschriftung", :menu_garmin, {}));
-    menu.addItem(new Ui.MenuItem("Dongle Setup", "Host-BLE, MAC-Lock, OS", :menu_dongle, {}));
-    Ui.pushView(menu, new AppMainMenuDelegate(), Ui.SLIDE_UP);
+    Ui.pushView(App.getApp().createMainMenu(), new AppMainMenuDelegate(), Ui.SLIDE_UP);
 }
 
 class DongleSettingsView extends Ui.View {
+    const OS_LABELS = ["WINDOWS", "iOS / iPadOS", "ANDROID"];
+
     function initialize() { View.initialize(); }
 
     function drawToggleSwitch(dc, y, h, w, title, subtitle, isOn, onBorderColor) {
@@ -90,11 +88,7 @@ class DongleSettingsView extends Ui.View {
         );
 
         // 3. Ziel-OS Auswahl (Windows / iOS / Android)
-        var osIdx = app.getTargetOs();
-        var osLabel = "WINDOWS";
-        if (osIdx == 1) { osLabel = "iOS / iPadOS"; }
-        else if (osIdx == 2) { osLabel = "ANDROID"; }
-
+        var osLabel = OS_LABELS[app.getTargetOs()];
         dc.setColor(Gfx.COLOR_DK_BLUE, Gfx.COLOR_BLACK);
         dc.fillRoundedRectangle(10, 176, w - 20, 64, 8);
         dc.setColor(Gfx.COLOR_LT_GRAY, Gfx.COLOR_DK_BLUE);
@@ -120,16 +114,21 @@ class DongleSettingsView extends Ui.View {
     }
 }
 
-class DongleSettingsDelegate extends Ui.InputDelegate {
-    function initialize() { InputDelegate.initialize(); }
+class DongleSettingsDelegate extends Ui.BehaviorDelegate {
+    function initialize() { BehaviorDelegate.initialize(); }
+
+    function onBack() {
+        Ui.popView(Ui.SLIDE_DOWN);
+        return true;
+    }
 
     function onTap(event) {
         var xy = event.getCoordinates();
         var x = xy[0];
         var y = xy[1];
-        var w = Sys.getDeviceSettings().screenWidth;
-        var h = Sys.getDeviceSettings().screenHeight;
         var app = App.getApp();
+        var w = app._screenW;
+        var h = app._screenH;
 
         if (y >= h - 52) {
             Ui.popView(Ui.SLIDE_DOWN);

@@ -1,6 +1,5 @@
 using Toybox.Application as App;
 using Toybox.Graphics as Gfx;
-using Toybox.System as Sys;
 using Toybox.WatchUi as Ui;
 
 module LabelEditorLayout {
@@ -14,6 +13,11 @@ module LabelEditorLayout {
     const SPACE_Y = 230;
     const CONTROL_Y = 276;
 
+    const ROW_1 = "QWERTYUIOP";
+    const ROW_2 = "ASDFGHJKL";
+    const ROW_3 = "ZXCVBNM";
+    const DIGITS = "1234567890";
+
     function keyMetrics(width, count) {
         var keyWidth = (width - 20 - KEY_GAP * (count - 1)) / count;
         var rowWidth = keyWidth * count + KEY_GAP * (count - 1);
@@ -21,7 +25,6 @@ module LabelEditorLayout {
         return [start, keyWidth];
     }
 }
-
 
 class KeypadSettingsView extends Ui.View {
     function initialize() { View.initialize(); }
@@ -36,9 +39,10 @@ class KeypadSettingsView extends Ui.View {
         dc.setColor(Gfx.COLOR_LT_GRAY, Gfx.COLOR_BLACK);
         dc.drawText(w / 2, 30, Gfx.FONT_XTINY, "Taste antippen zum Bearbeiten", Gfx.TEXT_JUSTIFY_CENTER);
 
+        var rowColors = KeypadLayout.ROW_COLORS;
         for (var i = 0; i < 6; i += 1) {
             var y = 56 + i * 54;
-            var color = i < 2 ? Gfx.COLOR_DK_RED : (i < 4 ? Gfx.COLOR_BLUE : Gfx.COLOR_DK_GREEN);
+            var color = rowColors[i / 2];
             dc.setColor(color, Gfx.COLOR_BLACK);
             dc.fillRoundedRectangle(10, y, w - 20, 48, 6);
             dc.setColor(Gfx.COLOR_WHITE, color);
@@ -53,20 +57,28 @@ class KeypadSettingsView extends Ui.View {
     }
 }
 
-class KeypadSettingsDelegate extends Ui.InputDelegate {
-    function initialize() { InputDelegate.initialize(); }
+class KeypadSettingsDelegate extends Ui.BehaviorDelegate {
+    function initialize() { BehaviorDelegate.initialize(); }
+
+    function onBack() {
+        Ui.popView(Ui.SLIDE_DOWN);
+        return true;
+    }
 
     function onTap(event) {
         var xy = event.getCoordinates();
         var y = xy[1];
-        var h = Sys.getDeviceSettings().screenHeight;
+        var h = App.getApp()._screenH;
         if (y >= h - 60 || y < 48) {
             Ui.popView(Ui.SLIDE_DOWN);
             return true;
         }
-        var index = (y - 56) / 54;
-        if (index >= 0 && index < 6) {
-            Ui.pushView(new ButtonEditView(index), new ButtonEditDelegate(index), Ui.SLIDE_UP);
+        if (y >= 56) {
+            var relY = y - 56;
+            var index = relY / 54;
+            if (index >= 0 && index < 6 && (relY % 54) <= 48) {
+                Ui.pushView(new ButtonEditView(index), new ButtonEditDelegate(index), Ui.SLIDE_UP);
+            }
         }
         return true;
     }
@@ -90,7 +102,7 @@ class ButtonEditView extends Ui.View {
         dc.setColor(Gfx.COLOR_DK_BLUE, Gfx.COLOR_BLACK);
         dc.fillRoundedRectangle(10, 55, w - 20, 116, 8);
         dc.setColor(Gfx.COLOR_WHITE, Gfx.COLOR_DK_BLUE);
-        dc.drawText(w / 2, 67, Gfx.FONT_XTINY, "SENDESZEICHEN (ANTIPPEN)", Gfx.TEXT_JUSTIFY_CENTER);
+        dc.drawText(w / 2, 67, Gfx.FONT_XTINY, "SENDEZEICHEN (ANTIPPEN)", Gfx.TEXT_JUSTIFY_CENTER);
         dc.drawText(w / 2, 88, Gfx.FONT_NUMBER_HOT, app.getButtonLetter(_index), Gfx.TEXT_JUSTIFY_CENTER);
         dc.drawText(w / 2, 142, Gfx.FONT_XTINY, "A-Z oder 0-9", Gfx.TEXT_JUSTIFY_CENTER);
 
@@ -108,21 +120,23 @@ class ButtonEditView extends Ui.View {
     }
 }
 
-class ButtonEditDelegate extends Ui.InputDelegate {
+class ButtonEditDelegate extends Ui.BehaviorDelegate {
     var _index;
     function initialize(index) {
-        InputDelegate.initialize();
+        BehaviorDelegate.initialize();
         _index = index;
+    }
+
+    function onBack() {
+        Ui.popView(Ui.SLIDE_DOWN);
+        return true;
     }
 
     function onTap(event) {
         var xy = event.getCoordinates();
-        var x = xy[0];
         var y = xy[1];
-        var settings = Sys.getDeviceSettings();
-        var w = settings.screenWidth;
-        var h = settings.screenHeight;
         var app = App.getApp();
+        var h = app._screenH;
 
         if (y >= h - 60) {
             Ui.popView(Ui.SLIDE_DOWN);
@@ -175,22 +189,28 @@ class LabelEditorView extends Ui.View {
     }
 
     function append(text) {
-        if (_value.length() < 10) { _value += text; }
-        Ui.requestUpdate();
+        if (_value.length() < 10) {
+            _value += text;
+            Ui.requestUpdate();
+        }
     }
 
     function deleteLast() {
-        if (_value.length() > 0) { _value = _value.substring(0, _value.length() - 1); }
-        Ui.requestUpdate();
+        if (_value.length() > 0) {
+            _value = _value.substring(0, _value.length() - 1);
+            Ui.requestUpdate();
+        }
     }
 
     function clearText() {
-        _value = "";
-        Ui.requestUpdate();
+        if (!_value.equals("")) {
+            _value = "";
+            Ui.requestUpdate();
+        }
     }
 
     function save() {
-        App.getApp().setProperty("label" + (_index + 1), _value);
+        App.getApp().setButtonLabel(_index, _value);
         Ui.popView(Ui.SLIDE_DOWN);
     }
 
@@ -211,10 +231,10 @@ class LabelEditorView extends Ui.View {
         dc.setColor(Gfx.COLOR_LT_GRAY, Gfx.COLOR_BLACK);
         dc.drawText(w - 18, 68, Gfx.FONT_XTINY, _value.length() + "/10", Gfx.TEXT_JUSTIFY_RIGHT);
 
-        drawLetters(dc, w, "QWERTYUIOP", LabelEditorLayout.ROW_1_Y);
-        drawLetters(dc, w, "ASDFGHJKL", LabelEditorLayout.ROW_2_Y);
-        drawLetters(dc, w, "ZXCVBNM", LabelEditorLayout.ROW_3_Y);
-        drawLetters(dc, w, "1234567890", LabelEditorLayout.DIGITS_Y);
+        drawLetters(dc, w, LabelEditorLayout.ROW_1, LabelEditorLayout.ROW_1_Y);
+        drawLetters(dc, w, LabelEditorLayout.ROW_2, LabelEditorLayout.ROW_2_Y);
+        drawLetters(dc, w, LabelEditorLayout.ROW_3, LabelEditorLayout.ROW_3_Y);
+        drawLetters(dc, w, LabelEditorLayout.DIGITS, LabelEditorLayout.DIGITS_Y);
         drawButton(dc, 10, LabelEditorLayout.SPACE_Y, w - 20, 34, "LEERZEICHEN");
 
         var gap = 4;
@@ -245,40 +265,49 @@ class LabelEditorView extends Ui.View {
     }
 }
 
-class LabelEditorDelegate extends Ui.InputDelegate {
+class LabelEditorDelegate extends Ui.BehaviorDelegate {
     var _index;
     var _view;
 
     function initialize(index, view) {
-        InputDelegate.initialize();
+        BehaviorDelegate.initialize();
         _index = index;
         _view = view;
+    }
+
+    function onBack() {
+        _view.cancel();
+        return true;
     }
 
     function onTap(event) {
         var xy = event.getCoordinates();
         var x = xy[0];
         var y = xy[1];
-        var w = Sys.getDeviceSettings().screenWidth;
+        var w = App.getApp()._screenW;
 
         if (y >= LabelEditorLayout.ROW_1_Y && y < LabelEditorLayout.ROW_1_Y + LabelEditorLayout.KEY_HEIGHT) {
-            addFromRow(x, w, "QWERTYUIOP");
+            addFromRow(x, w, LabelEditorLayout.ROW_1);
         } else if (y >= LabelEditorLayout.ROW_2_Y && y < LabelEditorLayout.ROW_2_Y + LabelEditorLayout.KEY_HEIGHT) {
-            addFromRow(x, w, "ASDFGHJKL");
+            addFromRow(x, w, LabelEditorLayout.ROW_2);
         } else if (y >= LabelEditorLayout.ROW_3_Y && y < LabelEditorLayout.ROW_3_Y + LabelEditorLayout.KEY_HEIGHT) {
-            addFromRow(x, w, "ZXCVBNM");
+            addFromRow(x, w, LabelEditorLayout.ROW_3);
         } else if (y >= LabelEditorLayout.DIGITS_Y && y < LabelEditorLayout.DIGITS_Y + LabelEditorLayout.KEY_HEIGHT) {
-            addFromRow(x, w, "1234567890");
+            addFromRow(x, w, LabelEditorLayout.DIGITS);
         } else if (y >= LabelEditorLayout.SPACE_Y && y < LabelEditorLayout.SPACE_Y + LabelEditorLayout.KEY_HEIGHT) {
-            _view.append(" ");
+            if (x >= 10 && x <= w - 10) {
+                _view.append(" ");
+            }
         } else if (y >= LabelEditorLayout.CONTROL_Y && y < LabelEditorLayout.CONTROL_Y + 44) {
-            var gap = 4;
-            var buttonW = (w - 20 - 3 * gap) / 4;
-            var column = (x - 10) / (buttonW + gap);
-            if (column == 0) { _view.cancel(); }
-            else if (column == 1) { _view.deleteLast(); }
-            else if (column == 2) { _view.clearText(); }
-            else if (column == 3) { _view.save(); }
+            if (x >= 10 && x <= w - 10) {
+                var gap = 4;
+                var buttonW = (w - 20 - 3 * gap) / 4;
+                var column = (x - 10) / (buttonW + gap);
+                if (column == 0)      { _view.cancel(); }
+                else if (column == 1) { _view.deleteLast(); }
+                else if (column == 2) { _view.clearText(); }
+                else if (column == 3) { _view.save(); }
+            }
         }
         return true;
     }
@@ -287,14 +316,15 @@ class LabelEditorDelegate extends Ui.InputDelegate {
         var count = letters.length();
         var metrics = LabelEditorLayout.keyMetrics(width, count);
         var start = metrics[0];
+        if (x < start) {
+            return;
+        }
         var keyWidth = metrics[1];
-        var index = (x - start) / (keyWidth + LabelEditorLayout.KEY_GAP);
-        if (index >= 0 && index < count) {
+        var step = keyWidth + LabelEditorLayout.KEY_GAP;
+        var relX = x - start;
+        var index = relX / step;
+        if (index >= 0 && index < count && (relX % step) <= keyWidth) {
             _view.append(letters.substring(index, index + 1));
         }
     }
 }
-
-
-
-

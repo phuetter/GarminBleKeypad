@@ -11,7 +11,9 @@
     <property id="label4" type="string">MW 4</property>
     <property id="label5" type="string">MW 5</property>
     <property id="label6" type="string">MW 6</property>
-    <property id="keyDefaultsVersion" type="number">0</property>
+    <property id="keyDefaultsVersion" type="number">1</property>
+    <property id="hostBle" type="boolean">true</property>
+    <property id="macLock" type="boolean">false</property>
+    <property id="targetOs" type="number">0</property>
+    <property id="queueLen" type="number">8</property>
 </properties>
-
-

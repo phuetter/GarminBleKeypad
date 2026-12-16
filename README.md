@@ -1,4 +1,4 @@
-# Garmin BLE Keypad + ESP32-S3 (MyWhoosh BLE Bridge)
+# Garmin BLE Keypad + ESP32-S3 (MyWhoosh BLE Bridge) — v0.9b
 
 Kabellose Dual-BLE-Bridge auf Basis eines **LILYGO T-Dongle-S3 (ESP32-S3)** zwischen einem **Garmin Edge 1040** (Connect IQ App **BLE Keypad**) und einem Host-Gerät (**Windows**, **iOS/iPadOS** oder **Android**), z. B. zur Steuerung von **MyWhoosh** direkt vom Fahrradcomputer aus.
 

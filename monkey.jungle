@@ -1,3 +1,5 @@
 project.manifest = manifest.xml
+project.optimization = 2
+project.typecheck = 0
 base.sourcePath = source
 base.resourcePath = resources
