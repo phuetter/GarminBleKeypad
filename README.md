@@ -1,151 +1,160 @@
 # Garmin BLE Keypad + ESP32-S3 (MyWhoosh BLE Bridge) — v0.9b
 
-Kabellose Dual-BLE-Bridge auf Basis eines **LILYGO T-Dongle-S3 (ESP32-S3)** zwischen einem **Garmin Edge 1040** (Connect IQ App **BLE Keypad**) und einem Host-Gerät (**Windows**, **iOS/iPadOS** oder **Android**), z. B. zur Steuerung von **MyWhoosh** direkt vom Fahrradcomputer aus.
+> **Language / Sprache:** **English (`README.md`)** | [Deutsch (`README_DE.md`)](README_DE.md)  
+> **End-User Guide (PDF):** [English (`MyWhoosh_BLE_Bridge_Summary.pdf`)](MyWhoosh_BLE_Bridge_Summary.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf`)](MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf)
 
-Der ESP32-S3 arbeitet gleichzeitig als:
-- **GATT-Command-Server** für den Garmin Edge (ohne störendes OS-Pairing auf Garmin-Seite)
-- **BLE-HID-Tastatur** (`ESP32S3-Keyboard`, über `NimBLE-Arduino`) mit Bonding & Verschlüsselung für Windows, iOS/iPadOS und Android
+Wireless dual-BLE bridge powered by a **LILYGO T-Dongle-S3 (ESP32-S3)** connecting a **Garmin Edge 1040** (Connect IQ app **BLE Keypad**) to a host device (**Windows**, **iOS/iPadOS**, or **Android**)—for example, to control **MyWhoosh** directly from your bike computer on the handlebars.
+
+The ESP32-S3 operates simultaneously as:
+- **GATT Command Server** for the Garmin Edge (without intrusive OS-level pairing prompts on the Garmin)
+- **BLE HID Keyboard** (`ESP32S3-Keyboard`, via `NimBLE-Arduino`) with bonding & encryption for Windows, iOS/iPadOS, and Android
 
 ---
 
-## Inhaltsverzeichnis
+## Table of Contents
 
-- [Funktionsumfang](#funktionsumfang)
-- [Projektstruktur](#projektstruktur)
-- [Bedienung auf dem Garmin Edge 1040](#bedienung-auf-dem-garmin-edge-1040)
-- [Bedienung & Anzeigen am LILYGO T-Dongle-S3](#bedienung--anzeigen-am-lilygo-t-dongle-s3)
-- [BLE-Protokoll](#ble-protokoll)
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [Usage on the Garmin Edge 1040](#usage-on-the-garmin-edge-1040)
+- [Controls & Indicators on the LILYGO T-Dongle-S3](#controls--indicators-on-the-lilygo-t-dongle-s3)
+- [BLE Protocol](#ble-protocol)
 - [Build & Installation](#build--installation)
-- [Kopplung & Praxishinweise](#kopplung--praxishinweise)
+- [Pairing & Practical Tips](#pairing--practical-tips)
 
 ---
 
-## Funktionsumfang
+## Features
 
-- **6 frei belegbare Tasten (`Taste 1` – `Taste 6`)** auf dem Edge 1040:
-  - Sendbares Zeichen: `A–Z` oder `0–9`
-  - Eigene Tastenbeschriftung (bis 10 Zeichen)
-  - Standardbelegung: Taste 1 sendet `2` mit Label `Wave` (MyWhoosh-Winken), Tasten 2–6 standardmäßig `B`–`F` (`MW 2`–`MW 6`)
-- **Fester `PRINT SCREEN`-Button** für plattformabhängige Screenshots (`Win+Druck`, `Cmd+Shift+3` unter iOS/iPadOS oder `Druck` unter Android)
-- **Konfiguration direkt auf dem Edge 1040** (kein Connect IQ Store-Re-Publish für Änderungen nötig):
-  - *Garmin Tasten*: Zeichen (`TextPicker`) und Beschriftung (integrierte Touch-Tastatur) bearbeiten
+- **6 customizable action buttons (`Key 1` – `Key 6`)** on the Edge 1040:
+  - Configurable output character: `A–Z` or `0–9`
+  - Custom button label (up to 10 characters)
+  - Default mapping: Button 1 sends `2` with label `Wave` (MyWhoosh wave gesture); Buttons 2–6 default to `B`–`F` (`MW 2`–`MW 6`)
+- **Dedicated `PRINT SCREEN` button** for platform-specific screenshots (`Win+PrintScreen` on Windows, `Cmd+Shift+3` on iOS/iPadOS, or `PrintScreen` on Android)
+- **Full on-device configuration on the Edge 1040** (no Connect IQ Store re-publish required for changes):
+  - *Garmin Keys (`Garmin Tasten`)*: Edit output character (`TextPicker`) and button label (built-in touch keyboard)
   - *Dongle Setup*:
-    - **Host BLE** (`EIN`/`AUS`): HID-Verbindung zum Host gezielt trennen/aktivieren (z. B. um unter iOS/iPadOS die Bildschirmtastatur wieder einzublenden, während der Garmin verbunden bleibt)
-    - **MAC-Lock** (`EIN`/`AUS`): Dongle dauerhaft auf die MAC-Adresse des aktuellen Garmin Edge sperren
-    - **Screenshot Ziel-OS**: Umschaltung zwischen `WINDOWS`, `iOS / iPadOS` und `ANDROID`
-    - **Tasten-Queue (`1–8`)**: Maximale Puffergröße für schnelle Eingaben
-- **Live-Status & Feedback am Dongle**:
-  - `0,96" ST7735`-TFT-Display (`160×80`) mit Verbindungsstatus, Ziel-OS, Queue-Größe, MAC-Lock-Status, Tastendruck-Bannern (900 ms) und automatisch scrollendem MyWhoosh-Logo (3 s nach vollständiger Verbindung)
-  - `APA102`-RGB-LED zur schnellen Statuserkennung
-  - Persistente Speicherung von `MAC-Lock`, `Ziel-OS` und `Queue-Länge` im ESP32-Flash (`Preferences`)
+    - **Host BLE** (`ON`/`OFF`): Disconnect or re-enable the HID host connection on demand (e.g., to bring back the on-screen keyboard on iOS/iPadOS while keeping the Garmin connected)
+    - **MAC-Lock** (`ON`/`OFF`): Permanently lock the dongle to the MAC address of the currently connected Garmin Edge
+    - **Screenshot Target OS**: Cycle between `WINDOWS`, `iOS / iPadOS`, and `ANDROID`
+    - **Key Queue (`1–8`)**: Maximum buffer size for rapid consecutive key presses
+- **Live status & visual feedback on the dongle**:
+  - `0.96" ST7735` TFT display (`160×80`) showing firmware version, connection state, target OS, queue size, MAC-Lock status, key-press banners (900 ms), and an auto-scrolling MyWhoosh logo (starts 3 s after both devices connect)
+  - `APA102` RGB LED for quick at-a-glance status recognition
+  - Persistent storage of `MAC-Lock`, `Target OS`, and `Queue Length` in ESP32 flash (`Preferences`)
 
 ---
 
-## Projektstruktur
+## Project Structure
 
 ```text
 GarminBleKeypad/
-├── platformio.ini                         # PlatformIO-Konfiguration (Env: T-Dongle-S3)
+├── platformio.ini                              # PlatformIO configuration (Env: T-Dongle-S3)
 ├── boards/
-│   ├── dongles3.json                      # Verwendete Board-Definition (LilyGo T-Dongle-S3)
+│   ├── dongles3.json                           # Active board definition (LilyGo T-Dongle-S3)
 │   ├── dongles3-dual.json
 │   └── dongles3-plus.json
 ├── esp32/
 │   └── EdgeBleKeyboard/
-│       ├── EdgeBleKeyboard.ino            # Aktive ESP32-S3 NimBLE + Display-Firmware
-│       └── mywhoosh_logo.h                # 160x80 RGB565-Bitmap für das TFT-Display
-├── manifest.xml                           # Connect IQ Manifest (edge1040, minApiLevel 3.1.0)
-├── monkey.jungle                          # Connect IQ Build-Konfiguration
+│       ├── EdgeBleKeyboard.ino                 # ESP32-S3 NimBLE + ST7735 display firmware
+│       └── mywhoosh_logo.h                     # 160x80 RGB565 bitmap for the TFT display
+├── manifest.xml                                # Connect IQ manifest (edge1040, minApiLevel 3.1.0)
+├── monkey.jungle                               # Connect IQ build configuration
 ├── source/
-│   ├── BleKeypadApp.mc                    # BLE-Scanning, GATT-Write-Queue & App-Logik
-│   ├── KeypadView.mc                      # Hauptansicht (Status, Print Screen, 6 Tasten)
-│   ├── KeypadSettingsView.mc              # Tasten-Konfiguration & Touch-Label-Editor
-│   └── DongleSettingsView.mc              # Hauptmenü & Dongle-Setup-Ansicht
+│   ├── BleKeypadApp.mc                         # BLE scanning, GATT write queue & app logic
+│   ├── KeypadView.mc                           # Main view (status bar, Print Screen, 6 buttons)
+│   ├── KeypadSettingsView.mc                   # Key configuration & touch label editor
+│   └── DongleSettingsView.mc                   # Main settings menu & Dongle Setup view
 ├── resources/
-│   ├── properties/properties.xml          # Standardwerte für Tasten & Labels
-│   ├── settings/settings.xml              # Garmin-App-Einstellungen (Connect IQ)
-│   ├── strings/strings.xml                # Beschriftungen
-│   └── drawables/                         # Launcher-Icon
-└── MyWhoosh_BLE_Bridge_Zusammenfassung.pdf
+│   ├── properties/properties.xml               # Default values for keys, labels & dongle settings
+│   ├── settings/settings.xml                   # Garmin Connect IQ app settings
+│   ├── strings/strings.xml                     # UI strings & app title
+│   └── drawables/                              # Launcher icon
+├── VERSION                                     # Current project version (0.9b)
+├── README.md                                   # English documentation
+├── README_DE.md                                # German documentation
+├── MyWhoosh_BLE_Bridge_Summary.pdf             # English end-user guide (PDF)
+└── MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf  # German end-user guide (PDF)
 ```
 
 ---
 
-## Bedienung auf dem Garmin Edge 1040
+## Usage on the Garmin Edge 1040
 
-1. **Hauptansicht (`KeypadView`)**:
-   - **Obere Statuszeile**: Zeigt den Verbindungsstatus (`BLE nicht verbunden`, `BLE verbunden`, `Host getrennt`) sowie den letzten Status-Text. Ein **Tipp auf die obere Statuszeile** (oder die Menü-Taste) öffnet das Einstellungsmenü.
-   - **`PRINT SCREEN`**: Löst den für das gewählte Ziel-OS passenden Screenshot-Shortcut aus.
-   - **6 Tasten-Buttons**: Senden jeweils das konfigurierte Zeichen (`A–Z` / `0–9`) an den ESP32-S3.
-2. **Einstellungen → `Garmin Tasten`**:
-   - Gewünschte Taste (`1`–`6`) antippen.
-   - **Sendezeichen**: Über den System-Text-Picker ein Zeichen (`A–Z` oder `0–9`) wählen.
-   - **Beschriftung**: Über die integrierte Touch-Tastatur einen Namen mit bis zu 10 Zeichen eingeben und mit `OK` speichern.
-3. **Einstellungen → `Dongle Setup`**:
-   - **Host BLE**: Schaltet das HID-Advertising/die Host-Verbindung um (`EIN`/`AUS`).
-   - **MAC-Lock**: Sperrt/entsperrt den Dongle auf die aktuelle Garmin-MAC.
-   - **Screenshot Ziel-OS**: Wechselt zyklisch zwischen `WINDOWS`, `iOS / iPadOS` und `ANDROID`.
-   - **Tasten-Queue (1–8)**: Links tippen verringert (`-`), rechts tippen erhöht (`+`) die Queue-Größe.
+*(Note: The on-screen Connect IQ UI labels are currently in German as shown in parentheses below.)*
 
-> **Hinweis:** Die Connect IQ App muss auf dem Edge im Vordergrund bleiben, um BLE-Befehle senden zu können. Beim Verbindungsaufbau synchronisiert die App ihre gespeicherten Dongle-Einstellungen automatisch an den ESP32-S3.
+1. **Main Screen (`KeypadView`)**:
+   - **Top Status Bar**: Displays the connection status (`BLE nicht verbunden` / disconnected, `BLE verbunden` / connected, `Host getrennt` / host disabled) and the last command status. **Tap the top status bar** (or press the physical Menu button) to open the settings menu.
+   - **`PRINT SCREEN`**: Triggers the screenshot shortcut matching the selected target OS.
+   - **6 Action Buttons**: Each sends its configured character (`A–Z` / `0–9`) to the ESP32-S3.
+2. **Settings → `Garmin Tasten` (Garmin Keys)**:
+   - Tap the desired button (`1`–`6`).
+   - **Output Character (`Sendezeichen`)**: Pick a single character (`A–Z` or `0–9`) via the system text picker.
+   - **Label (`Beschriftung`)**: Enter a custom label (up to 10 characters) using the built-in touch keyboard and tap `OK` to save.
+3. **Settings → `Dongle Setup`**:
+   - **Host BLE**: Toggles HID advertising / the host keyboard connection (`EIN` / `AUS`).
+   - **MAC-Lock**: Locks or unlocks the dongle to the current Garmin Edge's MAC address.
+   - **Screenshot Target OS (`Screenshot Ziel-OS`)**: Cycles through `WINDOWS`, `iOS / iPadOS`, and `ANDROID`.
+   - **Key Queue (`Tasten-Queue 1–8`)**: Tap the left side (`-`) to decrease or the right side (`+`) to increase the queue size.
+
+> **Important:** The Connect IQ app must remain in the foreground on the Edge 1040 to send BLE commands. Upon connecting, the app automatically synchronizes its saved Dongle Setup preferences to the ESP32-S3.
 
 ---
 
-## Bedienung & Anzeigen am LILYGO T-Dongle-S3
+## Controls & Indicators on the LILYGO T-Dongle-S3
 
-### Hardware-Belegung (in `EdgeBleKeyboard.ino`)
+### Hardware Pinout (in `EdgeBleKeyboard.ino`)
 
-| Komponente | Pins |
+| Component | Pins |
 | :--- | :--- |
 | **ST7735 TFT (160×80)** | `CS=4`, `DC=2`, `RST=1`, `MOSI=3`, `SCLK=5`, `BL=38` |
-| **BOOT-Taster** | `GPIO 0` (`INPUT_PULLUP`, Interrupt-gesteuert) |
-| **APA102 RGB-LED** | `DI=40`, `CI=39` |
+| **BOOT Button** | `GPIO 0` (`INPUT_PULLUP`, hardware interrupt driven) |
+| **APA102 RGB LED** | `DI=40`, `CI=39` |
 
-### BOOT-Taster (`GPIO 0`)
+### BOOT Button (`GPIO 0`)
 
-| Druckdauer | Funktion | Reaktion |
+| Press Duration | Action | Behavior |
 | :--- | :--- | :--- |
-| **Kurz (`< 400 ms`)** | Ansicht wechseln | Schaltet manuell zwischen Status-Screen und scrollendem MyWhoosh-Logo um. |
-| **Mittel (`400 ms` – `< 4 s`)** | Ziel-OS umschalten | Wechselt zyklisch zwischen `Windows`, `iOS` und `Android` und speichert die Auswahl im Flash. |
-| **Lang (`>= 4 s`, gedrückt halten)** | MAC-Lock zurücksetzen | Löscht die gespeicherte Garmin-MAC aus dem Flash, trennt ggf. den aktuellen Garmin und erlaubt wieder alle Garmin-Geräte. |
+| **Short (`< 400 ms`)** | Toggle view | Switches manually between the status screen and the scrolling MyWhoosh logo. |
+| **Medium (`400 ms` – `< 4 s`)** | Cycle Target OS | Cycles through `Windows`, `iOS`, and `Android` and saves the selection to flash. |
+| **Long (`>= 4 s`, hold)** | Reset MAC-Lock | Clears the stored Garmin MAC from flash, disconnects any active Garmin, and allows all Garmin devices again. |
 
-### RGB-LED-Status
+### RGB LED Status
 
-| Farbe | Bedeutung |
+| Color | Meaning |
 | :--- | :--- |
-| **Orange** | Warten auf Verbindungen (weder Garmin noch Host verbunden) |
-| **Hellblau** | Ein Gerät verbunden (nur Garmin oder nur Host) |
-| **Grün** | Garmin **und** Host verbunden |
-| **Kurzes Aufleuchten** | Visuelles Feedback bei Tastendruck (`WAVE!`, `SHOT`, `KEY`) oder Einstellungsänderung |
+| **Orange** | Waiting for connections (neither Garmin nor Host connected) |
+| **Light Blue** | One device connected (either Garmin only or Host only) |
+| **Green** | Both Garmin **and** Host connected — ready to use |
+| **Brief Flash** | Visual confirmation on key press (`WAVE!`, `SHOT`, `KEY`) or setting change |
 
 ---
 
-## BLE-Protokoll
+## BLE Protocol
 
-- **Gerätename (Advertising):** `ESP32S3-Keyboard`
+- **Advertised Device Name:** `ESP32S3-Keyboard`
 - **Command Service UUID:** `f3641400-00b0-4240-ba50-05ca45bf8abc`
 - **Command Characteristic UUID:** `f3641401-00b0-4240-ba50-05ca45bf8abc` (`WRITE | WRITE_NR`)
 
-| Befehl (Hex) | Parameter | Funktion |
+| Command (Hex) | Parameter | Description |
 | :--- | :--- | :--- |
-| `0x01` | `[ASCII]` | Sendet ein Zeichen (`A–Z` mit Shift `0x02`, `a–z`, `0–9` oder Leerzeichen) über BLE HID. |
-| `0x02` | – | Löst je nach aktivem Ziel-OS einen Screenshot aus (siehe Tabelle unten). |
-| `0x03` | `[mode]` *(optional)* | MAC-Lock steuern: `0x00` = Aus, `0x01` = Ein (speichert aktuelle Garmin-MAC), `0x02`/ohne Parameter = Toggle. |
-| `0x04` | `[os]` | Ziel-OS setzen: `0` = Windows, `1` = iOS/iPadOS, `2` = Android. |
-| `0x05` | `[len]` | Maximale Tasten-Queue-Länge setzen (`1` bis `8`). |
-| `0x06` | `[mode]` *(optional)* | Host-BLE steuern: `0x00` = Aus (Host trennen), `0x01` = Ein, `0x02`/ohne Parameter = Toggle. |
+| `0x01` | `[ASCII]` | Sends a character (`A–Z` with Shift `0x02`, `a–z`, `0–9`, or Space) via BLE HID. |
+| `0x02` | – | Triggers a screenshot according to the active Target OS (see table below). |
+| `0x03` | `[mode]` *(optional)* | Control MAC-Lock: `0x00` = Off, `0x01` = On (saves current Garmin MAC), `0x02`/omitted = Toggle. |
+| `0x04` | `[os]` | Set Target OS: `0` = Windows, `1` = iOS/iPadOS, `2` = Android. |
+| `0x05` | `[len]` | Set maximum key queue length (`1` to `8`). |
+| `0x06` | `[mode]` *(optional)* | Control Host BLE: `0x00` = Off (disconnect host), `0x01` = On, `0x02`/omitted = Toggle. |
 
-### Plattformabhängige Screenshot-Shortcuts (Befehl `0x02`)
+### Platform-Specific Screenshot Shortcuts (Command `0x02`)
 
-| Ziel-OS | Tastenkombination | HID Usage / Modifier |
+| Target OS | Key Combination | HID Usage / Modifier |
 | :--- | :--- | :--- |
-| **Windows** (`0`) | `Win + Druck` | Usage `0x46` / Modifier `0x08` |
+| **Windows** (`0`) | `Win + Print Screen` | Usage `0x46` / Modifier `0x08` |
 | **iOS / iPadOS** (`1`) | `Cmd + Shift + 3` | Usage `0x20` / Modifier `0x0A` |
-| **Android** (`2`) | `Druck` (Print Screen) | Usage `0x46` / Modifier `0x00` |
+| **Android** (`2`) | `Print Screen` | Usage `0x46` / Modifier `0x00` |
 
-### Wichtig zu Tastaturlayouts
+### Note on Keyboard Layouts
 
-BLE HID überträgt **Keyboard Usage Codes** und keine rohen ASCII-Zeichen. Großbuchstaben `A–Z` werden mit Shift (`0x02`) gesendet; das aktive Tastaturlayout des Host-Systems (z. B. QWERTZ vs. QWERTY bei `Y`/`Z`) bestimmt das letztlich eingegebene Zeichen.
+BLE HID transmits **Keyboard Usage Codes** rather than raw ASCII characters. Uppercase letters `A–Z` are sent with Shift (`0x02`); the active keyboard layout on the host OS (e.g., QWERTZ vs. QWERTY for `Y`/`Z`) determines the final character typed.
 
 ---
 
@@ -153,14 +162,14 @@ BLE HID überträgt **Keyboard Usage Codes** und keine rohen ASCII-Zeichen. Gro�
 
 ### 1. ESP32-S3 Firmware (PlatformIO)
 
-Das Projekt ist für **PlatformIO** konfiguriert ([`platformio.ini`](platformio.ini), Environment `T-Dongle-S3`, Board [`boards/dongles3.json`](boards/dongles3.json)).
+The project is configured for **PlatformIO** ([`platformio.ini`](platformio.ini), environment `T-Dongle-S3`, board [`boards/dongles3.json`](boards/dongles3.json)).
 
-Verwendete Bibliotheken (werden automatisch über PlatformIO geladen):
+Required libraries (fetched automatically by PlatformIO):
 - `adafruit/Adafruit GFX Library @ ^1.11.11`
 - `adafruit/Adafruit ST7735 and ST7789 Library @ ^1.10.4`
 - `h2zero/NimBLE-Arduino @ ^2.6.0`
 
-Kompilieren, flashen und seriellen Monitor öffnen:
+Build, flash, and open the serial monitor:
 
 ```bash
 pio run
@@ -168,30 +177,30 @@ pio run -t upload
 pio device monitor -b 115200
 ```
 
-> Hinweis: In [`platformio.ini`](platformio.ini) ist `build_cache_dir = C:\pio-cache` gesetzt – bei Bedarf an die eigene Umgebung anpassen oder entfernen.
+> Note: [`platformio.ini`](platformio.ini) sets `build_cache_dir = C:\pio-cache` — adjust or remove this line as needed for your local setup.
 
 ### 2. Garmin Connect IQ App (`edge1040`)
 
-Voraussetzung ist das **Garmin Connect IQ SDK** (z. B. über die Monkey C Extension in VS Code).
+Requires the **Garmin Connect IQ SDK** (e.g., via the official Monkey C extension in VS Code).
 
-1. Projekt in VS Code öffnen und als Zielgerät `edge1040` wählen ([`manifest.xml`](manifest.xml)).
-2. App mit eigenem Entwicklerschlüssel (`developer_key*`, per `.gitignore` ausgeschlossen) für das Gerät bauen (**Build for Device**).
-3. Die erzeugte `.prg`-Datei per USB in den Ordner `GARMIN/APPS/` auf dem Edge 1040 kopieren.
+1. Open the project in VS Code and select `edge1040` as the target device ([`manifest.xml`](manifest.xml)).
+2. Build the app for your device using your personal developer key (`developer_key*`, excluded via `.gitignore`) via **Build for Device**.
+3. Copy the generated `.prg` file over USB to the `GARMIN/APPS/` folder on your Edge 1040.
 
 ---
 
-## Kopplung & Praxishinweise
+## Pairing & Practical Tips
 
-1. **Host-Pairing (Windows / iOS / Android)**:
-   - Den LILYGO T-Dongle-S3 mit Strom versorgen.
-   - Auf dem Endgerät nach Bluetooth-Geräten suchen und `ESP32S3-Keyboard` koppeln (Just Works Bonding mit LE Secure Connections; unter iOS/iPadOS die *Bluetooth-Kopplungsanforderung* bestätigen).
-   - **Nur ein Host gleichzeitig:** Beim Wechsel auf ein anderes Host-Gerät Bluetooth am vorherigen Host trennen oder `Host BLE` vorab deaktivieren.
-2. **Garmin-Verbindung**:
-   - Auf dem Edge 1040 die Connect IQ App **BLE Keypad** starten.
-   - Die App scannt automatisch nach `ESP32S3-Keyboard` bzw. der Command-Service-UUID und verbindet sich direkt.
-3. **MAC-Lock sicher einrichten**:
-   - Zuerst sicherstellen, dass der richtige Garmin Edge verbunden ist (und idealerweise einmal eine Taste senden, damit der Dongle ihn eindeutig vom Host unterscheidet).
-   - Danach in **Dongle Setup → MAC-Lock** aktivieren. Zum Entsperren entweder erneut in der App umschalten oder die `BOOT`-Taste am Dongle **4 Sekunden** gedrückt halten.
-4. **Fehlersuche**:
-   - Taucht `ESP32S3-Keyboard` unter Windows nicht auf: seriellen Monitor mit `115200` Baud prüfen (`NimBLE Advertising ESP32S3-Keyboard gestartet`) und in den Windows-Bluetooth-Einstellungen unter *Bluetooth-Geräteerkennung* auf **Erweitert** umstellen.
-   - Schlägt ein erneutes Pairing fehl: alten `ESP32S3-Keyboard`-Eintrag auf dem Host entfernen, ESP32-S3 neu starten und erneut koppeln.
+1. **Host Pairing (Windows / iOS / Android)**:
+   - Plug the LILYGO T-Dongle-S3 into any USB port or USB power adapter.
+   - Open Bluetooth settings on your host device and pair with `ESP32S3-Keyboard` (Just Works bonding with LE Secure Connections; confirm the *Bluetooth Pairing Request* dialog on iOS/iPadOS).
+   - **Single active host at a time:** Before switching to a different host device, disconnect Bluetooth on the previous host or turn `Host BLE` off first.
+2. **Garmin Connection**:
+   - Launch the **BLE Keypad** Connect IQ app on your Edge 1040.
+   - The app automatically scans for `ESP32S3-Keyboard` / the Command Service UUID and connects directly.
+3. **Setting up MAC-Lock safely**:
+   - First make sure your own Garmin Edge is connected (ideally press any key once so the dongle uniquely identifies your Edge vs. the host).
+   - Then enable **Dongle Setup → MAC-Lock**. To unlock later, toggle it off in the app or hold the physical `BOOT` button on the dongle for **4 seconds**.
+4. **Troubleshooting**:
+   - If `ESP32S3-Keyboard` does not appear on Windows: check the serial monitor at `115200` baud (`ESP32S3-Keyboard v0.9b gestartet`) and set *Bluetooth devices discovery* to **Advanced** in Windows Bluetooth settings.
+   - If re-pairing fails: remove the existing `ESP32S3-Keyboard` entry in your host's Bluetooth settings, unplug and re-plug the ESP32-S3, and pair again.
