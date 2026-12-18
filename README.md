@@ -1,7 +1,8 @@
 # Garmin BLE Keypad + ESP32-S3 (MyWhoosh BLE Bridge) — v0.9b
 
 > **Language / Sprache:** **English (`README.md`)** | [Deutsch (`README_DE.md`)](README_DE.md)  
-> **End-User Guide (PDF):** [English (`MyWhoosh_BLE_Bridge_Summary.pdf`)](MyWhoosh_BLE_Bridge_Summary.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf`)](MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf)
+> **End-User Guide (PDF):** [English (`MyWhoosh_BLE_Bridge_Summary.pdf`)](MyWhoosh_BLE_Bridge_Summary.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf`)](MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf)  
+> **Latency & Performance (PDF):** [English (`MyWhoosh_BLE_Bridge_Latency_Optimization.pdf`)](MyWhoosh_BLE_Bridge_Latency_Optimization.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Latenz_Optimierung_DE.pdf`)](MyWhoosh_BLE_Bridge_Latenz_Optimierung_DE.pdf)
 
 Wireless dual-BLE bridge powered by a **LILYGO T-Dongle-S3 (ESP32-S3)** connecting a **Garmin Edge 1040** (Connect IQ app **BLE Keypad**) to a host device (**Windows**, **iOS/iPadOS**, or **Android**)—for example, to control **MyWhoosh** directly from your bike computer on the handlebars.
 
@@ -73,7 +74,9 @@ GarminBleKeypad/
 ├── README.md                                   # English documentation
 ├── README_DE.md                                # German documentation
 ├── MyWhoosh_BLE_Bridge_Summary.pdf             # English end-user guide (PDF)
-└── MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf  # German end-user guide (PDF)
+├── MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf  # German end-user guide (PDF)
+├── MyWhoosh_BLE_Bridge_Latency_Optimization.pdf    # English latency & performance overview (PDF)
+└── MyWhoosh_BLE_Bridge_Latenz_Optimierung_DE.pdf   # German latency & performance overview (PDF)
 ```
 
 ---
