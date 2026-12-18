@@ -1,4 +1,4 @@
-# Garmin BLE Keypad + ESP32-S3 (MyWhoosh BLE Bridge) — v0.9b
+# Garmin Edge 1040 BLE Keypad for MyWhoosh – ESP32-S3 dual-BLE bridge with Bluetooth HID keyboard support for Windows, iOS and Android.
 
 > **Language / Sprache:** **English (`README.md`)** | [Deutsch (`README_DE.md`)](README_DE.md)  
 > **End-User Guide (PDF):** [English (`MyWhoosh_BLE_Bridge_Summary.pdf`)](MyWhoosh_BLE_Bridge_Summary.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf`)](MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf)
