@@ -1,5 +1,5 @@
 /*
- * MyWhoosh BLE Bridge — Firmware v0.9b
+ * MyWhoosh BLE Bridge — Firmware v1.0.0
  * Hardware: LILYGO T-Dongle-S3 (ESP32-S3 + ST7735 160x80 TFT + APA102 LED)
  * Rolle: Dual-BLE-Peripheral (NimBLE 2.6.x)
  *   1) BLE-HID-Tastatur fuer Windows / iOS / Android
@@ -18,7 +18,7 @@
 #include "mywhoosh_logo.h"
 
 #ifndef FW_VERSION
-#define FW_VERSION "0.9b"
+#define FW_VERSION "1.0.0"
 #endif
 
 // === Hardware-Pins (LILYGO T-Dongle-S3) ===

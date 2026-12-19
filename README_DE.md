@@ -1,7 +1,8 @@
-# Garmin BLE Keypad + ESP32-S3 (MyWhoosh BLE Bridge) — v0.9b
+# Garmin BLE Keypad + ESP32-S3 (MyWhoosh BLE Bridge) — v1.0.0
 
 > **Language / Sprache:** [English (`README.md`)](README.md) | **Deutsch (`README_DE.md`)**  
 > **End-User Guide (PDF):** [English (`MyWhoosh_BLE_Bridge_Summary.pdf`)](MyWhoosh_BLE_Bridge_Summary.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf`)](MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf)  
+> **Installation ohne IDE (PDF):** [English (`MyWhoosh_BLE_Bridge_Installation_Guide.pdf`)](MyWhoosh_BLE_Bridge_Installation_Guide.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Installation_ohne_IDE_DE.pdf`)](MyWhoosh_BLE_Bridge_Installation_ohne_IDE_DE.pdf)  
 > **Latenz & Performance (PDF):** [English (`MyWhoosh_BLE_Bridge_Latency_Optimization.pdf`)](MyWhoosh_BLE_Bridge_Latency_Optimization.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Latenz_Optimierung_DE.pdf`)](MyWhoosh_BLE_Bridge_Latenz_Optimierung_DE.pdf)
 
 Kabellose Dual-BLE-Bridge auf Basis eines **LILYGO T-Dongle-S3 (ESP32-S3)** zwischen einem **Garmin Edge 1040** (Connect IQ App **BLE Keypad**) und einem Host-Gerät (**Windows**, **iOS/iPadOS** oder **Android**), z. B. zur Steuerung von **MyWhoosh** direkt vom Fahrradcomputer aus.
@@ -70,11 +71,16 @@ GarminBleKeypad/
 │   ├── settings/settings.xml              # Garmin-App-Einstellungen (Connect IQ)
 │   ├── strings/strings.xml                # Beschriftungen
 │   └── drawables/                         # Launcher-Icon
-├── VERSION                                # Aktuelle Projektversion (0.9b)
+├── firmware/                              # Fertige Binaries zur Installation ohne IDE
+│   ├── EdgeBleKeyboard_v1.0.0_ESP32S3_0x0.bin  # Komplett-Image (ab 0x0) für LILYGO T-Dongle-S3
+│   └── GarminBleKeypad_v1.0.0_Edge1040.prg     # Fertige Connect IQ App für Garmin Edge 1040
+├── VERSION                                # Aktuelle Projektversion (1.0.0)
 ├── README.md                              # Englische Dokumentation
 ├── README_DE.md                           # Deutsche Dokumentation
 ├── MyWhoosh_BLE_Bridge_Summary.pdf        # Englisches Benutzerhandbuch (PDF)
 ├── MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf # Deutsches Benutzerhandbuch (PDF)
+├── MyWhoosh_BLE_Bridge_Installation_Guide.pdf     # Englische Installationsanleitung ohne IDE (PDF)
+├── MyWhoosh_BLE_Bridge_Installation_ohne_IDE_DE.pdf # Deutsche Installationsanleitung ohne IDE (PDF)
 ├── MyWhoosh_BLE_Bridge_Latency_Optimization.pdf   # Englische Latenz- & Performance-Übersicht (PDF)
 └── MyWhoosh_BLE_Bridge_Latenz_Optimierung_DE.pdf  # Deutsche Latenz- & Performance-Übersicht (PDF)
 ```
@@ -161,7 +167,22 @@ BLE HID überträgt **Keyboard Usage Codes** und keine rohen ASCII-Zeichen. Gro�
 
 ## Build & Installation
 
-### 1. ESP32-S3 Firmware (PlatformIO)
+### Option A: Schnellinstallation ohne IDE (Fertige Binaries)
+
+Im Ordner [`firmware/`](firmware/) liegen vorab gebaute Dateien bereit – siehe auch die Schritt-für-Schritt-Anleitung als PDF ([Deutsch](MyWhoosh_BLE_Bridge_Installation_ohne_IDE_DE.pdf) | [Englisch](MyWhoosh_BLE_Bridge_Installation_Guide.pdf)):
+
+1. **LILYGO T-Dongle-S3 flashen (im Browser über Chrome / Edge):**
+   - Kleine **`BOOT`-Taste** am Dongle gedrückt halten, Dongle per USB einstecken und Taste loslassen.
+   - Im Browser **[Espressif ESPTool-JS](https://espressif.github.io/esptool-js/)** (oder [Adafruit WebSerial ESPTool](https://adafruit.github.io/Adafruit_WebSerial_ESPTool/)) öffnen und per `Connect` verbinden.
+   - Flash-Adresse auf **`0x0`** stellen, [`firmware/EdgeBleKeyboard_v1.0.0_ESP32S3_0x0.bin`](firmware/EdgeBleKeyboard_v1.0.0_ESP32S3_0x0.bin) auswählen und mit `Program` flashen. Danach Dongle kurz abziehen und wieder einstecken.
+2. **Garmin Edge 1040 App kopieren:**
+   - Edge 1040 per USB anschließen und [`firmware/GarminBleKeypad_v1.0.0_Edge1040.prg`](firmware/GarminBleKeypad_v1.0.0_Edge1040.prg) direkt in den Ordner **`GARMIN/APPS/`** kopieren.
+
+---
+
+### Option B: Selbst kompilieren (für Entwickler)
+
+#### 1. ESP32-S3 Firmware (PlatformIO)
 
 Das Projekt ist für **PlatformIO** konfiguriert ([`platformio.ini`](platformio.ini), Environment `T-Dongle-S3`, Board [`boards/dongles3.json`](boards/dongles3.json)).
 
@@ -180,7 +201,7 @@ pio device monitor -b 115200
 
 > Hinweis: In [`platformio.ini`](platformio.ini) ist `build_cache_dir = C:\pio-cache` gesetzt – bei Bedarf an die eigene Umgebung anpassen oder entfernen.
 
-### 2. Garmin Connect IQ App (`edge1040`)
+#### 2. Garmin Connect IQ App (`edge1040`)
 
 Voraussetzung ist das **Garmin Connect IQ SDK** (z. B. über die Monkey C Extension in VS Code).
 

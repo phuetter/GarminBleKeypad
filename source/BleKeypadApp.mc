@@ -3,7 +3,7 @@ using Toybox.BluetoothLowEnergy as Ble;
 using Toybox.System as Sys;
 using Toybox.WatchUi as Ui;
 
-const APP_VERSION = "0.9b";
+const APP_VERSION = "1.0.0";
 
 const SERVICE_UUID = "f3641400-00b0-4240-ba50-05ca45bf8abc";
 const COMMAND_UUID = "f3641401-00b0-4240-ba50-05ca45bf8abc";

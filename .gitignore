@@ -20,6 +20,11 @@ internal-mir/
 *.iq
 *.mir
 
+# Fertige Release-Binaries im firmware-Ordner bewusst im Git bereitstellen
+!firmware/
+!firmware/*.prg
+!firmware/*.bin
+
 # WICHTIG: Schuetzt den privaten Garmin-Signaturschluessel
 developer_key*
 *.der

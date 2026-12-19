@@ -1,7 +1,8 @@
-# Garmin Edge 1040 BLE Keypad for MyWhoosh – ESP32-S3 dual-BLE bridge with Bluetooth HID keyboard support for Windows, iOS and Android.
+# Garmin Edge 1040 BLE Keypad for MyWhoosh (v1.0.0) – ESP32-S3 dual-BLE bridge with Bluetooth HID keyboard support for Windows, iOS and Android.
 
 > **Language / Sprache:** **English (`README.md`)** | [Deutsch (`README_DE.md`)](README_DE.md)  
 > **End-User Guide (PDF):** [English (`MyWhoosh_BLE_Bridge_Summary.pdf`)](MyWhoosh_BLE_Bridge_Summary.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf`)](MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf)  
+> **No-IDE Installation (PDF):** [English (`MyWhoosh_BLE_Bridge_Installation_Guide.pdf`)](MyWhoosh_BLE_Bridge_Installation_Guide.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Installation_ohne_IDE_DE.pdf`)](MyWhoosh_BLE_Bridge_Installation_ohne_IDE_DE.pdf)  
 > **Latency & Performance (PDF):** [English (`MyWhoosh_BLE_Bridge_Latency_Optimization.pdf`)](MyWhoosh_BLE_Bridge_Latency_Optimization.pdf) | [Deutsch (`MyWhoosh_BLE_Bridge_Latenz_Optimierung_DE.pdf`)](MyWhoosh_BLE_Bridge_Latenz_Optimierung_DE.pdf)
 
 Wireless dual-BLE bridge powered by a **LILYGO T-Dongle-S3 (ESP32-S3)** connecting a **Garmin Edge 1040** (Connect IQ app **BLE Keypad**) to a host device (**Windows**, **iOS/iPadOS**, or **Android**)—for example, to control **MyWhoosh** directly from your bike computer on the handlebars.
@@ -70,11 +71,16 @@ GarminBleKeypad/
 │   ├── settings/settings.xml                   # Garmin Connect IQ app settings
 │   ├── strings/strings.xml                     # UI strings & app title
 │   └── drawables/                              # Launcher icon
-├── VERSION                                     # Current project version (0.9b)
+├── firmware/                                   # Pre-built binaries for no-IDE installation
+│   ├── EdgeBleKeyboard_v1.0.0_ESP32S3_0x0.bin       # Full all-in-one image (at 0x0) for LILYGO T-Dongle-S3
+│   └── GarminBleKeypad_v1.0.0_Edge1040.prg          # Pre-built Connect IQ app for Garmin Edge 1040
+├── VERSION                                     # Current project version (1.0.0)
 ├── README.md                                   # English documentation
 ├── README_DE.md                                # German documentation
 ├── MyWhoosh_BLE_Bridge_Summary.pdf             # English end-user guide (PDF)
 ├── MyWhoosh_BLE_Bridge_Zusammenfassung_DE.pdf  # German end-user guide (PDF)
+├── MyWhoosh_BLE_Bridge_Installation_Guide.pdf      # English no-IDE installation guide (PDF)
+├── MyWhoosh_BLE_Bridge_Installation_ohne_IDE_DE.pdf # German no-IDE installation guide (PDF)
 ├── MyWhoosh_BLE_Bridge_Latency_Optimization.pdf    # English latency & performance overview (PDF)
 └── MyWhoosh_BLE_Bridge_Latenz_Optimierung_DE.pdf   # German latency & performance overview (PDF)
 ```
@@ -163,7 +169,22 @@ BLE HID transmits **Keyboard Usage Codes** rather than raw ASCII characters. Upp
 
 ## Build & Installation
 
-### 1. ESP32-S3 Firmware (PlatformIO)
+### Option A: Quick Installation Without an IDE (Pre-Built Binaries)
+
+Pre-built binaries are included in [`firmware/`](firmware/)—see the step-by-step PDF guide ([English](MyWhoosh_BLE_Bridge_Installation_Guide.pdf) | [Deutsch](MyWhoosh_BLE_Bridge_Installation_ohne_IDE_DE.pdf)):
+
+1. **Flash the LILYGO T-Dongle-S3 (directly in Chrome / Edge):**
+   - Hold the tiny **`BOOT` button** on the dongle, plug it into a USB port, then release the button.
+   - Open **[Espressif ESPTool-JS](https://espressif.github.io/esptool-js/)** (or [Adafruit WebSerial ESPTool](https://adafruit.github.io/Adafruit_WebSerial_ESPTool/)) in Chrome/Edge and click `Connect`.
+   - Set the flash address to **`0x0`**, select [`firmware/EdgeBleKeyboard_v1.0.0_ESP32S3_0x0.bin`](firmware/EdgeBleKeyboard_v1.0.0_ESP32S3_0x0.bin), and click `Program`. Unplug and replug the dongle once finished.
+2. **Copy the Garmin Edge 1040 App:**
+   - Connect your Edge 1040 via USB and copy [`firmware/GarminBleKeypad_v1.0.0_Edge1040.prg`](firmware/GarminBleKeypad_v1.0.0_Edge1040.prg) directly into **`GARMIN/APPS/`**.
+
+---
+
+### Option B: Build from Source (for Developers)
+
+#### 1. ESP32-S3 Firmware (PlatformIO)
 
 The project is configured for **PlatformIO** ([`platformio.ini`](platformio.ini), environment `T-Dongle-S3`, board [`boards/dongles3.json`](boards/dongles3.json)).
 
@@ -182,7 +203,7 @@ pio device monitor -b 115200
 
 > Note: [`platformio.ini`](platformio.ini) sets `build_cache_dir = C:\pio-cache` — adjust or remove this line as needed for your local setup.
 
-### 2. Garmin Connect IQ App (`edge1040`)
+#### 2. Garmin Connect IQ App (`edge1040`)
 
 Requires the **Garmin Connect IQ SDK** (e.g., via the official Monkey C extension in VS Code).
 
@@ -205,5 +226,5 @@ Requires the **Garmin Connect IQ SDK** (e.g., via the official Monkey C extensio
    - First make sure your own Garmin Edge is connected (ideally press any key once so the dongle uniquely identifies your Edge vs. the host).
    - Then enable **Dongle Setup → MAC-Lock**. To unlock later, toggle it off in the app or hold the physical `BOOT` button on the dongle for **4 seconds**.
 4. **Troubleshooting**:
-   - If `ESP32S3-Keyboard` does not appear on Windows: check the serial monitor at `115200` baud (`ESP32S3-Keyboard v0.9b gestartet`) and set *Bluetooth devices discovery* to **Advanced** in Windows Bluetooth settings.
+   - If `ESP32S3-Keyboard` does not appear on Windows: check the serial monitor at `115200` baud (`ESP32S3-Keyboard v1.0.0 gestartet`) and set *Bluetooth devices discovery* to **Advanced** in Windows Bluetooth settings.
    - If re-pairing fails: remove the existing `ESP32S3-Keyboard` entry in your host's Bluetooth settings, unplug and re-plug the ESP32-S3, and pair again.
